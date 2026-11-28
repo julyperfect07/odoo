@@ -208,7 +208,7 @@ Claude keeps this file up to date: add a new lesson entry at the end after each 
 - `_description = "Property Record"` gives the model a readable name, which the chatter uses in its messages
 - New mixins and `tracking` are Python changes, so restart with `-u app_one`
 
-## Lesson 16: Notebook with an editable One2many of lines (2026-11-28)
+## Lesson 16: Notebook with an editable One2many of lines (`f7101fe`, 2026-11-28)
 
 - New model `property.line` (fields `property_id`, `area`, `description`), written in `property.py`
   - It's a separate top-level class. I first indented it inside `class property` by mistake; a model class must start at the left margin.
@@ -221,6 +221,21 @@ Claude keeps this file up to date: add a new lesson entry at the end after each 
   - The tree lists the line model's columns (`description`, `area`)
   - `editable="bottom"` adds and edits rows right in the list, with no pop-up (`"top"` adds new rows at the top)
 - New model + new field means restart with `-u app_one`; otherwise the browser shows `"property"."line_ids" field is undefined`
+
+## Lesson 17: Extending contacts (`res.partner`): computed vs related price (2026-11-28)
+
+- Add `"contacts"` to `depends`; the new `models/res_partner.py` is imported in `models/__init__.py`; `views/res_partner_view.xml` is added to `data`
+- Extend the contact model: `_inherit = "res.partner"` (no `_name`), with `property_id = fields.Many2one("property")` and `price`
+- View inheritance on `base.view_partner_form`: `<field name="vat" position="after">` puts `property_id` and `price` under Tax ID
+  - Mistakes I made: a line break inside `ref="..."` (Odoo then looks for a module called "⏎base"), and `<fields>` instead of `<field>` (Odoo silently skips unknown tags, so nothing shows and there's no error)
+- Two ways to show the property's selling price on the contact:
+  1. Computed + stored: `price = fields.Float(compute="_compute_price", store=1)` with `@api.depends(...)`
+     - Without `@api.depends`, a stored compute is never recomputed, so price stayed 0
+     - `@api.depends("property_id")` (my version) recomputes when the property changes, but not when its selling price changes; `@api.depends("property_id.selling_price")` covers both
+     - If a stored column already exists, an upgrade doesn't recompute old records
+  2. Related: `price = fields.Float(related="property_id.selling_price")` (the version I kept)
+     - Shorter, always up to date, read-only, not stored (see Lesson 13)
+- In `__manifest__.py`, Ruff warns `B018` (useless expression) about the bare dict. Odoo reads the file with `ast.literal_eval`, so it must stay a bare dict; silence the warning with `# noqa: B018`
 
 ---
 

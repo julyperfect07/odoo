@@ -33,8 +33,10 @@ After you change Python files in your module, restart Odoo and upgrade the modul
 
     C:\Users\User\odoo\start-odoo.ps1 -u app_one
 
-Auto-reload XML/Python changes while developing:
+Restart and upgrade `app_one` every time you save a file in `custom-addons` (then refresh the browser with F5):
 
-    C:\Users\User\odoo\start-odoo.ps1 -u app_one --dev=all
+    C:\Users\User\odoo\dev-odoo.ps1
+
+Or in VS Code: Terminal → Run Task → "Odoo: restart on save". Press Ctrl+C to stop it.
 
 Turn on Developer Mode in Odoo: Settings → scroll down → Activate the developer mode.

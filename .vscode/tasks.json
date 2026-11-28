@@ -7,6 +7,14 @@
             "command": "powershell -ExecutionPolicy Bypass -File \"${workspaceFolder}\\start-db.ps1\"",
             "presentation": { "reveal": "silent" },
             "problemMatcher": []
+        },
+        {
+            "label": "Odoo: restart on save",
+            "type": "shell",
+            "command": "powershell -ExecutionPolicy Bypass -File \"${workspaceFolder}\\dev-odoo.ps1\"",
+            "isBackground": true,
+            "presentation": { "reveal": "always", "panel": "dedicated" },
+            "problemMatcher": []
         }
     ]
 }

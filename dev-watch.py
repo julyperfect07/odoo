@@ -1,4 +1,4 @@
-"""Run Odoo and restart it with `-u app_one` every time a file in custom-addons is saved.
+"""Run Odoo and restart it, upgrading every module in custom-addons, each time a file there is saved.
 
 Start it with:  .\\dev-odoo.ps1
 Stop it with:   Ctrl+C
@@ -12,18 +12,25 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 ADDONS = ROOT / "custom-addons"
-MODULE = "app_one"
 WATCHED = {".py", ".xml", ".csv", ".css", ".scss", ".js"}
 
-ODOO_CMD = [
-    str(ROOT / "venv" / "Scripts" / "python.exe"),
-    str(ROOT / "odoo" / "odoo-bin"),
-    "-c",
-    str(ROOT / "odoo.conf"),
-    "-u",
-    MODULE,
-    "--dev=xml",
-]
+
+def custom_modules():
+    # Every folder in custom-addons with a __manifest__.py. Odoo only upgrades
+    # the installed ones; a new module must be installed once from Apps first.
+    return sorted(p.parent.name for p in ADDONS.glob("*/__manifest__.py"))
+
+
+def odoo_cmd():
+    return [
+        str(ROOT / "venv" / "Scripts" / "python.exe"),
+        str(ROOT / "odoo" / "odoo-bin"),
+        "-c",
+        str(ROOT / "odoo.conf"),
+        "-u",
+        ",".join(custom_modules()),
+        "--dev=xml",
+    ]
 
 
 def snapshot():
@@ -38,8 +45,9 @@ def snapshot():
 
 
 def start():
-    print(f"\n[dev-watch] Starting Odoo and upgrading {MODULE} ...", flush=True)
-    return subprocess.Popen(ODOO_CMD, cwd=ROOT)
+    cmd = odoo_cmd()
+    print(f"\n[dev-watch] Starting Odoo and upgrading {cmd[cmd.index('-u') + 1]} ...", flush=True)
+    return subprocess.Popen(cmd, cwd=ROOT)
 
 
 def stop(proc):

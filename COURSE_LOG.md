@@ -222,7 +222,7 @@ Claude keeps this file up to date: add a new lesson entry at the end after each 
   - `editable="bottom"` adds and edits rows right in the list, with no pop-up (`"top"` adds new rows at the top)
 - New model + new field means restart with `-u app_one`; otherwise the browser shows `"property"."line_ids" field is undefined`
 
-## Lesson 17: Extending contacts (`res.partner`): computed vs related price (2026-11-28)
+## Lesson 17: Extending contacts (`res.partner`): computed vs related price (`bd1f3b5`, 2026-11-28)
 
 - Add `"contacts"` to `depends`; the new `models/res_partner.py` is imported in `models/__init__.py`; `views/res_partner_view.xml` is added to `data`
 - Extend the contact model: `_inherit = "res.partner"` (no `_name`), with `property_id = fields.Many2one("property")` and `price`
@@ -236,6 +236,35 @@ Claude keeps this file up to date: add a new lesson entry at the end after each 
   2. Related: `price = fields.Float(related="property_id.selling_price")` (the version I kept)
      - Shorter, always up to date, read-only, not stored (see Lesson 13)
 - In `__manifest__.py`, Ruff warns `B018` (useless expression) about the bare dict. Odoo reads the file with `ast.literal_eval`, so it must stay a bare dict; silence the warning with `# noqa: B018`
+
+## Lesson 18: Practice task 1, a To-Do app built from scratch (`todo_app` module, 2026-12-02)
+
+A new module built on my own from the instructor's task, using everything from Lessons 1–17.
+
+- Module skeleton: `__init__.py`, `__manifest__.py` (`depends: ["base", "contacts"]`, `application: True`), `models/`, `security/`, `views/`
+  - `data` must be a **list** `[...]`, not a set `{...}`: a set has no order, and Odoo loads the files in order (security, then menus, then views)
+- Model `todo.task`: `name` (Char, required), `assign_to_id` (Many2one `res.partner`), `description` (Text), `due_date` (Date), `status` (Selection new / in_progress / completed, default `new`)
+  - Field types start with a capital letter: `fields.Date()`. Lowercase `fields.date` is Python's plain `date` class, not an Odoo field.
+  - Selection options are tuples: `[("new", "New"), ...]`, not one flat list
+  - Buttons `action_new`, `action_in_progress` and `action_completed` set the status (Lesson 10)
+- Extra: link Assign To back to the contact by inheritance
+  - `_inherit = "res.partner"` with `task_ids = fields.One2many("todo.task", "assign_to_id")`
+  - Contact form: `inherit_id` `base.view_partner_form` + `<page name="internal_notes" position="after">` adds a "Tasks" tab
+- Security row: `access_todo_task,access_todo_task,model_todo_task,,1,1,1,1`
+  - The empty `group_id:id` column still needs its comma. Without it, every value shifts left: `No matching record found for external id '1' in field 'Group'`
+- Menus: a root `To-Do` menu (no parent) in `base_menu.xml`, and `All Tasks` with an action in `todo_task_view.xml`. The action must come before the menuitem that uses it.
+- Installing my own module for the first time: Developer Mode, then Apps → Update Apps List, remove the "Apps" filter, search, Activate. A failed install is rolled back completely.
+- Views: tree, form (`<header>` with buttons + statusbar **above** `<sheet>`), and search:
+  - `<field>` = search by a real field; `<filter>` = a predefined option (its `name` is just a unique label)
+  - Status filters use `domain`, group-bys use `context="{'group_by': 'field'}"`, and `<separator/>` goes between them
+- Mistakes I made, and what Odoo said:
+  - `<field model="model">` instead of `name="model"`, an empty `<record />`, and `<record name=...>` instead of `id=`: "does not fit the required schema"
+  - The form view reused the tree view's `id`, so it overwrote it: "The root node of a tree view should be a `<tree>`, not a `<form>`"
+  - `<seperator/>`: "Did not expect element seperator there" (search views are checked strictly)
+  - `<field name="group_status">` instead of `<filter>`, and a `context` missing its `}`
+  - Typos in names: `assgin_to_id`, `assign_to` instead of `assign_to_id`
+  - A new XML file not listed in the manifest's `data` is never loaded, and there's no error
+  - One broken XML file stops the whole server ("Internal Server Error" on every page), not just that app
 
 ---
 

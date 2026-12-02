@@ -1,0 +1,59 @@
+<odoo>
+    <record id="to_do_tree_view" model="ir.ui.view">
+        <field name="name">To-Do</field>
+        <field name="model">todo.task</field>
+        <field name="arch" type="xml">
+            <tree class="header_custom">
+                <field name="name" />
+                <field name="assign_to_id" />
+                <field name="description" />
+                <field name="due_date" />
+                <field name="status" />
+            </tree>
+        </field>
+    </record>
+    <record id="to_do_form_view" model="ir.ui.view">
+        <field name="name">To-Do</field>
+        <field name="model">todo.task</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_new" type="object" class="btn-primary" string="Set to New" />
+                    <button name="action_in_progress" type="object" class="btn-secondary" string="Set to In progress" />
+                    <button name="action_completed" type="object" class="btn-success" string="Set to completed" />
+                    <field name="status" widget="statusbar" />
+                </header>
+                <sheet>
+                    <group>
+                        <field name="name" />
+                        <field name="assign_to_id" />
+                        <field name="description" />
+                        <field name="due_date" />
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="to_do_search_view" model="ir.ui.view">
+        <field name="name">To-Do</field>
+        <field name="model">todo.task</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" />
+                <field name="assign_to_id" />
+                <filter name="is_new" string="New" domain="[('status', '=' , 'new' )]" />
+                <filter name="is_in_progress" string="In Progress" domain="[('status', '=' , 'in_progress' )]" />
+                <filter name="is_completed" string="Completed" domain="[('status', '=' , 'completed' )]" />
+                <separator />
+                <filter name="group_status" string="Status" context="{'group_by': 'status'}" />
+                <filter name="group_assign_to" string="Assign To" context="{'group_by': 'assign_to_id'}" />
+                <filter name="group_due_date" string="Due Date" context="{'group_by' : 'due_date'}" />
+            </search>
+        </field>
+    </record>
+    <record id="tasks_action" model="ir.actions.act_window">
+        <field name="name">All tasks</field>
+        <field name="res_model">todo.task</field>
+    </record>
+    <menuitem id="all_tasks" parent="todo_task_root" name="All Tasks" action="tasks_action" />
+</odoo>

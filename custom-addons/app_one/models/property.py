@@ -14,6 +14,8 @@ class property(models.Model):
     date_availability = fields.Date(tracking=1)
     expected_price = fields.Float()
     selling_price = fields.Float()
+    expected_selling_date = fields.Date(tracking=1)
+    is_late = fields.Boolean()
     diff = fields.Float(compute="_compute_diff", store=1, readonly=0)
     bedrooms = fields.Integer()
     living_area = fields.Integer()
@@ -96,6 +98,17 @@ class property(models.Model):
                     "type": "notification",
                 }
             }
+
+    # u dont have to loop on the self because it doesnt hold the record it holds the model
+    def check_expected_selling_date(self):
+        property_ids = self.search([])
+
+        for rec in property_ids:
+            if (
+                rec.expected_selling_date
+                and rec.expected_selling_date < fields.date.today()
+            ):
+                rec.is_late = True
 
     # # Create
     # @api.model_create_multi

@@ -283,7 +283,7 @@ A new module built on my own from the instructor's task, using everything from L
   - Mistake I made: `<field name="archive"/>`. There's no field called `archive` (that's only the action's name), so Odoo stopped with `Field "archive" does not exist in model "property"`
 - More mistakes in this lesson: `models.Modal` (should be `Model`); `__name` (two underscores, so Python renames it and Odoo never sees it; should be `_name`); the model misspelled as `bulding` in the views; a menu `parent` that didn't exist; `<seperator/>` again
 
-## Lesson 20: Server action "Closed" in the Action menu (2026-12-07)
+## Lesson 20: Server action "Closed" in the Action menu (`a8c772d`, 2026-12-07)
 
 - New state `("closed", "Closed")` in the property `state` Selection, and a method `action_closed()` that sets it
 - A server action is a `<record model="ir.actions.server">` that runs Python from the UI:
@@ -294,6 +294,25 @@ A new module built on my own from the instructor's task, using everything from L
   - `code`: `action = records.action_closed()`. `records` holds the selected records; assigning to `action` lets the method return an action for the UI to run
 - Use it: select records in the list, then **⚙ Actions → Closed**, which changes them all at once (unlike a header button, which works on one record)
 - Mistake I made: `<record>` without `model="ir.actions.server"`. Odoo then reports "does not fit the required schema … extra content: record, line 2". Line 2 is just the first record in the file; the broken record can be anywhere.
+
+## Lesson 21: Scheduled action (cron) to flag late properties (2026-12-07)
+
+- New fields on `property`: `expected_selling_date` (Date, tracked) and `is_late` (Boolean)
+- Method run by the cron:
+  - `def check_expected_selling_date(self)`: `self.search([])` gets all properties, and each one whose date has passed gets `is_late = True`
+  - From a cron, `self` is the empty model, not records, so the method searches for the records itself instead of looping over `self`
+  - Today's date: `fields.Date.today()` is the Odoo way. `fields.date.today()` also works, because `fields.date` is Python's plain `date` class.
+  - (My version never sets `is_late` back to `False` when the date moves into the future)
+- A scheduled action is a `<record model="ir.cron">`:
+  - `model_id`, `state` = `code`, and `code` = `model.check_expected_selling_date()`
+    - Inside the code the variables are `env`, `model`, `record` and `records`. `models.` would fail with a `NameError`, but only when the cron runs, not at upgrade.
+  - `interval_number` = `1`, `interval_type` = `days`: runs once a day
+  - `numbercall` = `-1`: run forever. In Odoo 17 it's `numbercall`, not `numbercalls`.
+  - `active` is already `True` by default
+  - Test it without waiting: Developer Mode → Settings → Technical → Scheduled Actions → open it → **Run Manually**
+- Red rows in the list: `<tree decoration-danger="is_late">`. The field must be in the view, so I added it with `<field name="is_late" invisible="1"/>`.
+  - Other decorations: `decoration-success` (green), `decoration-warning` (orange), `decoration-info` (blue), `decoration-muted` (grey)
+- Mistake I made: writing comments as `# text` in XML. In XML that's plain text, not a comment, and Odoo rejects the file with "does not fit the required schema". XML comments are `<!-- text -->`.
 
 ---
 

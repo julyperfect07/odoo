@@ -3,10 +3,12 @@
         <field name="name">property tree</field>
         <field name="model">property</field>
         <field name="arch" type="xml">
-            <tree class="header_custom">
+            <tree class="header_custom" decoration-danger="(is_late)">
                 <field name="name" />
                 <field name="tag_ids" />
                 <field name="state" />
+                <field name="is_late" invisible="1" />
+
                 <field name="date_availability" />
                 <field name="selling_price" />
                 <field name="garden" />
@@ -56,6 +58,8 @@
                     <group>
                         <group string="General Info.">
                             <field name="date_availability" />
+                            <field name="expected_selling_date" />
+                            <field name="is_late" />
                             <field name="postcode" />
                             <field name="expected_price" />
                             <field name="selling_price" />
@@ -118,12 +122,27 @@
         <field name="name">Properties action</field>
         <field name="res_model">property</field>
     </record>
+
+    <!-- server actions can also be done from the ui -->
     <record id="property_closed_server_action" model="ir.actions.server">
         <field name="name">Closed</field>
         <field name="model_id" ref="model_property" />
         <field name="binding_model_id" ref="model_property" />
         <field name="state">code</field>
         <field name="code">action = records.action_closed()</field>
+    </record>
+
+    <record id="check_selling_date_cron" model="ir.cron">
+        <field name="name">Property : Check selling date</field>
+        <field name="model_id" ref="model_property" />
+        <field name="state">code</field>
+        <field name="code">model.check_expected_selling_date()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <!-- -1 = run forever -->
+        <field name="numbercall">-1</field>
+        <!-- already True by default -->
+        <field name="active">True</field>
     </record>
     <menuitem id="property_menu_item" name="Properties" parent="property_menu" action="property_action" />
 </odoo>

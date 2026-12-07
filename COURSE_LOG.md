@@ -295,7 +295,7 @@ A new module built on my own from the instructor's task, using everything from L
 - Use it: select records in the list, then **⚙ Actions → Closed**, which changes them all at once (unlike a header button, which works on one record)
 - Mistake I made: `<record>` without `model="ir.actions.server"`. Odoo then reports "does not fit the required schema … extra content: record, line 2". Line 2 is just the first record in the file; the broken record can be anywhere.
 
-## Lesson 21: Scheduled action (cron) to flag late properties (2026-12-07)
+## Lesson 21: Scheduled action (cron) to flag late properties (`04b0f00`, 2026-12-07)
 
 - New fields on `property`: `expected_selling_date` (Date, tracked) and `is_late` (Boolean)
 - Method run by the cron:
@@ -313,6 +313,30 @@ A new module built on my own from the instructor's task, using everything from L
 - Red rows in the list: `<tree decoration-danger="is_late">`. The field must be in the view, so I added it with `<field name="is_late" invisible="1"/>`.
   - Other decorations: `decoration-success` (green), `decoration-warning` (orange), `decoration-info` (blue), `decoration-muted` (grey)
 - Mistake I made: writing comments as `# text` in XML. In XML that's plain text, not a comment, and Odoo rejects the file with "does not fit the required schema". XML comments are `<!-- text -->`.
+
+## Lesson 22: QWeb report for properties (2026-12-07)
+
+- New folder `reports/` with `property_report.xml`, added to the manifest's `data` (security was also moved to the top of `data`)
+- The report action is a `<record model="ir.actions.report">`:
+  - `name`: the label in the 🖨 **Print** menu
+  - `model`: the model's technical name as **text**, `<field name="model">property</field>`, not a `ref` (unlike `model_id` / `binding_model_id`)
+  - `report_type`: `qweb-html` (shown in the browser) or `qweb-pdf` (needs wkhtmltopdf)
+  - `binding_model_id` + `binding_type` = `report`: puts it in that model's Print menu
+  - `report_name`: `module.template_id`, the template that draws the report
+- The template is a `<template id="property_report_template">`:
+  - `t-call="web.html_container"`, then `t-call="web.external_layout"` adds the company header and footer
+  - `t-foreach="docs" t-as="o"`: `docs` holds the selected records, and `o` is one of them
+  - Showing values:
+    - `t-esc="o.postcode"` prints a plain value
+    - `t-field="o.owner_id"` prints it formatted the way Odoo shows that field type (e.g. a Many2one shows its name)
+  - Nested loop over a One2many: `t-foreach="o.line_ids" t-as="line"`
+  - A `<style>` tag inside the template, with my own classes (`pr-title`, `pr-table`) so it doesn't touch Odoo's header and footer
+- Mistakes I made:
+  - `ir.action.report` instead of `ir.actions.report` (every action model is plural: `ir.actions.act_window`, `ir.actions.server`, `ir.actions.report`), which crashed with `KeyError: 'ir.action.report'`
+  - `ref="model_property"` on the `model` field
+  - `o.post_code` instead of `o.postcode`, which gave `'property' object has no attribute 'post_code'` when printing
+  - `t-asc` instead of `t-esc`
+  - `<td>` directly inside `<tbody>` without a `<tr>` (the browser fixes this by itself)
 
 ---
 

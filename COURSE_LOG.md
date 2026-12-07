@@ -266,7 +266,7 @@ A new module built on my own from the instructor's task, using everything from L
   - A new XML file not listed in the manifest's `data` is never loaded, and there's no error
   - One broken XML file stops the whole server ("Internal Server Error" on every page), not just that app
 
-## Lesson 19: Building model, `_rec_name`, and the reserved `name` and `active` fields (2026-12-07)
+## Lesson 19: Building model, `_rec_name`, and the reserved `name` and `active` fields (`8e72fbe`, 2026-12-07)
 
 - New model `building` (`number`, `code`, `description`) with chatter (`mail.thread` + `mail.activity.mixin`), plus its own views, action and menu (under Properties), and an access row
 - `_rec_name`: chooses which field is a record's display name, shown in Many2one dropdowns, breadcrumbs and the form title
@@ -282,6 +282,18 @@ A new module built on my own from the instructor's task, using everything from L
 - See archived records with a search filter on `active`: `<filter name="archived" string="Archived" domain="[('active', '=', False)]"/>`
   - Mistake I made: `<field name="archive"/>`. There's no field called `archive` (that's only the action's name), so Odoo stopped with `Field "archive" does not exist in model "property"`
 - More mistakes in this lesson: `models.Modal` (should be `Model`); `__name` (two underscores, so Python renames it and Odoo never sees it; should be `_name`); the model misspelled as `bulding` in the views; a menu `parent` that didn't exist; `<seperator/>` again
+
+## Lesson 20: Server action "Closed" in the Action menu (2026-12-07)
+
+- New state `("closed", "Closed")` in the property `state` Selection, and a method `action_closed()` that sets it
+- A server action is a `<record model="ir.actions.server">` that runs Python from the UI:
+  - `name`: the label in the menu ("Closed")
+  - `model_id` `ref="model_property"`: the model it runs on
+  - `binding_model_id` `ref="model_property"`: adds it to that model's **⚙ Actions** menu (list and form). Without it, the action exists but has no button.
+  - `state` = `code`: this action runs Python code
+  - `code`: `action = records.action_closed()`. `records` holds the selected records; assigning to `action` lets the method return an action for the UI to run
+- Use it: select records in the list, then **⚙ Actions → Closed**, which changes them all at once (unlike a header button, which works on one record)
+- Mistake I made: `<record>` without `model="ir.actions.server"`. Odoo then reports "does not fit the required schema … extra content: record, line 2". Line 2 is just the first record in the file; the broken record can be anywhere.
 
 ---
 

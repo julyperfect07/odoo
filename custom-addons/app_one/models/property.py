@@ -41,6 +41,7 @@ class property(models.Model):
             ("draft", "Draft"),
             ("pending", "Pending"),
             ("sold", "Sold"),
+            ("closed", "Closed"),
         ],
         default="draft",
     )
@@ -69,6 +70,10 @@ class property(models.Model):
     def action_sold(self):
         for rec in self:
             rec.state = "sold"
+
+    def action_closed(self):
+        for rec in self:
+            rec.state = "closed"
 
     # it can be triggred from the local fields views and other realtion
     # returns real record

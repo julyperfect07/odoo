@@ -33,6 +33,8 @@ class property(models.Model):
         ],
         default="north",
     )
+    active = fields.Boolean(default=True)
+
     tag_ids = fields.Many2many("tag")
     state = fields.Selection(
         [

@@ -13,6 +13,7 @@
                 <field name="facades" />
                 <field name="garden_area" />
                 <field name="postcode" />
+                <field name="active" />
             </tree>
         </field>
     </record>
@@ -72,6 +73,7 @@
                             <field name="garden_orientation" />
                             <field name="garage" />
                             <field name="description" required="1" />
+                            <field name="active" />
                             <field name="tag_ids" widget='many2many_tags' />
                         </group>
                     </group>
@@ -103,7 +105,7 @@
             <search>
                 <field name="name" />
                 <field name="postcode" />
-
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]" />
                 <filter name="is_garden" string="With Garden" domain="[('garden', '=', True)]" />
                 <filter name="is_not_garden" string="Without Garden" domain="[('garden', '=', False)]" />
                 <filter name="is_garage" string="With Garage" domain="[('garage', '=', True)]" />

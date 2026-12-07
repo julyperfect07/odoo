@@ -237,7 +237,7 @@ Claude keeps this file up to date: add a new lesson entry at the end after each 
      - Shorter, always up to date, read-only, not stored (see Lesson 13)
 - In `__manifest__.py`, Ruff warns `B018` (useless expression) about the bare dict. Odoo reads the file with `ast.literal_eval`, so it must stay a bare dict; silence the warning with `# noqa: B018`
 
-## Lesson 18: Practice task 1, a To-Do app built from scratch (`todo_app` module, 2026-12-02)
+## Lesson 18: Practice task 1, a To-Do app built from scratch (`todo_app` module, `2d13c27`, 2026-12-02)
 
 A new module built on my own from the instructor's task, using everything from Lessons 1–17.
 
@@ -265,6 +265,23 @@ A new module built on my own from the instructor's task, using everything from L
   - Typos in names: `assgin_to_id`, `assign_to` instead of `assign_to_id`
   - A new XML file not listed in the manifest's `data` is never loaded, and there's no error
   - One broken XML file stops the whole server ("Internal Server Error" on every page), not just that app
+
+## Lesson 19: Building model, `_rec_name`, and the reserved `name` and `active` fields (2026-12-07)
+
+- New model `building` (`number`, `code`, `description`) with chatter (`mail.thread` + `mail.activity.mixin`), plus its own views, action and menu (under Properties), and an access row
+- `_rec_name`: chooses which field is a record's display name, shown in Many2one dropdowns, breadcrumbs and the form title
+  - e.g. `_rec_name = "code"`
+  - Without `_rec_name`, Odoo uses the field called `name` if the model has one; otherwise records show as `building,1`
+  - So adding `name = fields.Char()` does the same job as `_rec_name = "name"`
+- Reserved field names Odoo treats specially:
+  - `name`: the default display name (see above)
+  - `active = fields.Boolean(default=True)`: turns on archiving
+    - Records with `active = False` are hidden from lists and searches
+    - The form gets **Archive** / **Unarchive** in the ⚙ Action menu
+    - Added to both `property` and `building`
+- See archived records with a search filter on `active`: `<filter name="archived" string="Archived" domain="[('active', '=', False)]"/>`
+  - Mistake I made: `<field name="archive"/>`. There's no field called `archive` (that's only the action's name), so Odoo stopped with `Field "archive" does not exist in model "property"`
+- More mistakes in this lesson: `models.Modal` (should be `Model`); `__name` (two underscores, so Python renames it and Odoo never sees it; should be `_name`); the model misspelled as `bulding` in the views; a menu `parent` that didn't exist; `<seperator/>` again
 
 ---
 

@@ -314,7 +314,7 @@ A new module built on my own from the instructor's task, using everything from L
   - Other decorations: `decoration-success` (green), `decoration-warning` (orange), `decoration-info` (blue), `decoration-muted` (grey)
 - Mistake I made: writing comments as `# text` in XML. In XML that's plain text, not a comment, and Odoo rejects the file with "does not fit the required schema". XML comments are `<!-- text -->`.
 
-## Lesson 22: QWeb report for properties (2026-12-07)
+## Lesson 22: QWeb report for properties (`a37035f`, 2026-12-07)
 
 - New folder `reports/` with `property_report.xml`, added to the manifest's `data` (security was also moved to the top of `data`)
 - The report action is a `<record model="ir.actions.report">`:
@@ -337,6 +337,46 @@ A new module built on my own from the instructor's task, using everything from L
   - `o.post_code` instead of `o.postcode`, which gave `'property' object has no attribute 'post_code'` when printing
   - `t-asc` instead of `t-esc`
   - `<td>` directly inside `<tbody>` without a `<tr>` (the browser fixes this by itself)
+
+## Lesson 23: Practice task 2, To-Do phase two: lines, archiving, server action, cron, report (2026-12-08)
+
+Lessons 16 and 19–22 applied again on my own, this time to `todo_app`.
+
+- **Timesheet lines.** A new model `todo.line` (`task_id` Many2one, `description`, `date`, `time`) shown as `line_ids` (One2many) on the task.
+  - The One2many's second argument must be the exact name of the line's Many2one: `fields.One2many("todo.line", "task_id")`
+  - Form: a `<notebook>` with a `<page>` after the `<group>`, inside `<sheet>`, holding `<field name="line_ids">` with `<tree editable="bottom">`. Its columns are the **line's** fields.
+  - The new model needs its own security row: `access_todo_line,...,model_todo_line,,1,1,1,1`
+- **Constraint: total time can't be bigger than the estimate.**
+  - `@api.constrains("estimated_time", "line_ids")` lists **both** fields, so changing either side triggers it
+  - Use `raise ValidationError(...)`, not `return`
+- **Computed `total_time`.**
+  - `fields.Float(compute="_compute_total_time")` with `@api.depends("line_ids.time")`
+  - A dotted path reaches through the relation into each line's field (like `"owner_id.phone"` in Lesson 13)
+- **Archiving.** Add `active = fields.Boolean(default=True)`. Archive/Unarchive then appears in the Action menu.
+  - The **list** shows Archive if the *model* has `active`. The **form** shows it only if `active` is *in the form view*. That's Odoo's own rule in `form_controller.js`.
+  - Archived filter: `domain="[('active', '=', False)]"`
+- **Search filter groups.** Filters in the same group combine with **OR**, and a `<separator/>` starts a new group, which combines with **AND**. So Archived needs its own group: New + Archived then means "archived tasks that are New".
+- **Server action "Closed".**
+  - Add `("closed", "Closed")` to `status`, plus an `action_closed` method
+  - Then a `<record model="ir.actions.server">` with `model_id` + `binding_model_id` `ref="model_todo_task"`, `state` = `code`, and `action = records.action_closed()`
+- **Cron that flags late tasks.**
+  - `is_late` Boolean, plus a `check_due_date` method that uses `self.search([])`, because the cron calls it on the model and not on records
+  - `ir.cron` record with `model.check_due_date()`
+  - Red rows: `<tree decoration-danger="(is_late)">`, and `is_late` must be **in** the tree (`invisible="1"`), or Odoo says "must be present in view but is missing"
+  - Test it without waiting a day: Settings → Technical → Scheduled Actions → Run Manually
+- **Task report**, a PDF following the instructor's design:
+  - `report_type` = `qweb-pdf`. Page numbers only exist in PDFs.
+  - `model` is the Python name as text (`todo.task`), but `ref` is the XML ID (`model_todo_task`)
+  - Loop `docs` **outside** `web.external_layout`, so every task gets its own page with the company header and footer (logo, address, email, page numbers come from the company settings, not from my code)
+  - `t-field` formats dates and shows the partner's name; `t-esc` prints raw values
+  - Row number: `t-foreach="o.line_ids" t-as="line"` gives `line_index`, which starts at 0, so print `line_index + 1`
+  - `colspan="4"` stretches one cell across 4 columns, for the "Timesheet" title row and the "Total Time" label
+- Mistakes I made, and what Odoo said:
+  - `ir.action.server` (needs the **s**): `KeyError: 'ir.action.server'`
+  - `ref="model_todo.task"`: an XML ID has no dot
+  - `numbercalls`: "Invalid field 'numbercalls' on model 'ir.cron'"
+  - `<record name=...>` again: "Element odoo has extra content: record"
+  - In the report, `o.date` and `o.time` on the **task**: those fields live on each line, so loop over `o.line_ids`
 
 ---
 

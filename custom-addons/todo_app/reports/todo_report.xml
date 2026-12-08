@@ -1,0 +1,97 @@
+<odoo>
+    <record id="todo_report_action" model="ir.actions.report">
+        <field name="name">Todo report</field>
+        <field name="model">todo.task</field>
+        <field name="binding_model_id" ref="model_todo_task" />
+        <field name="report_type">qweb-pdf</field>
+        <field name="binding_type">report</field>
+        <field name="report_name">todo_app.todo_report_template</field>
+    </record>
+    <template id="todo_report_template">
+        <t t-call="web.html_container">
+            <!-- docs = the tasks the user selected; o = one task.
+                 Loop outside external_layout so every task gets its own page + header/footer -->
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <style>
+                        .td-box {
+                            border: 1px solid #333;
+                            padding: 20px 30px;
+                        }
+                        .td-info td {
+                            padding: 3px 20px 3px 0;
+                        }
+                        .td-table {
+                            width: 100%;
+                            border-collapse: collapse;
+                            margin-top: 16px;
+                        }
+                        .td-table th,
+                        .td-table td {
+                            border: 1px solid #333;
+                            padding: 6px 10px;
+                        }
+                        .td-table .td-title {
+                            text-align: center;
+                            font-size: 18px;
+                        }
+                    </style>
+                    <div class="page td-box">
+                        <!-- info block: t-field formats dates and shows the partner's name -->
+                        <table class="td-info">
+                            <tr>
+                                <td><strong>TASK:</strong></td>
+                                <td><span t-field="o.name" /></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Due Date:</strong></td>
+                                <td><span t-field="o.due_date" /></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Assign To:</strong></td>
+                                <td><span t-field="o.assign_to_id" /></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Estimated Time:</strong></td>
+                                <td><span t-field="o.estimated_time" /> H</td>
+                            </tr>
+                        </table>
+
+                        <p style="margin-top: 16px;"><strong>Description:</strong></p>
+                        <p><span t-field="o.description" /></p>
+
+                        <table class="td-table">
+                            <thead>
+                                <tr>
+                                    <!-- colspan = one cell stretched across all 4 columns -->
+                                    <th colspan="4" class="td-title">Timesheet</th>
+                                </tr>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Date</th>
+                                    <th>Description</th>
+                                    <th>time</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- line = one todo.line; line_index counts from 0, so +1 -->
+                                <t t-foreach="o.line_ids" t-as="line">
+                                    <tr>
+                                        <td><t t-esc="line_index + 1" /></td>
+                                        <td><span t-field="line.date" /></td>
+                                        <td><span t-field="line.description" /></td>
+                                        <td><span t-field="line.time" /> H</td>
+                                    </tr>
+                                </t>
+                                <tr>
+                                    <td colspan="3"><strong>Total Time</strong></td>
+                                    <td><strong><span t-field="o.total_time" /> h</strong></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

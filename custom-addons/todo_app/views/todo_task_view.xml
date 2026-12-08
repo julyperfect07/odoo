@@ -3,11 +3,13 @@
         <field name="name">To-Do</field>
         <field name="model">todo.task</field>
         <field name="arch" type="xml">
-            <tree class="header_custom">
+            <tree class="header_custom" decoration-danger="(is_late)">
                 <field name="name" />
                 <field name="assign_to_id" />
                 <field name="description" />
                 <field name="due_date" />
+                <field name="is_late" invisible="1" />
+                <field name="estimated_time" />
                 <field name="status" />
             </tree>
         </field>
@@ -29,7 +31,20 @@
                         <field name="assign_to_id" />
                         <field name="description" />
                         <field name="due_date" />
+                        <field name="estimated_time" />
+                        <field name="active" />
                     </group>
+                    <notebook>
+                        <page string="Total time">
+                            <field name="line_ids">
+                                <tree editable="bottom">
+                                    <field name="description" />
+                                    <field name="date" />
+                                    <field name="time" />
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
                 </sheet>
             </form>
         </field>
@@ -45,6 +60,10 @@
                 <filter name="is_in_progress" string="In Progress" domain="[('status', '=' , 'in_progress' )]" />
                 <filter name="is_completed" string="Completed" domain="[('status', '=' , 'completed' )]" />
                 <separator />
+
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]" />
+
+                <separator />
                 <filter name="group_status" string="Status" context="{'group_by': 'status'}" />
                 <filter name="group_assign_to" string="Assign To" context="{'group_by': 'assign_to_id'}" />
                 <filter name="group_due_date" string="Due Date" context="{'group_by' : 'due_date'}" />
@@ -54,6 +73,23 @@
     <record id="tasks_action" model="ir.actions.act_window">
         <field name="name">All tasks</field>
         <field name="res_model">todo.task</field>
+    </record>
+    <record id="task_closed_action" model="ir.actions.server">
+        <field name="name">Closed</field>
+        <field name="model_id" ref="model_todo_task" />
+        <field name="binding_model_id" ref="model_todo_task" />
+        <field name="state">code</field>
+        <field name="code">action = records.action_closed()</field>
+    </record>
+    <record id="task_automation_due_date" model="ir.cron">
+        <field name="name">Task : Check Due Date</field>
+        <field name="model_id" ref="model_todo_task" />
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="numbercall">-1</field>
+        <field name="state">code</field>
+        <field name="code">model.check_due_date()</field>
+        <field name="active">True</field>
     </record>
     <menuitem id="all_tasks" parent="todo_task_root" name="All Tasks" action="tasks_action" />
 </odoo>

@@ -28,6 +28,16 @@
                         <field name="new_state" />
                         <field name="reason" />
                     </group>
+                    <notebook>
+                        <page string="Bedrooms">
+                            <field name="line_ids" readonly="1">
+                                <tree>
+                                    <field name="description" />
+                                    <field name="area" />
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
                 </sheet>
             </form>
         </field>

@@ -63,6 +63,8 @@
                     <group>
                         <group string="General Info.">
                             <field name="date_availability" readonly="state == 'closed'" />
+                            <field name="create_time" readonly="1" />
+                            <field name="next_time" readonly="1" />
                             <field name="expected_selling_date" readonly="state == 'closed'" />
                             <field name="is_late" readonly="state == 'closed'" />
                             <field name="postcode" readonly="state == 'closed'" />

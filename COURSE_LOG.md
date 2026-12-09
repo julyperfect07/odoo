@@ -428,7 +428,7 @@ Each new property gets an automatic reference like `PRT00001`.
   - `update="0"`, which isn't a view attribute (the right one is `edit="0"`)
   - Reusing the menu id `property_menu_item`, which would overwrite the Properties menu
 
-## Lesson 27: Wizard to reopen a closed property, with a reason (2026-12-09)
+## Lesson 27: Wizard to reopen a closed property, with a reason (`b167d34`, 2026-12-09)
 
 - **A wizard is a `models.TransientModel`**, a temporary model whose records Odoo cleans up automatically. Here it's `change.state`, with `property_id`, `state` (Draft or Pending) and `reason`.
   - Its own folder: `wizard/` with an `__init__.py`. The root `__init__.py` imports `wizard` next to `models`.
@@ -449,6 +449,22 @@ Each new property gets an automatic reference like `PRT00001`.
   - The manifest pointed at `views/...` and then `wizrd/...`, but the file is in `wizard/`: "FileNotFoundError: File not found"
   - Adding a required `reason` argument broke every existing 2-argument call, until it got a default
 - Limitation: `self.id` with several properties selected gives "Expected singleton"
+
+## Lesson 28: Copying lines into history (magic tuples), and a computed next time (2026-12-09)
+
+- **History keeps a copy of the bedroom lines.**
+  - A new model `property.history.line` (`history_id`, `description`, `area`), linked by `property.history.line_ids`
+  - Its own security row. Without one, the browser user gets an access error, both when a state button writes history and when the tab is opened.
+  - The history form shows a read-only "Bedrooms" tab
+- **Magic tuple `(0, 0, {values})`** creates a new related record inside a `create`/`write`:
+  - `"line_ids": [(0, 0, {"description": line.description, "area": line.area}) for line in rec.line_ids]`
+  - It's a **snapshot**: later edits to the property's bedrooms don't change old history
+- **Time fields:**
+  - `create_time = fields.Datetime(default=fields.Datetime.now)`: pass the **function**, with no `()`. With `now()`, the time is taken once when the server starts, and every record gets that same time.
+  - `next_time = fields.Datetime(compute="_compute_next_time")` with `@api.depends("create_time")`, then `rec.create_time + timedelta(hours=6)` (`from datetime import timedelta`)
+  - Set `False` when there's no create time: a compute must give **every** record a value
+  - Without `@api.depends`, the form doesn't recompute live when the source field changes
+  - A computed field without `inverse` is always read-only, so `readonly` on it does nothing
 
 ---
 

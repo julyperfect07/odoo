@@ -1,6 +1,7 @@
 from odoo.exceptions import ValidationError
 
 from odoo import api, fields, models
+from datetime import timedelta
 
 
 class property(models.Model):
@@ -37,7 +38,8 @@ class property(models.Model):
         default="north",
     )
     active = fields.Boolean(default=True)
-
+    create_time = fields.Datetime(default=fields.Datetime.now)
+    next_time = fields.Datetime(compute="_compute_next_time")
     tag_ids = fields.Many2many("tag")
     state = fields.Selection(
         [
@@ -55,6 +57,14 @@ class property(models.Model):
         # constraint name , constraint(column), error message
         ("unique_name", "unique(name)", "This name exists")
     ]
+
+    @api.depends("create_time")
+    def _compute_next_time(self):
+        for rec in self:
+            if rec.create_time:
+                rec.next_time = rec.create_time + timedelta(hours=6)
+            else:
+                rec.next_time = False
 
     @api.constrains("bedrooms")
     def _check_bedrooms(self):
@@ -145,6 +155,11 @@ class property(models.Model):
                     "old_state": old_state,
                     "new_state": new_state,
                     "reason": reason or "",
+                    # magic tubles (0 => create new , 0 => edit nothing , {values})
+                    "line_ids": [
+                        (0, 0, {"description": line.description, "area": line.area})
+                        for line in rec.line_ids
+                    ],
                 }
             )
 

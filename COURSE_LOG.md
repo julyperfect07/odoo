@@ -392,7 +392,7 @@ An `action` button on the property form prints what `self.env` gives you. The ou
 - Mistake to watch: `self.env.user.mail`. There's no `mail` field on users; the field is `email`.
 - Done on purpose: clicking the button a second time fails, because creating `"name1"` again breaks the `unique(name)` SQL constraint from Lesson 14. That shows the constraint also applies to records made from code.
 
-## Lesson 25: Sequence for the property reference (2026-12-09)
+## Lesson 25: Sequence for the property reference (`59398be`, 2026-12-09)
 
 Each new property gets an automatic reference like `PRT00001`.
 
@@ -408,6 +408,25 @@ Each new property gets an automatic reference like `PRT00001`.
   - `return res`. A `create` override must always return the record.
 - Form: `ref` goes in an `<h1>` in the `oe_title` div, with the name under it in an `<h3>`
 - Properties that existed before the field was added keep "New". Only new ones get a number.
+
+## Lesson 26: Read-only when closed, and a property history model (2026-12-09)
+
+- **Lock a closed property.** Put `readonly="state == 'closed'"` on each form field, and on `line_ids` too.
+  - The value needs **quotes**: `'closed'`. Without them, Odoo reads `closed` as a field name: "Field 'closed' used in modifier 'readonly' must be present in view but is missing"
+  - Hide a button in several states: `invisible="state in ('draft', 'closed')"`
+- **New model `property.history`** in `models/property_history.py`:
+  - `user_id` is a Many2one to `res.users` (plural, or the log says "unknown comodel_name 'res.user'")
+  - `property_id` is a Many2one to `property`; `old_state` and `new_state` are Char
+  - Needs: the import in `models/__init__.py`, a security row, and the view file in the manifest
+- **Read-only views:** `create="0" edit="0" delete="0"` go on the `<tree>` and `<form>` tags, not on `<sheet>`
+- **Writing history from the state buttons:** a helper `create_history_record(old_state, new_state)` calls `self.env["property.history"].create({...})` with `user_id: rec.env.uid`, `property_id: rec.id` and both states
+  - Call it **before** `rec.state = "..."`, so `rec.state` is still the old state
+- Mistakes I made, and what Odoo said:
+  - The model file isn't imported in `__init__.py`: "Model not found: property.history"
+  - `fields.Many2one()` with no model name
+  - A form whose root tag is `<sheet>` instead of `<form>`
+  - `update="0"`, which isn't a view attribute (the right one is `edit="0"`)
+  - Reusing the menu id `property_menu_item`, which would overwrite the Properties menu
 
 ---
 

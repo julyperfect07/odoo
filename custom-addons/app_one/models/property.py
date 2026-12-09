@@ -64,18 +64,25 @@ class property(models.Model):
 
     def action_draft(self):
         for rec in self:
+            rec.create_history_record(rec.state, "draft")
             rec.state = "draft"
 
     def action_pending(self):
         for rec in self:
+            rec.create_history_record(rec.state, "pending")
+
             rec.state = "pending"
 
     def action_sold(self):
         for rec in self:
+            rec.create_history_record(rec.state, "sold")
+
             rec.state = "sold"
 
     def action_closed(self):
         for rec in self:
+            rec.create_history_record(rec.state, "closed")
+
             rec.state = "closed"
 
     # it can be triggred from the local fields views and other realtion
@@ -128,6 +135,17 @@ class property(models.Model):
                 and rec.expected_selling_date < fields.date.today()
             ):
                 rec.is_late = True
+
+    def create_history_record(self, old_state, new_state):
+        for rec in self:
+            rec.env["property.history"].create(
+                {
+                    "user_id": rec.env.uid,
+                    "property_id": rec.id,
+                    "old_state": old_state,
+                    "new_state": new_state,
+                }
+            )
 
     # # Create
     # @api.model_create_multi

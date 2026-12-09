@@ -9,6 +9,7 @@ class property(models.Model):
     # odoo supports multiple inheritance
     _inherit = ["mail.thread", "mail.activity.mixin"]  # noqa: RUF012
     name = fields.Char(required=1, default="New", size=10)
+    ref = fields.Char(default="New", readonly=1)
     description = fields.Text(tracking=1)
     postcode = fields.Char(required=1)
     date_availability = fields.Date(tracking=1)
@@ -156,6 +157,13 @@ class property(models.Model):
     #     res = super().unlink()
     #     print("Inside Delete")
     #     return res
+
+    def create(self, vals):
+        res = super(property, self).create(vals)
+
+        if res.ref == "New":
+            res.ref = self.env["ir.sequence"].next_by_code("property_seq")
+        return res
 
 
 class PropertyLine(models.Model):

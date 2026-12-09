@@ -378,7 +378,7 @@ Lessons 16 and 19–22 applied again on my own, this time to `todo_app`.
   - `<record name=...>` again: "Element odoo has extra content: record"
   - In the report, `o.date` and `o.time` on the **task**: those fields live on each line, so loop over `o.line_ids`
 
-## Lesson 24: The environment object `self.env` (2026-12-09)
+## Lesson 24: The environment object `self.env` (`aac7a15`, 2026-12-09)
 
 An `action` button on the property form prints what `self.env` gives you. The output shows up in the server log or terminal, not in the browser.
 
@@ -391,6 +391,23 @@ An `action` button on the property form prints what `self.env` gives you. The ou
 - In debug mode, hovering over a field shows its technical name. That's the name to use after the dot.
 - Mistake to watch: `self.env.user.mail`. There's no `mail` field on users; the field is `email`.
 - Done on purpose: clicking the button a second time fails, because creating `"name1"` again breaks the `unique(name)` SQL constraint from Lesson 14. That shows the constraint also applies to records made from code.
+
+## Lesson 25: Sequence for the property reference (2026-12-09)
+
+Each new property gets an automatic reference like `PRT00001`.
+
+- Field: `ref = fields.Char(default="New", readonly=1)`. It shows "New" until the record is saved.
+- `data/sequence.xml`, listed in the manifest's `data` before the views, holds a `<record model="ir.sequence">` with:
+  - `name`: the label in Settings → Technical → Sequences
+  - `code`: the key that Python uses to call it (`property_seq`)
+  - `prefix`: the text before the number (`PRT`)
+  - `padding`: how many digits the number has (`5` gives `00001`)
+- Override `create` so the number is taken when the record is saved:
+  - `res = super(property, self).create(vals)` does the normal create first, then `res` is the new record
+  - `if res.ref == "New": res.ref = self.env["ir.sequence"].next_by_code("property_seq")`
+  - `return res`. A `create` override must always return the record.
+- Form: `ref` goes in an `<h1>` in the `oe_title` div, with the name under it in an `<h3>`
+- Properties that existed before the field was added keep "New". Only new ones get a number.
 
 ---
 

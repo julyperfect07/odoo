@@ -99,6 +99,24 @@ class property(models.Model):
                 }
             }
 
+    def action(self):
+        # access any info by the name in debug mood
+        # company info
+        print(self.env.company)
+        print(self.env.company.name)
+        print(self.env.company.id)
+        # logged in user info
+        print(self.env.uid)
+        print(self.env.user.id)
+        print(self.env.user.email)
+        print(self.env.user.name)
+
+        print(self.env.context)
+        print(self.env.cr)
+        # access model in the app and do operations on it
+        print(self.env["owner"].create({"name": "name1", "phone": "1111"}))
+        print(self.env["owner"].search([]))
+
     # u dont have to loop on the self because it doesnt hold the record it holds the model
     def check_expected_selling_date(self):
         property_ids = self.search([])

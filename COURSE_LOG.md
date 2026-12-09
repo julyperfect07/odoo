@@ -338,7 +338,7 @@ A new module built on my own from the instructor's task, using everything from L
   - `t-asc` instead of `t-esc`
   - `<td>` directly inside `<tbody>` without a `<tr>` (the browser fixes this by itself)
 
-## Lesson 23: Practice task 2, To-Do phase two: lines, archiving, server action, cron, report (2026-12-08)
+## Lesson 23: Practice task 2, To-Do phase two: lines, archiving, server action, cron, report (`8a73478`, 2026-12-08)
 
 Lessons 16 and 19–22 applied again on my own, this time to `todo_app`.
 
@@ -377,6 +377,20 @@ Lessons 16 and 19–22 applied again on my own, this time to `todo_app`.
   - `numbercalls`: "Invalid field 'numbercalls' on model 'ir.cron'"
   - `<record name=...>` again: "Element odoo has extra content: record"
   - In the report, `o.date` and `o.time` on the **task**: those fields live on each line, so loop over `o.line_ids`
+
+## Lesson 24: The environment object `self.env` (2026-12-09)
+
+An `action` button on the property form prints what `self.env` gives you. The output shows up in the server log or terminal, not in the browser.
+
+- `self.env.company`: the current company, e.g. `.name` and `.id`
+- `self.env.uid` and `self.env.user`: the logged-in user. `self.env.user` is a full record (`.id`, `.name`, `.email`, ...)
+- `self.env.context`: a dict of extra info sent with the request, such as language, timezone and the active company
+- `self.env.cr`: the database cursor, used for raw SQL
+- `self.env["model.name"]`: reach **any** model from any method, then `.create({...})`, `.search([])` and so on
+  - e.g. `self.env["owner"].create({"name": "name1", "phone": "1111"})` creates an owner from the property model
+- In debug mode, hovering over a field shows its technical name. That's the name to use after the dot.
+- Mistake to watch: `self.env.user.mail`. There's no `mail` field on users; the field is `email`.
+- Done on purpose: clicking the button a second time fails, because creating `"name1"` again breaks the `unique(name)` SQL constraint from Lesson 14. That shows the constraint also applies to records made from code.
 
 ---
 

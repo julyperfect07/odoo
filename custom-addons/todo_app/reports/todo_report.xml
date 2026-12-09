@@ -40,25 +40,46 @@
                         <!-- info block: t-field formats dates and shows the partner's name -->
                         <table class="td-info">
                             <tr>
-                                <td><strong>TASK:</strong></td>
-                                <td><span t-field="o.name" /></td>
+                                <td>
+                                    <strong>TASK:</strong>
+                                </td>
+                                <td>
+                                    <span t-field="o.name" />
+                                </td>
                             </tr>
                             <tr>
-                                <td><strong>Due Date:</strong></td>
-                                <td><span t-field="o.due_date" /></td>
+                                <td>
+                                    <strong>Due Date:</strong>
+                                </td>
+                                <td>
+                                    <span t-field="o.due_date" />
+                                </td>
                             </tr>
                             <tr>
-                                <td><strong>Assign To:</strong></td>
-                                <td><span t-field="o.assign_to_id" /></td>
+                                <td>
+                                    <strong>Assign To:</strong>
+                                </td>
+                                <td>
+                                    <span t-field="o.assign_to_id" />
+                                </td>
                             </tr>
                             <tr>
-                                <td><strong>Estimated Time:</strong></td>
-                                <td><span t-field="o.estimated_time" /> H</td>
+                                <td>
+                                    <strong>Estimated Time:</strong>
+                                </td>
+                                <td>
+                                    <span t-field="o.estimated_time" />
+                                    H
+                                </td>
                             </tr>
                         </table>
 
-                        <p style="margin-top: 16px;"><strong>Description:</strong></p>
-                        <p><span t-field="o.description" /></p>
+                        <p style="margin-top: 16px;">
+                            <strong>Description:</strong>
+                        </p>
+                        <p>
+                            <span t-field="o.description" />
+                        </p>
 
                         <table class="td-table">
                             <thead>
@@ -77,15 +98,31 @@
                                 <!-- line = one todo.line; line_index counts from 0, so +1 -->
                                 <t t-foreach="o.line_ids" t-as="line">
                                     <tr>
-                                        <td><t t-esc="line_index + 1" /></td>
-                                        <td><span t-field="line.date" /></td>
-                                        <td><span t-field="line.description" /></td>
-                                        <td><span t-field="line.time" /> H</td>
+                                        <td>
+                                            <t t-esc="line_index + 1" />
+                                        </td>
+                                        <td>
+                                            <span t-field="line.date" />
+                                        </td>
+                                        <td>
+                                            <span t-field="line.description" />
+                                        </td>
+                                        <td>
+                                            <span t-field="line.time" />
+                                            H
+                                        </td>
                                     </tr>
                                 </t>
                                 <tr>
-                                    <td colspan="3"><strong>Total Time</strong></td>
-                                    <td><strong><span t-field="o.total_time" /> h</strong></td>
+                                    <td colspan="3">
+                                        <strong>Total Time</strong>
+                                    </td>
+                                    <td>
+                                        <strong>
+                                            <span t-field="o.total_time" />
+                                            h
+                                        </strong>
+                                    </td>
                                 </tr>
                             </tbody>
                         </table>

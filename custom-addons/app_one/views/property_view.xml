@@ -26,6 +26,7 @@
             <form>
                 <sheet>
                     <header>
+                        <button name="action" type="object" class="btn-primary" string="Action" />
                         <button
                             name="action_draft"
                             type="object"

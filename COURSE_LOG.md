@@ -409,7 +409,7 @@ Each new property gets an automatic reference like `PRT00001`.
 - Form: `ref` goes in an `<h1>` in the `oe_title` div, with the name under it in an `<h3>`
 - Properties that existed before the field was added keep "New". Only new ones get a number.
 
-## Lesson 26: Read-only when closed, and a property history model (2026-12-09)
+## Lesson 26: Read-only when closed, and a property history model (`bc35ac2`, 2026-12-09)
 
 - **Lock a closed property.** Put `readonly="state == 'closed'"` on each form field, and on `line_ids` too.
   - The value needs **quotes**: `'closed'`. Without them, Odoo reads `closed` as a field name: "Field 'closed' used in modifier 'readonly' must be present in view but is missing"
@@ -427,6 +427,28 @@ Each new property gets an automatic reference like `PRT00001`.
   - A form whose root tag is `<sheet>` instead of `<form>`
   - `update="0"`, which isn't a view attribute (the right one is `edit="0"`)
   - Reusing the menu id `property_menu_item`, which would overwrite the Properties menu
+
+## Lesson 27: Wizard to reopen a closed property, with a reason (2026-12-09)
+
+- **A wizard is a `models.TransientModel`**, a temporary model whose records Odoo cleans up automatically. Here it's `change.state`, with `property_id`, `state` (Draft or Pending) and `reason`.
+  - Its own folder: `wizard/` with an `__init__.py`. The root `__init__.py` imports `wizard` next to `models`.
+  - It still needs a security row (`model_change_state`), and its view file goes in the manifest as `wizard/...`
+- **Wizard view:** a `<form>` with a `<footer>`:
+  - Cancel: `special="cancel"` closes the pop-up
+  - Confirm: `type="object" name="action_confirm"` calls the wizard's method
+  - `property_id` is `invisible="1"`; state and reason are `required="1"`
+- **Opening it as a pop-up:**
+  - `ir.actions.act_window` with `target` = `new` and `view_mode` = `form`
+  - From Python: `action = self.env["ir.actions.actions"]._for_xml_id("app_one.change_state_wizard_action")`, then `action["context"] = {"default_property_id": self.id}`, then `return action`
+  - `default_<field>` in the context pre-fills that field in the wizard
+  - A server action "Change State" (bound to `property`) runs `action = records.action_open_change_state_wizard()`
+- **Confirm:** if the property is closed, set its state to the chosen one, and write history `closed -> new state` with the reason
+- **History gets a reason:** a `reason` Char on `property.history` and in its view
+  - The helper became `create_history_record(old_state, new_state, reason="")`. The **default** keeps the 4 existing button calls (2 arguments) working.
+- Mistakes I made, and what Odoo said:
+  - The manifest pointed at `views/...` and then `wizrd/...`, but the file is in `wizard/`: "FileNotFoundError: File not found"
+  - Adding a required `reason` argument broke every existing 2-argument call, until it got a default
+- Limitation: `self.id` with several properties selected gives "Expected singleton"
 
 ---
 

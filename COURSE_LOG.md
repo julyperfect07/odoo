@@ -466,6 +466,22 @@ Each new property gets an automatic reference like `PRT00001`.
   - Without `@api.depends`, the form doesn't recompute live when the source field changes
   - A computed field without `inverse` is always read-only, so `readonly` on it does nothing
 
+## Lesson 29: Security groups, access rights, and hiding menus and fields (`24ea2aa`, 2026-12-10)
+
+- **A group is a `res.groups` record** in `security/security.xml`. Here it's "Property Manager" (`property_manager_group`).
+  - `security.xml` goes in the manifest **before** `ir.model.access.csv`, because the CSV refers to the group
+- **Access rights (CSV) per group:** the `group_id:id` column is `app_one.property_manager_group`. Leave it empty and the row applies to **everyone**.
+  - Rights **add up**: if any row that applies to you allows write, you can write. A global `1,1,1,1` row cancels any read-only group row.
+  - **Every row needs its own id.** Two rows with id `access_property` are one record: the second overwrites the first.
+- **Hiding by group:**
+  - Menu: `groups="app_one.property_manager_group"` on the `menuitem` (**`groups`**, not `group`)
+  - Field in Python: `fields.Boolean(groups="...")` hides it everywhere for users outside the group
+  - Field in a view: `groups="..."` on the `<field>` hides it in that view only
+- Mistakes I made, and what Odoo said:
+  - `group=` on a menuitem: "Element odoo has extra content: menuitem" (Internal Server Error)
+  - Two CSV rows with the same id: no error, the manager row was silently replaced
+- In Odoo 17 a read-only form still looks editable. The access error only shows on save.
+
 ---
 
 ## Dev workflow lessons (from working with Claude)

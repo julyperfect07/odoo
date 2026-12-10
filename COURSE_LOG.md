@@ -450,7 +450,7 @@ Each new property gets an automatic reference like `PRT00001`.
   - Adding a required `reason` argument broke every existing 2-argument call, until it got a default
 - Limitation: `self.id` with several properties selected gives "Expected singleton"
 
-## Lesson 28: Copying lines into history (magic tuples), and a computed next time (2026-12-09)
+## Lesson 28: Copying lines into history (magic tuples), and a computed next time (`388fa5c`, 2026-12-09)
 
 - **History keeps a copy of the bedroom lines.**
   - A new model `property.history.line` (`history_id`, `description`, `area`), linked by `property.history.line_ids`

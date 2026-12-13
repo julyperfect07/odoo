@@ -30,6 +30,9 @@ def odoo_cmd():
         "-u",
         ",".join(custom_modules()),
         "--dev=xml",
+        # Run app_one's tests (tests/ folder) on every restart; results appear in the log
+        "--test-tags",
+        "/app_one",
     ]
 
 

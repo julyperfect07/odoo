@@ -517,6 +517,17 @@ Each new property gets an automatic reference like `PRT00001`.
   - `self.env.ref[...]` instead of `self.env.ref(...)`: it's a method
   - Passing the view record instead of its `.id`
 
+## Lesson 33: Inheriting an existing model and view: a button on invoices (`91aa8bb`, 2026-12-13)
+
+- **Extending a model that already exists:** `_inherit = "account.move"` with **no** `_name`. It adds to the invoice model, it doesn't create a new one.
+  - New file `models/account_move.py`, imported in `models/__init__.py`, with a method `action_do_something` (prints a message)
+- **Extending an existing view:** a new `ir.ui.view` record with:
+  - `model` = `account.move`, and `inherit_id` `ref="account.view_move_form"` (the original invoice form)
+  - `<xpath expr="//header" position="inside">` adds the button **inside** the existing header
+  - The button: `type="object" name="action_do_something"`
+  - The file goes in the manifest (`views/account_move_view.xml`). The module already depends on `account`.
+- Mistake I made: `from odoo import field` instead of `fields`: "ImportError: cannot import name 'field' from 'odoo'", and Odoo wouldn't start. Since the file didn't use fields, I removed the import.
+
 ---
 
 ## Dev workflow lessons (from working with Claude)

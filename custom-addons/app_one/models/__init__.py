@@ -1,1 +1,10 @@
-from . import property_history, owner, property, tag, sale_order, res_partner, building
+from . import (
+    account_move,
+    building,
+    owner,
+    property,
+    property_history,  # noqa: F401
+    res_partner,
+    sale_order,
+    tag,
+)

@@ -502,6 +502,21 @@ Each new property gets an automatic reference like `PRT00001`.
   - `invisible` decides when it shows: `invisible="active"` shows "Archived" only when the record is archived, and `invisible="state != 'sold'"` shows "Sold" only when it's sold
 - Mistake I made: `bg_colo` instead of `bg_color`. There's no error: Odoo ignores the unknown attribute and uses the default green.
 
+## Lesson 32: Smart button to open the related owner (`650c132`, 2026-12-13)
+
+- **Smart button:** a `<div name="button_box" class="oe_button_box">` at the top of the `<sheet>`, holding a `<button type="object" icon="fa-user" string="Owner">`
+  - `invisible="not owner_id"` hides it when the property has no owner
+- **The method returns an action dictionary.** It's the `ir.actions.act_window` record from XML, loaded as a Python dict (`type`, `name`, `res_model`, `view_mode`, `views`, `res_id`, `target`, `context`, `domain`). The browser opens whatever it describes.
+  - `action = self.env["ir.actions.actions"]._for_xml_id("app_one.owner_action")` loads a copy of the owner action
+  - `action["res_id"] = self.owner_id.id` opens that one owner
+  - `view_id = self.env.ref("app_one.owner_view_form").id`: `ref` turns an **XML id** into the record, and `.id` gives its database number
+  - `action["views"] = [[view_id, "form"]]` replaces "list, then form" with just the form. Without it, the action opens the list first.
+  - Finding the view with `ref` alone changes nothing: it only counts once it's put into `action`
+- Mistakes I made:
+  - `ir.actions.action` instead of `ir.actions.actions`
+  - `self.env.ref[...]` instead of `self.env.ref(...)`: it's a method
+  - Passing the view record instead of its `.id`
+
 ---
 
 ## Dev workflow lessons (from working with Claude)

@@ -495,6 +495,13 @@ Each new property gets an automatic reference like `PRT00001`.
   - A second group, "Property User" (`property_user_group`)
 - The read-only global `access_property` row was removed. Now only Property Managers have any access to properties.
 
+## Lesson 31: Ribbons on the property form (`970e88a`, 2026-12-13)
+
+- **`<widget name="web_ribbon" .../>`** at the top of the `<sheet>` draws a corner badge
+  - `title` is the text, and `bg_color` is a Bootstrap class: `text-bg-danger` (red), `text-bg-success` (green)
+  - `invisible` decides when it shows: `invisible="active"` shows "Archived" only when the record is archived, and `invisible="state != 'sold'"` shows "Sold" only when it's sold
+- Mistake I made: `bg_colo` instead of `bg_color`. There's no error: Odoo ignores the unknown attribute and uses the default green.
+
 ---
 
 ## Dev workflow lessons (from working with Claude)

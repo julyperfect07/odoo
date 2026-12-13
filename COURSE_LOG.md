@@ -552,6 +552,17 @@ Each new property gets an automatic reference like `PRT00001`.
 - Opening `http://localhost:8069/api/test` runs the method. Returning nothing gives an empty 200 page.
 - `print` output from Odoo may show late in the watcher log, because it's buffered. `print(..., flush=True)` shows it right away.
 
+## Lesson 36: API endpoint to create a property (`4ddb97d`, 2026-12-13)
+
+- **`POST /v1/property`**: a `type="http"` route that reads a JSON body and creates a property
+  - `from odoo.http import request`: the current request
+  - `request.httprequest.data.decode()` gives the raw body as text, and `json.loads(...)` turns it into a dict of values
+  - `request.env["property"].sudo().create(vals)`
+  - `request.make_json_response({...}, status=200)` sends a JSON answer with a status code
+- **`auth="none"` means no user**, so access rights apply to nobody: a plain `create` gives "AccessError: You are not allowed to create 'Property Record'". **`sudo()`** skips access rights and record rules.
+- Without a logged-in user there's no current company, so `next_by_code` doesn't find the company's sequence: properties created through the API get an empty `ref`
+- Mistake I made: a bad indent in the controller file: "IndentationError: unexpected unindent", and Odoo wouldn't start
+
 ---
 
 ## Dev workflow lessons (from working with Claude)

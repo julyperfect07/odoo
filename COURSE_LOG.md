@@ -540,6 +540,18 @@ Each new property gets an automatic reference like `PRT00001`.
 - **Running tests:** Odoo runs tests only with `--test-enable` or `--test-tags`. `dev-watch.py` now passes `--test-tags /app_one`, so app_one's tests run on every restart and the log says how many ran.
 - Test data must pass the model's rules: `name` max 10 characters and unique, `postcode` required, `bedrooms` > 0
 
+## Lesson 35: Controllers: a first API endpoint (`c79a2d6`, 2026-12-13)
+
+- **A controller answers a URL.** It lives in a `controller/` folder with its own `__init__.py` (`from . import test_api`). The module's root `__init__.py` imports `controller`.
+- `class TestApi(http.Controller)` with a method decorated by:
+  - `@http.route("/api/test", methods=["GET"], type="http", auth="none", csrf=False)`
+  - `methods`: which HTTP verbs are accepted
+  - `type="http"`: a plain web request (the other type, `json`, is JSON-RPC)
+  - `auth="none"`: anyone can call it, with no login
+  - `csrf=False`: no CSRF token is needed (for calls from outside the browser, like Postman)
+- Opening `http://localhost:8069/api/test` runs the method. Returning nothing gives an empty 200 page.
+- `print` output from Odoo may show late in the watcher log, because it's buffered. `print(..., flush=True)` shows it right away.
+
 ---
 
 ## Dev workflow lessons (from working with Claude)

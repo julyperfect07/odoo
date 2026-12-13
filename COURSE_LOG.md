@@ -528,6 +528,18 @@ Each new property gets an automatic reference like `PRT00001`.
   - The file goes in the manifest (`views/account_move_view.xml`). The module already depends on `account`.
 - Mistake I made: `from odoo import field` instead of `fields`: "ImportError: cannot import name 'field' from 'odoo'", and Odoo wouldn't start. Since the file didn't use fields, I removed the import.
 
+## Lesson 34: Unit tests (`5e246cd`, 2026-12-13)
+
+- **Tests live in a `tests/` folder** with its own `__init__.py` (`from . import test_property`). The module's root `__init__.py` does **not** import it: Odoo finds `tests/` by itself.
+- **`TransactionCase`** (`from odoo.tests.common import TransactionCase`): each test runs in a transaction that is **rolled back** afterwards, so test records never stay in the database
+  - `setUp` runs **before each test**: call `super().setUp()`, then create the test data (`self.property_01_record = self.env["property"].create({...})`)
+  - Test methods must be named `test_...` and sit **at class level**. A method indented inside `setUp` is just a nested function, and 0 tests run.
+- **`self.assertRecordValues(records, [ {...} ])`**: one dict per record, compared field by field. A mismatch fails and shows the stored value next to the expected one.
+  - It converts money, floats and relational fields. A Date field compared to a string like `"2026-12-15"` never matches: use `date(2026, 12, 15)`.
+  - Values the code changes on create (like `ref` from the sequence) don't equal what you passed
+- **Running tests:** Odoo runs tests only with `--test-enable` or `--test-tags`. `dev-watch.py` now passes `--test-tags /app_one`, so app_one's tests run on every restart and the log says how many ran.
+- Test data must pass the model's rules: `name` max 10 characters and unique, `postcode` required, `bedrooms` > 0
+
 ---
 
 ## Dev workflow lessons (from working with Claude)

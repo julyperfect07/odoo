@@ -482,6 +482,19 @@ Each new property gets an automatic reference like `PRT00001`.
   - Two CSV rows with the same id: no error, the manager row was silently replaced
 - In Odoo 17 a read-only form still looks editable. The access error only shows on save.
 
+## Lesson 30: Record rules, and a groups category (`0d74e5a`, 2026-12-10)
+
+- **Access rights (CSV) control *which models* a group can use. Record rules (`ir.rule`) control *which records*.**
+- **Record rule** in `security.xml`:
+  - `model_id` with `ref="app_one.model_property"`
+  - `domain_force` = `[("create_uid", "=", user.id)]`: each user sees only the properties they created
+  - `user` is available inside the domain: it's the logged-in user
+  - `perm_read`, `perm_write`, `perm_create`, `perm_unlink` with `eval="True"` choose which operations the rule filters
+  - **No `groups` field means a global rule**: it applies to every user, admin included
+- **Category:** an `ir.module.category` record ("Real Estate"). Both groups point to it with `category_id`, so they show under one heading on the user form.
+  - A second group, "Property User" (`property_user_group`)
+- The read-only global `access_property` row was removed. Now only Property Managers have any access to properties.
+
 ---
 
 ## Dev workflow lessons (from working with Claude)

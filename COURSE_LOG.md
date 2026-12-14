@@ -576,6 +576,19 @@ Each new property gets an automatic reference like `PRT00001`.
   - `json.loads(body)` and then `record.write(vals)`, followed by a success response. Without a `return`, the caller gets an empty 200.
 - **Model `create` vs API endpoint:** they're layers, not alternatives. The API calls `create`, which runs the model's `create` override. Business rules go in the model, and controllers stay thin. With `@api.model_create_multi`, `create` gets a **list** of dicts (`vals_list`).
 
+## Lesson 38: Arabic translations, and fetching a property by id (`89063d6`, 2026-12-14)
+
+- **Translations live in `i18n/`:**
+  - `app_one.pot`: the template, every translatable text in the module, exported from Odoo (Settings, then Translations, then Export)
+  - `ar_001.po`: a copy of the template with `msgstr` filled in Arabic for each `msgid`. The file name is the **language code**.
+  - Odoo loads `.po` files on module install or upgrade, for languages that are installed. The watcher doesn't watch `.po` files, so save a `.py` or `.xml` file afterwards to reload them.
+  - A multi-line `msgid` gets a multi-line `msgstr`: it starts with `""`, and each line is quoted
+  - Labels, menus, groups, selections and view texts are translated automatically from the `.po`
+- **`translate=True` on a field** (`name`) makes its **data** translatable: each language can store its own value for each record
+- **`GET /v1/property/<int:property_id>`:** finds the record, returns 404 if there's none, otherwise `make_json_response({"id": ..., "name": ...})`
+  - The same URL can have different methods (`GET`, `PUT`) on different routes
+- Mistake I made: the parameter named `property` while the URL variable is `property_id`: "unexpected keyword argument". Odoo passes URL variables **by name**.
+
 ---
 
 ## Dev workflow lessons (from working with Claude)

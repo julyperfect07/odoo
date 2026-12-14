@@ -101,3 +101,30 @@ class PropertyApi(http.Controller):
                 },
                 status=400,
             )
+
+    @http.route(
+        "/v1/property/<int:property_id>",
+        methods=["DELETE"],
+        type="http",
+        auth="none",
+        csrf=False,
+    )
+    def delete_property(self, property_id):
+        try:
+            property = request.env["property"].sudo().search([("id", "=", property_id)])  # noqa: F821
+            if not property:
+                return request.make_json_response(
+                    {
+                        "message": "ID does not exist",
+                    },
+                    status=404,
+                )
+            property.unlink()
+            return request.make_json_response({"message": "Deleted Successfully"})
+        except Exception as error:
+            return request.make_json_response(
+                {
+                    "message": error,
+                },
+                status=400,
+            )

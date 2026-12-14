@@ -1,6 +1,7 @@
 from odoo import http
 import json
 from odoo.http import request
+from urllib.parse import parse_qs
 
 
 class PropertyApi(http.Controller):
@@ -121,6 +122,46 @@ class PropertyApi(http.Controller):
                 )
             property.unlink()
             return request.make_json_response({"message": "Deleted Successfully"})
+        except Exception as error:
+            return request.make_json_response(
+                {
+                    "message": error,
+                },
+                status=400,
+            )
+
+    @http.route(
+        "/v1/property/",
+        methods=["GET"],
+        type="http",
+        auth="none",
+        csrf=False,
+    )
+    def fetch_properties(
+        self,
+    ):
+        try:
+            params = parse_qs(request.httprequest.query_string.decode("utf-8"))
+            property_domain = []
+            if params.get("state"):
+                property_domain += [("state", "=", params.get("state")[0])]
+            properties = request.env["property"].sudo().search(property_domain)  # noqa: F821
+            if not properties:
+                return request.make_json_response(
+                    {
+                        "message": "no properties",
+                    },
+                    status=404,
+                )
+            return request.make_json_response(
+                [
+                    {
+                        "id": property.id,
+                        "name": property.name,
+                    }
+                    for property in properties
+                ]
+            )
         except Exception as error:
             return request.make_json_response(
                 {

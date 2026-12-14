@@ -589,6 +589,12 @@ Each new property gets an automatic reference like `PRT00001`.
   - The same URL can have different methods (`GET`, `PUT`) on different routes
 - Mistake I made: the parameter named `property` while the URL variable is `property_id`: "unexpected keyword argument". Odoo passes URL variables **by name**.
 
+## Lesson 39: Deleting a property through the API (`74814f1`, 2026-12-14)
+
+- **`DELETE /v1/property/<int:property_id>`:** find the record, return 404 if there's none, otherwise `record.unlink()` and a success message
+- Mistake I made: I named the delete method `fetch_property`, the same as the GET method. In a Python class, a second method with the same name **replaces** the first, so the GET route disappeared and returned "405 Method Not Allowed". Every route method needs its own name.
+- Keep response keys consistent (`"message"`, not sometimes `"Message"`), so callers can read the same key
+
 ---
 
 ## Dev workflow lessons (from working with Claude)

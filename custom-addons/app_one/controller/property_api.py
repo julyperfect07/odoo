@@ -70,3 +70,34 @@ class PropertyApi(http.Controller):
                 },
                 status=400,
             )
+
+    @http.route(
+        "/v1/property/<int:property_id>",
+        methods=["GET"],
+        type="http",
+        auth="none",
+        csrf=False,
+    )
+    def fetch_property(self, property_id):
+        try:
+            property = request.env["property"].sudo().search([("id", "=", property_id)])  # noqa: F821
+            if not property:
+                return request.make_json_response(
+                    {
+                        "message": "ID does not exist",
+                    },
+                    status=404,
+                )
+            return request.make_json_response(
+                {
+                    "id": property.id,
+                    "name": property.name,
+                }
+            )
+        except Exception as error:
+            return request.make_json_response(
+                {
+                    "message": error,
+                },
+                status=400,
+            )

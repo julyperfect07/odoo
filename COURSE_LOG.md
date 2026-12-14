@@ -563,6 +563,19 @@ Each new property gets an automatic reference like `PRT00001`.
 - Without a logged-in user there's no current company, so `next_by_code` doesn't find the company's sequence: properties created through the API get an empty `ref`
 - Mistake I made: a bad indent in the controller file: "IndentationError: unexpected unindent", and Odoo wouldn't start
 
+## Lesson 37: API validation, a JSON route, and updating with PUT (`ea7deda`, 2026-12-14)
+
+- **Validation before create:** if `name` is missing, return `{"message": "Name is required"}` with `status=400`
+- **`try/except` around the create:** an error returns `{"message": error}` with 400, instead of a 500 page. Success returns 201 with the new `id` and `name`.
+  - `make_json_response` turns objects it can't serialize, like the exception, into text
+- **Status codes:** 200 OK, 201 created, 400 bad input, 404 not found. 202 means "accepted, will be done later", so it's wrong for an update that's already done.
+- **`type="json"` route** (`/v1/property/json`): Odoo wraps whatever you return in a JSON-RPC envelope: `{"jsonrpc": "2.0", "id": null, "result": [...]}`
+- **Update: `PUT /v1/property/<int:property_id>`**
+  - `<int:property_id>` in the URL becomes a **method argument**: `def update_property(self, property_id)`. Leave it out and every call fails.
+  - `search([("id", "=", property_id)])` finds the record. If there's none, return 404 "ID does not exist".
+  - `json.loads(body)` and then `record.write(vals)`, followed by a success response. Without a `return`, the caller gets an empty 200.
+- **Model `create` vs API endpoint:** they're layers, not alternatives. The API calls `create`, which runs the model's `create` override. Business rules go in the model, and controllers stay thin. With `@api.model_create_multi`, `create` gets a **list** of dicts (`vals_list`).
+
 ---
 
 ## Dev workflow lessons (from working with Claude)

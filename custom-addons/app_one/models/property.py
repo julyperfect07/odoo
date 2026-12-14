@@ -9,7 +9,7 @@ class property(models.Model):
     _description = "Property Record"
     # odoo supports multiple inheritance
     _inherit = ["mail.thread", "mail.activity.mixin"]  # noqa: RUF012
-    name = fields.Char(required=1, default="New", size=10)
+    name = fields.Char(required=1, default="New", size=10, translate=True)
     ref = fields.Char(default="New", readonly=1)
     description = fields.Text(tracking=1)
     postcode = fields.Char(required=1)

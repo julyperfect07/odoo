@@ -1,8 +1,9 @@
+from datetime import timedelta
+
+import requests
 from odoo.exceptions import ValidationError
 
 from odoo import api, fields, models
-from datetime import timedelta
-import requests
 
 
 class property(models.Model):

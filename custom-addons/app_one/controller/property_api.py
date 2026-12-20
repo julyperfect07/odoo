@@ -24,6 +24,32 @@ def valid_response(data, status=200, pagination_info=None):
 
 
 class PropertyApi(http.Controller):
+    # @http.route("/v1/property", methods=["POST"], type="http", auth="none", csrf=False)
+    # def post_property(self):
+    #     args = request.httprequest.data.decode()
+    #     vals = json.loads(args)
+    #     if not vals.get("name"):
+    #         return request.make_json_response(
+    #             {
+    #                 "message": "Name is required",
+    #             },
+    #             status=400,
+    #         )
+
+    #     try:
+    #         res = request.env["property"].sudo().create(vals)
+    #         if res:
+    #             return request.make_json_response(
+    #                 {
+    #                     "message": "Property Created Successfully",
+    #                     "id": res.id,
+    #                     "name": res.name,
+    #                 },
+    #                 status=201,
+    #             )
+    #     except Exception as error:
+    #         return request.make_json_response({"message": error}, status=400)
+
     @http.route("/v1/property", methods=["POST"], type="http", auth="none", csrf=False)
     def post_property(self):
         args = request.httprequest.data.decode()
@@ -37,18 +63,28 @@ class PropertyApi(http.Controller):
             )
 
         try:
-            res = request.env["property"].sudo().create(vals)
+            # res = request.env["property"].sudo().create(vals)
+            cr = request.env.cr
+            # name is translatable, so its column stores JSON: {"en_US": "..."}
+            vals["name"] = json.dumps({"en_US": vals["name"]})
+            columns = ", ".join(vals.keys())
+            values = ", ".join(["%s"] * len(vals))
+            query = f"""INSERT INTO property ({columns}) VALUES ({values}) RETURNING id , name"""
+            cr.execute(query, tuple(vals.values()))
+            res = cr.fetchone()
             if res:
                 return request.make_json_response(
                     {
                         "message": "Property Created Successfully",
-                        "id": res.id,
-                        "name": res.name,
+                        "id": res[0],
+                        "name": res[1],
                     },
                     status=201,
                 )
         except Exception as error:
-            return request.make_json_response({"message": error}, status=400)
+            # a SQL error breaks the transaction; roll back so Odoo can finish the request
+            request.env.cr.rollback()
+            return request.make_json_response({"message": str(error)}, status=400)
 
     @http.route(
         "/v1/property/json", methods=["POST"], type="json", auth="none", csrf=False

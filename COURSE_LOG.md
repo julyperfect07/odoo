@@ -629,6 +629,18 @@ Each new property gets an automatic reference like `PRT00001`.
 - **Imports must match the call:** `import math` goes with `math.ceil(...)`, and `from math import ceil` goes with `ceil(...)`. Mistakes I made: no import at all ("name 'math' is not defined"), then `from math import ceil` while still calling `math.ceil`.
 - A page past the end returns 404 "no properties"
 
+## Lesson 43: Calling an API from Odoo with `requests` (`c798496`, 2026-12-20)
+
+- **`import requests`**: the Python library for making HTTP calls from inside Odoo
+- `get_properties` on the property model:
+  - `response = requests.get("http://127.0.0.1:8069/v1/property", data=payload)`
+  - `if response:` is true only for a 2xx status. A 404 counts as false, so a wrong URL fails **silently** (the method returns `None`).
+  - `try/except` with `raise ValidationError(str(error))` shows connection errors to the user as a pop-up
+  - For a GET, filters belong in the URL: `params={"state": "draft"}` becomes `?state=draft`. `data=` sends a body.
+- **A header button** `name="get_properties" type="object"` runs it
+  - A button only acts on a returned **action dict**. Returning `response.content` shows nothing: use `print` to see it.
+- Mistake I made: calling `/v1/properties`, a URL that doesn't exist. The route is `/v1/property/`.
+
 ---
 
 ## Dev workflow lessons (from working with Claude)

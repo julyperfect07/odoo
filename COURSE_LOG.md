@@ -595,6 +595,17 @@ Each new property gets an automatic reference like `PRT00001`.
 - Mistake I made: I named the delete method `fetch_property`, the same as the GET method. In a Python class, a second method with the same name **replaces** the first, so the GET route disappeared and returned "405 Method Not Allowed". Every route method needs its own name.
 - Keep response keys consistent (`"message"`, not sometimes `"Message"`), so callers can read the same key
 
+## Lesson 40: Listing properties with a filter from the URL (`f4cc76a`, 2026-12-14)
+
+- **`GET /v1/property/`** returns every property as a JSON list. `?state=draft` filters it.
+  - Reading the query string: `parse_qs(request.httprequest.query_string.decode("utf-8"))` gives a dict of **lists**, like `{"state": ["draft"]}`, so take `[0]`
+  - Building the domain: start with `[]`, then `domain += [("state", "=", value)]` only if the parameter was sent
+  - No results: 404 "no properties"
+  - The answer: `[{"id": p.id, "name": p.name} for p in properties]`
+- Mistakes I made:
+  - `domain += "draft"` adds a **string** to a list, which splits it into letters: "string index out of range". A domain needs `(field, operator, value)` tuples.
+  - `[ {...} ] for p in properties`, with the `for` **outside** the brackets, is a generator, not a list. The API answered `"<generator object ...>"`. The `for` goes inside: `[ {...} for p in properties ]`.
+
 ---
 
 ## Dev workflow lessons (from working with Claude)

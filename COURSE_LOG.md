@@ -606,6 +606,16 @@ Each new property gets an automatic reference like `PRT00001`.
   - `domain += "draft"` adds a **string** to a list, which splits it into letters: "string index out of range". A domain needs `(field, operator, value)` tuples.
   - `[ {...} ] for p in properties`, with the `for` **outside** the brackets, is a generator, not a list. The API answered `"<generator object ...>"`. The `for` goes inside: `[ {...} for p in properties ]`.
 
+## Lesson 41: Response helpers for the API (`0066afd`, 2026-12-20)
+
+- **Two module-level functions** in the controller file, so every endpoint answers in the same shape:
+  - `valid_response(data, status=200)` returns `{"message": "Successful", "data": data}`
+  - `invalid_response(error, status=400)` returns `{"error": error}`
+  - **Defaults** on `status` let callers leave it out. Without them, `valid_response({...})` failed with "missing 1 required positional argument: 'status'".
+- Pass a **plain string** as the error, because the helper already adds the `"error"` key. Passing `{"message": ...}` nests it as `{"error": {"message": ...}}`.
+- Exceptions go through `str(error)`
+- Mistake I made: the key `"Messsage "` had three s's and a trailing space. A JSON key must be typed exactly by callers, so typos and spaces matter.
+
 ---
 
 ## Dev workflow lessons (from working with Claude)

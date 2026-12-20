@@ -1,7 +1,10 @@
-from odoo import http
 import json
-from odoo.http import request
+from math import ceil
 from urllib.parse import parse_qs
+
+from odoo.http import request
+
+from odoo import http
 
 
 def invalid_response(error, status=400):
@@ -9,8 +12,10 @@ def invalid_response(error, status=400):
     return request.make_json_response(request_body, status=status)
 
 
-def valid_response(data, status=200):
+def valid_response(data, status=200, pagination_info=None):
     request_body = {"message": "Successful", "data": data}
+    if pagination_info:
+        request_body["pagination"] = pagination_info
 
     return request.make_json_response(
         request_body,
@@ -141,9 +146,26 @@ class PropertyApi(http.Controller):
         try:
             params = parse_qs(request.httprequest.query_string.decode("utf-8"))
             property_domain = []
+            page = offset = None
+            limit = 5
+            if params:
+                if params.get("limit"):
+                    limit = int(params.get("limit")[0])
+                if params.get("page"):
+                    page = int(params.get("page")[0])
+
+            if page:
+                offset = (page * limit) - limit
             if params.get("state"):
                 property_domain += [("state", "=", params.get("state")[0])]
-            properties = request.env["property"].sudo().search(property_domain)  # noqa: F821
+            properties = (
+                request.env["property"]
+                .sudo()
+                .search(property_domain, offset=offset, limit=limit, order="id desc")
+            )  # noqa: F821
+            properties_count = (
+                request.env["property"].sudo().search_count(property_domain)
+            )  # noqa: F821
             if not properties:
                 return invalid_response("no properties", status=404)
             return valid_response(
@@ -154,6 +176,12 @@ class PropertyApi(http.Controller):
                     }
                     for property in properties
                 ],
+                pagination_info={
+                    "page": page if page else 1,
+                    "limit": limit,
+                    "pages": ceil(properties_count / limit) if limit else 1,
+                    "count": properties_count,
+                },
                 status=200,
             )
         except Exception as error:

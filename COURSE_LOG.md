@@ -616,6 +616,19 @@ Each new property gets an automatic reference like `PRT00001`.
 - Exceptions go through `str(error)`
 - Mistake I made: the key `"Messsage "` had three s's and a trailing space. A JSON key must be typed exactly by callers, so typos and spaces matter.
 
+## Lesson 42: Pagination for the property list (`78eb2a3`, 2026-12-20)
+
+- **Query parameters** `?page=2&limit=2`, read with `parse_qs` and turned into numbers with `int(...)`. The default limit is 5.
+- **`offset = (page * limit) - limit`**: page 1 starts at 0, page 2 at `limit`, and so on
+- **`search(domain, offset=offset, limit=limit, order="id desc")`** returns only that page, newest first
+  - `limit=0` means **no limit** in Odoo, so it returns everything
+- **`search_count(domain)`** gives the total number of matches, using the **same domain** so filters are counted correctly
+- **Pagination info in the answer:** `page`, `limit`, `pages` = `ceil(count / limit)` (round **up**: 5 / 2 = 2.5, so 3 pages), and `count`
+  - `valid_response` got an optional `pagination_info=None`, added to the body only when it's passed
+  - `if limit else 1` avoids dividing by zero
+- **Imports must match the call:** `import math` goes with `math.ceil(...)`, and `from math import ceil` goes with `ceil(...)`. Mistakes I made: no import at all ("name 'math' is not defined"), then `from math import ceil` while still calling `math.ceil`.
+- A page past the end returns 404 "no properties"
+
 ---
 
 ## Dev workflow lessons (from working with Claude)

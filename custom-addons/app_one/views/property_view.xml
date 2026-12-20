@@ -38,6 +38,7 @@
                     <widget name="web_ribbon" title="Sold" bg_color="text-bg-success" invisible="state != 'sold'" />
                     <header>
                         <button name="action" type="object" class="btn-primary" string="Action" />
+                        <button name="get_properties" type="object" class="btn-primary" string="Test get properties" />
                         <button
                             name="action_draft"
                             type="object"

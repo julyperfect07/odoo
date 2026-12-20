@@ -2,6 +2,7 @@ from odoo.exceptions import ValidationError
 
 from odoo import api, fields, models
 from datetime import timedelta
+import requests
 
 
 class property(models.Model):
@@ -162,6 +163,15 @@ class property(models.Model):
                     ],
                 }
             )
+
+    def get_properties(self):
+        payload = dict()
+        try:
+            response = requests.get("http://127.0.0.1:8069/v1/property", data=payload)
+            if response:
+                return response.content
+        except Exception as error:
+            raise ValidationError(str(error))
 
     def action_open_related_owner(self):
         action = self.env["ir.actions.actions"]._for_xml_id("app_one.owner_action")

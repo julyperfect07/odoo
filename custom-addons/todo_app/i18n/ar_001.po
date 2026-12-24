@@ -1,0 +1,316 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* todo_app
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-24 16:35+0000\n"
+"PO-Revision-Date: 2026-12-24 16:35+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: todo_app
+#: model_terms:ir.ui.view,arch_db:todo_app.todo_report_template
+msgid "<strong>Assign To:</strong>"
+msgstr "<strong>مسند إلى:</strong>"
+
+#. module: todo_app
+#: model_terms:ir.ui.view,arch_db:todo_app.todo_report_template
+msgid "<strong>Description:</strong>"
+msgstr "<strong>الوصف:</strong>"
+
+#. module: todo_app
+#: model_terms:ir.ui.view,arch_db:todo_app.todo_report_template
+msgid "<strong>Due Date:</strong>"
+msgstr "<strong>تاريخ الاستحقاق:</strong>"
+
+#. module: todo_app
+#: model_terms:ir.ui.view,arch_db:todo_app.todo_report_template
+msgid "<strong>Estimated Time:</strong>"
+msgstr "<strong>الوقت المقدر:</strong>"
+
+#. module: todo_app
+#: model_terms:ir.ui.view,arch_db:todo_app.todo_report_template
+msgid "<strong>TASK:</strong>"
+msgstr "<strong>المهمة:</strong>"
+
+#. module: todo_app
+#: model_terms:ir.ui.view,arch_db:todo_app.todo_report_template
+msgid "<strong>Total Time</strong>"
+msgstr "<strong>الوقت الإجمالي</strong>"
+
+#. module: todo_app
+#: model:ir.model.fields,field_description:todo_app.field_todo_task__active
+msgid "Active"
+msgstr "نشط"
+
+#. module: todo_app
+#: model:ir.ui.menu,name:todo_app.all_tasks
+msgid "All Tasks"
+msgstr "جميع المهام"
+
+#. module: todo_app
+#: model:ir.actions.act_window,name:todo_app.tasks_action
+msgid "All tasks"
+msgstr "جميع المهام"
+
+#. module: todo_app
+#: model_terms:ir.ui.view,arch_db:todo_app.to_do_search_view
+msgid "Archived"
+msgstr "مؤرشف"
+
+#. module: todo_app
+#: model:ir.actions.act_window,name:todo_app.show_assign_model_wizard_action
+msgid "Assign Action"
+msgstr "إسناد المهام"
+
+#. module: todo_app
+#: model:ir.model.fields,field_description:todo_app.field_assign__assign_to_id
+#: model:ir.model.fields,field_description:todo_app.field_todo_task__assign_to_id
+#: model_terms:ir.ui.view,arch_db:todo_app.to_do_search_view
+msgid "Assign To"
+msgstr "مسند إلى"
+
+#. module: todo_app
+#: model_terms:ir.ui.view,arch_db:todo_app.show_assign_model_wizard_view_form
+msgid "Cancel"
+msgstr "إلغاء"
+
+#. module: todo_app
+#: model:ir.actions.server,name:todo_app.task_closed_action
+#: model:ir.model.fields.selection,name:todo_app.selection__todo_task__status__closed
+msgid "Closed"
+msgstr "مغلقة"
+
+#. module: todo_app
+#: model:ir.model.fields.selection,name:todo_app.selection__todo_task__status__completed
+#: model_terms:ir.ui.view,arch_db:todo_app.to_do_search_view
+msgid "Completed"
+msgstr "مكتملة"
+
+#. module: todo_app
+#: model_terms:ir.ui.view,arch_db:todo_app.show_assign_model_wizard_view_form
+msgid "Confirm"
+msgstr "تأكيد"
+
+#. module: todo_app
+#: model:ir.model,name:todo_app.model_res_partner
+msgid "Contact"
+msgstr "جهة الاتصال"
+
+#. module: todo_app
+#: model:ir.model.fields,field_description:todo_app.field_assign__create_uid
+#: model:ir.model.fields,field_description:todo_app.field_todo_line__create_uid
+#: model:ir.model.fields,field_description:todo_app.field_todo_task__create_uid
+msgid "Created by"
+msgstr "أنشئ بواسطة"
+
+#. module: todo_app
+#: model:ir.model.fields,field_description:todo_app.field_assign__create_date
+#: model:ir.model.fields,field_description:todo_app.field_todo_line__create_date
+#: model:ir.model.fields,field_description:todo_app.field_todo_task__create_date
+msgid "Created on"
+msgstr "أنشئ في"
+
+#. module: todo_app
+#: model:ir.model.fields,field_description:todo_app.field_todo_line__date
+#: model_terms:ir.ui.view,arch_db:todo_app.todo_report_template
+msgid "Date"
+msgstr "التاريخ"
+
+#. module: todo_app
+#: model:ir.model.fields,field_description:todo_app.field_todo_line__description
+#: model:ir.model.fields,field_description:todo_app.field_todo_task__description
+#: model_terms:ir.ui.view,arch_db:todo_app.todo_report_template
+msgid "Description"
+msgstr "الوصف"
+
+#. module: todo_app
+#: model:ir.model.fields,field_description:todo_app.field_assign__display_name
+#: model:ir.model.fields,field_description:todo_app.field_todo_line__display_name
+#: model:ir.model.fields,field_description:todo_app.field_todo_task__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: todo_app
+#: model:ir.model.fields,field_description:todo_app.field_todo_task__due_date
+#: model_terms:ir.ui.view,arch_db:todo_app.to_do_search_view
+msgid "Due Date"
+msgstr "تاريخ الاستحقاق"
+
+#. module: todo_app
+#: model:ir.model.fields,field_description:todo_app.field_todo_task__estimated_time
+msgid "Estimated Time"
+msgstr "الوقت المقدر"
+
+#. module: todo_app
+#: model_terms:ir.ui.view,arch_db:todo_app.todo_report_template
+msgid "H"
+msgstr "س"
+
+#. module: todo_app
+#: model:ir.model.fields,field_description:todo_app.field_assign__id
+#: model:ir.model.fields,field_description:todo_app.field_todo_line__id
+#: model:ir.model.fields,field_description:todo_app.field_todo_task__id
+msgid "ID"
+msgstr "المعرّف"
+
+#. module: todo_app
+#: model:ir.model.fields.selection,name:todo_app.selection__todo_task__status__in_progress
+#: model_terms:ir.ui.view,arch_db:todo_app.to_do_search_view
+msgid "In Progress"
+msgstr "قيد التنفيذ"
+
+#. module: todo_app
+#: model:ir.model.fields,field_description:todo_app.field_todo_task__is_late
+msgid "Is Late"
+msgstr "متأخرة"
+
+#. module: todo_app
+#: model:ir.model.fields,field_description:todo_app.field_assign__write_uid
+#: model:ir.model.fields,field_description:todo_app.field_todo_line__write_uid
+#: model:ir.model.fields,field_description:todo_app.field_todo_task__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: todo_app
+#: model:ir.model.fields,field_description:todo_app.field_assign__write_date
+#: model:ir.model.fields,field_description:todo_app.field_todo_line__write_date
+#: model:ir.model.fields,field_description:todo_app.field_todo_task__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: todo_app
+#: model:ir.model.fields,field_description:todo_app.field_todo_task__line_ids
+msgid "Line"
+msgstr "السطر"
+
+#. module: todo_app
+#: model:ir.model.fields,field_description:todo_app.field_todo_task__name
+msgid "Name"
+msgstr "الاسم"
+
+#. module: todo_app
+#: model:ir.model.fields.selection,name:todo_app.selection__todo_task__status__new
+#: model_terms:ir.ui.view,arch_db:todo_app.to_do_search_view
+msgid "New"
+msgstr "جديدة"
+
+#. module: todo_app
+#: model:ir.model.fields,field_description:todo_app.field_todo_task__ref
+msgid "Ref"
+msgstr "المرجع"
+
+#. module: todo_app
+#: model_terms:ir.ui.view,arch_db:todo_app.to_do_form_view
+msgid "Set to In progress"
+msgstr "تعيين قيد التنفيذ"
+
+#. module: todo_app
+#: model_terms:ir.ui.view,arch_db:todo_app.to_do_form_view
+msgid "Set to New"
+msgstr "تعيين كجديدة"
+
+#. module: todo_app
+#: model_terms:ir.ui.view,arch_db:todo_app.to_do_form_view
+msgid "Set to completed"
+msgstr "تعيين كمكتملة"
+
+#. module: todo_app
+#: model:ir.model.fields,field_description:todo_app.field_todo_task__status
+#: model_terms:ir.ui.view,arch_db:todo_app.to_do_search_view
+msgid "Status"
+msgstr "الحالة"
+
+#. module: todo_app
+#: model:ir.model.fields,field_description:todo_app.field_assign__task_ids
+#: model:ir.model.fields,field_description:todo_app.field_res_partner__task_ids
+#: model:ir.model.fields,field_description:todo_app.field_res_users__task_ids
+#: model:ir.model.fields,field_description:todo_app.field_todo_line__task_id
+msgid "Task"
+msgstr "المهمة"
+
+#. module: todo_app
+#: model:ir.actions.server,name:todo_app.task_automation_due_date_ir_actions_server
+msgid "Task : Check Due Date"
+msgstr "المهمة: التحقق من تاريخ الاستحقاق"
+
+#. module: todo_app
+#: model_terms:ir.ui.view,arch_db:todo_app.view_partner_form_inheritt
+msgid "Tasks"
+msgstr "المهام"
+
+#. module: todo_app
+#: model:ir.model.fields,field_description:todo_app.field_todo_line__time
+msgid "Time"
+msgstr "الوقت"
+
+#. module: todo_app
+#: model_terms:ir.ui.view,arch_db:todo_app.todo_report_template
+msgid "Timesheet"
+msgstr "سجل الوقت"
+
+#. module: todo_app
+#: model:ir.ui.menu,name:todo_app.todo_task_root
+msgid "To-Do"
+msgstr "قائمة المهام"
+
+#. module: todo_app
+#: model:ir.model,name:todo_app.model_todo_task
+msgid "To-Do Task"
+msgstr "مهمة"
+
+#. module: todo_app
+#: model:ir.actions.report,name:todo_app.todo_report_action
+msgid "Todo report"
+msgstr "تقرير المهام"
+
+#. module: todo_app
+#: model:ir.model,name:todo_app.model_todo_line
+msgid "TodoLine"
+msgstr "سطر المهمة"
+
+#. module: todo_app
+#: model:ir.model.fields,field_description:todo_app.field_todo_task__total_time
+msgid "Total Time"
+msgstr "الوقت الإجمالي"
+
+#. module: todo_app
+#. odoo-python
+#: code:addons/todo_app/models/todo_task.py:0
+#, python-format
+msgid "Total is bigger than estimated"
+msgstr "الوقت الإجمالي أكبر من الوقت المقدر"
+
+#. module: todo_app
+#: model_terms:ir.ui.view,arch_db:todo_app.to_do_form_view
+msgid "Total time"
+msgstr "الوقت الإجمالي"
+
+#. module: todo_app
+#. odoo-python
+#: code:addons/todo_app/models/todo_task.py:0
+#, python-format
+msgid "You can't update when closed or completed"
+msgstr "لا يمكنك التعديل عندما تكون المهمة مغلقة أو مكتملة"
+
+#. module: todo_app
+#: model:ir.model,name:todo_app.model_assign
+msgid "assign to model"
+msgstr "معالج إسناد المهام"
+
+#. module: todo_app
+#: model_terms:ir.ui.view,arch_db:todo_app.todo_report_template
+msgid "h"
+msgstr "س"
+
+#. module: todo_app
+#: model_terms:ir.ui.view,arch_db:todo_app.todo_report_template
+msgid "time"
+msgstr "الوقت"

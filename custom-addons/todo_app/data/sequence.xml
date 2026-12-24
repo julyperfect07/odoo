@@ -1,0 +1,11 @@
+<odoo>
+    <data>
+        <record id="todo_seqence" model="ir.sequence">
+            <field name="name">Todo sequence</field>
+            <field name="code">todo_sequence</field>
+            <field name="prefix">TS</field>
+            <field name="padding">10</field>
+            <field name="company_id" eval="False" />
+        </record>
+    </data>
+</odoo>

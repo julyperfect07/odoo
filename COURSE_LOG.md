@@ -641,6 +641,18 @@ Each new property gets an automatic reference like `PRT00001`.
   - A button only acts on a returned **action dict**. Returning `response.content` shows nothing: use `print` to see it.
 - Mistake I made: calling `/v1/properties`, a URL that doesn't exist. The route is `/v1/property/`.
 
+## Lesson 44: Creating a property with raw SQL (`12ed4ca`, 2026-12-20)
+
+- **`request.env.cr`** is the database cursor. `cr.execute(query, params)` runs SQL directly, and `cr.fetchone()` reads one result row as a **tuple**, so use `res[0]` and `res[1]`, not `res.id`.
+- `INSERT INTO property (cols) VALUES (%s, ...) RETURNING id, name`. The column names are built from the body's keys, and the values are passed as `%s` placeholders (safe from SQL injection).
+  - The column names come straight from the request, so a real API should check them against the model's fields first
+- **Raw SQL skips the ORM:** no defaults (`active`, `state`, `create_time` stay empty), no `create_uid`/`create_date`, no `ref` sequence, no Python constraints
+  - With `active` empty, the record counts as archived, so the API's own GET answered 404 for it
+- **Translated fields are JSON in the database.** `name` has `translate=True`, so its column stores `{"en_US": "..."}`. A plain string fails with "invalid input syntax for type json". Send `json.dumps({"en_US": name})`.
+- **After a SQL error the transaction is broken.** Even if `except` catches it, Odoo's next query on the same connection fails ("current transaction is aborted"), and the request turns into a 500. The fix is `request.env.cr.rollback()` at the start of `except`.
+- Testing tip: with curl or Postman, send the body as JSON (`Content-Type: application/json`, or raw → JSON). Otherwise Odoo reads it as a form.
+- Mistake I made: `""""` (four quotes) at the end of the query string: "unterminated string literal"
+
 ---
 
 ## Dev workflow lessons (from working with Claude)

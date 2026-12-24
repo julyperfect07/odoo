@@ -1,6 +1,6 @@
 from odoo.exceptions import ValidationError
 
-from odoo import api, fields, models
+from odoo import _, api, fields, models
 
 
 class Task(models.Model):
@@ -8,6 +8,7 @@ class Task(models.Model):
     _description = "To-Do Task"
     name = fields.Char(required=True)
     assign_to_id = fields.Many2one("res.partner")
+    ref = fields.Char(default="New", readonly=1)
     description = fields.Text()
     due_date = fields.Date()
     # in lines the second argument must match the one 2 many that lists the lines
@@ -56,18 +57,35 @@ class Task(models.Model):
             for line in rec.line_ids:
                 total += line.time
             if total > rec.estimated_time:
-                raise ValidationError("Total is bigger than estimated")
+                raise ValidationError(_("Total is bigger than estimated"))
 
     def action_closed(self):
         for rec in self:
             rec.status = "closed"
 
     def check_due_date(self):
-        task_ids = self.search([])
+        task_ids = self.search([("status", "not in", ["closed", "completed"])])
 
         for rec in task_ids:
             if rec.due_date and rec.due_date < fields.date.today():
                 rec.is_late = True
+
+    def create(self, vals):
+        res = super().create(vals)
+
+        if res.ref == "New":
+            res.ref = self.env["ir.sequence"].next_by_code("todo_sequence")
+        return res
+
+    def write(self, vals):
+        for rec in self:
+            if vals.get("status") != "closed" and (
+                rec.status == "closed" or rec.status == "completed"
+            ):
+                raise ValidationError(_("You can't update when closed or completed"))
+        res = super().write(vals)
+
+        return res
 
 
 class TodoLine(models.Model):

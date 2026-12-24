@@ -1,0 +1,25 @@
+<odoo>
+    <record id="show_assign_model_wizard_view_form" model="ir.ui.view">
+        <field name="name">Assign Model</field>
+        <field name="model">assign</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="assign_to_id" />
+                    <field name="task_ids" />
+                </group>
+                <footer>
+                    <button string="Cancel" class="btn-secondary" special="cancel" />
+                    <button string="Confirm" type="object" name="action_confirm" class="btn-primary" />
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="show_assign_model_wizard_action" model="ir.actions.act_window">
+        <field name="name">Assign Action</field>
+        <field name="res_model">assign</field>
+        <field name="target">new</field>
+        <field name="view_mode">form</field>
+        <field name="binding_model_id" ref="model_todo_task" />
+    </record>
+</odoo>

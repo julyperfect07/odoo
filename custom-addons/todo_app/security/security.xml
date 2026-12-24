@@ -1,0 +1,24 @@
+<odoo>
+    <record id="category_todo_id" model="ir.module.category">
+        <field name="name">Todo Category</field>
+    </record>
+    <record id="task_manager" model="res.groups">
+        <field name="name">Task Manager</field>
+        <field name="category_id" ref="todo_app.category_todo_id" />
+    </record>
+    <record id="task_user" model="res.groups">
+        <field name="name">Task User</field>
+        <field name="category_id" ref="todo_app.category_todo_id" />
+    </record>
+    <record id="todo_record_rule_by_user" model="ir.rule">
+        <field name="name">todo.by.user</field>
+        <field name="model_id" ref="todo_app.model_todo_task" />
+        <field name="groups" eval="[(4, ref('todo_app.task_user'))]" />
+        <!-- the ir rule model grants you access to the user object so u can get info about the logged in user -->
+        <field name="domain_force">[("assign_to_id", "=", user.partner_id.id)]</field>
+        <field name="perm_read" eval="True" />
+        <field name="perm_write" eval="True" />
+        <field name="perm_create" eval="False" />
+        <field name="perm_unlink" eval="False" />
+    </record>
+</odoo>

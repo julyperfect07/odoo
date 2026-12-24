@@ -653,6 +653,44 @@ Each new property gets an automatic reference like `PRT00001`.
 - Testing tip: with curl or Postman, send the body as JSON (`Content-Type: application/json`, or raw → JSON). Otherwise Odoo reads it as a form.
 - Mistake I made: `""""` (four quotes) at the end of the query string: "unterminated string literal"
 
+## Lesson 45: Practice task 3, To-Do phase three (`7f84f4d`, 2026-12-24)
+
+- **Sequence** `TS0000000001`: a `ref` field, `data/sequence.xml` (prefix `TS`, padding 10), and a `create` override with `next_by_code("todo_sequence")`
+  - `company_id` `eval="False"` on the sequence, so tasks created through the API (no user, so no company) still get a number
+- **Bulk assignment wizard** (`assign`, a TransientModel):
+  - `task_ids` Many2many with `default=lambda self: self.env.context.get("active_ids")` holds the ticked tasks
+  - `assign_to_id` Many2one to `res.partner`
+  - Confirm runs `self.task_ids.write({"assign_to_id": self.assign_to_id.id})`
+  - The act_window gets `binding_model_id ref="model_todo_task"`, so it shows in the list's ⚙ Action menu without a server action
+  - **Many2one points to a model (table), not a field.** A One2many needs a Many2one back on the other model; a wizard uses a Many2many (its own link table)
+- **Update lock:** a `write` override checks **before** `super().write()`. It raises a `ValidationError` for completed or closed tasks, unless `vals.get("status") == "closed"`.
+  - It works everywhere: form, buttons, wizard, API
+  - The cron searches `[("status", "not in", ["closed", "completed"])]`, so it doesn't hit the lock
+  - A domain is `[ ( field, operator, value ) ]`: square brackets outside, round inside
+- **Arabic:** Python messages wrapped in `_()` (from `odoo import _`) so the export picks them up. Then Settings → Translations → Export (empty template, PO) into `i18n/todo_app.pot`, copied to `ar_001.po` and filled in.
+  - The browser can save it as `ar_001 (1).po`, and Odoo ignores that name
+- **Groups:**
+  - `security.xml` holds the category plus `task_manager` and `task_user`. It loads **before** the CSV.
+  - CSV: manager `1,1,1,1`, user `1,1,0,0` (write is needed to mark tasks completed), each row with its own id
+  - The record rule has `groups eval="[(4, ref('todo_app.task_user'))]"` and domain `[("assign_to_id", "=", user.partner_id.id)]`
+  - `res.users` are login accounts and `res.partner` are contacts; each user has a contact in `partner_id`
+- **REST API** (`controller/task_api.py`, with the helpers): `POST /v1/task` (201), `GET /v1/task/<int:task_id>`, `GET /v1/task` (`?status=`, `page`/`limit`), `PUT` and `DELETE` on `/v1/task/<int:task_id>`
+  - `<int:task_id>` in the URL is passed to the method **by name**
+  - The update lock also protects the API (400 with the message)
+- Mistakes I made along the way:
+  - `<record name=...>` instead of `id`
+  - padding 9 instead of 10
+  - `super(property, self)` copied from app_one
+  - `ir.action.act_windows`
+  - a bare `raise`
+  - `vals.status` on a dict
+  - `http.route` without `@`
+  - `.encode()` instead of `.decode()`, and `json.load` instead of `json.loads`
+  - `"todo_task"` instead of `"todo.task"` as a model name
+  - duplicate CSV ids
+  - a route URL without `<int:task_id>`
+  - `if params.get("page")` used to read `limit`
+
 ---
 
 ## Dev workflow lessons (from working with Claude)

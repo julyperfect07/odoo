@@ -1,0 +1,29 @@
+.property-list {
+    padding: 16px;
+}
+
+.property-list table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #fff;
+}
+
+.property-list th,
+.property-list td {
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+.property-list th {
+    background-color: #714b67; /* Odoo purple */
+    color: #fff;
+}
+
+.property-list tbody tr:nth-child(even) {
+    background-color: #f8f9fa;
+}
+
+.property-list tbody tr:hover {
+    background-color: #eee6ec;
+}

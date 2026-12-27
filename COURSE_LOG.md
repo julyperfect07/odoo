@@ -729,6 +729,17 @@ Each new property gets an automatic reference like `PRT00001`.
   - `<t t-esc="record.name" />` prints a value
 - **CSS:** every rule starts with `.property-list`, so it doesn't change the other tables in Odoo
 
+## Lesson 49: Loading records with the `rpc` service (`d928a88`, 2026-12-27)
+
+- **`this.rpc = useService("rpc")`** in `setup()`, before `loadRecords()` is called
+- **`await this.rpc("/web/dataset/call_kw", {...})`** calls any model method from JavaScript through Odoo's built-in route:
+  - `model`: `"property"`
+  - `method`: `"search_read"`
+  - `args: [[]]`: the outer list holds the arguments, and the inner `[]` is the empty domain (every record)
+  - `kwargs: {fields: ["id", "name", ...]}`: only the fields the table needs, plus `id` for `t-key`
+- **`orm` or `rpc`:** `orm.searchRead(...)` is a shortcut that makes this same kind of call. `rpc` can also call your own `type="json"` controllers.
+- Mistake I made: using `this.rpc(...)` without creating it in `setup()`, which gives `this.rpc is not a function`
+
 ---
 
 ## Dev workflow lessons (from working with Claude)

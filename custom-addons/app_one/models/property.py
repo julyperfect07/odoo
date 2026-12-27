@@ -218,7 +218,7 @@ class property(models.Model):
     #     res = super().unlink()
     #     print("Inside Delete")
     #     return res
-
+    @api.model
     def create(self, vals):
         res = super(property, self).create(vals)
 

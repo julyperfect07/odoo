@@ -749,6 +749,13 @@ Each new property gets an automatic reference like `PRT00001`.
   - Each upgrade writes the XML values again, over any edits made in the app. `<data noupdate="1">` stops that.
 - Mistake I made: forgetting the manifest line. Odoo gives no error, it just never reads the file.
 
+## Lesson 51: Auto-refreshing the OWL list (`72d1a91`, 2026-12-27)
+
+- **`setInterval(() => {this.loadRecords()}, 5000)`** in `setup()` reloads the records every 5 seconds, so changes made elsewhere show up without a refresh
+  - The arrow function keeps `this` pointing to the component
+- **`onWillUnmount(() => {clearInterval(this.intervalId)})`** stops the timer when the user leaves the page. Without it, the timer keeps calling the server, and each visit adds another one.
+- Mistake I made: replacing the first `this.loadRecords()` with the timer. `setInterval` waits 5 seconds before its first run, so the table started empty. Keep both.
+
 ---
 
 ## Dev workflow lessons (from working with Claude)

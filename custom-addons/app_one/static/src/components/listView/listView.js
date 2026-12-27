@@ -18,7 +18,7 @@ export class ListViewAction extends Component{
         this.rpc = useService("rpc")
         this.loadRecords()
         this.intervalId = setInterval(() => {this.loadRecords()}, 5000)
-
+        // so it doesnt crash when we leave the page and the interval is still running , so we clear the interval when we leave the page
         onWillUnmount(() => {clearInterval(this.intervalId)})
     }
     // async loadRecords(){
@@ -35,6 +35,31 @@ export class ListViewAction extends Component{
             kwargs : {fields : ["id", "name" , "postcode" , "date_availability"]}
         })
         this.state.records = result
+    }
+
+    async createRecord(){
+        await this.rpc("/web/dataset/call_kw", {
+            model: "property",
+            method : "create",
+            args : [{
+                name : "New Property",
+                postcode : "12345",
+                date_availability : "2023-01-01"
+            }],
+            kwargs : {}
+        })
+        this.loadRecords()
+    }
+
+    async deleteRecord(recordId){
+        await this.rpc("/web/dataset/call_kw", {
+            model: "property",
+            method : "unlink",
+            args : [[recordId]],
+            kwargs : {}
+        })
+        this.loadRecords()
+        
     }
 }
 

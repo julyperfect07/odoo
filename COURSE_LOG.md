@@ -691,6 +691,44 @@ Each new property gets an automatic reference like `PRT00001`.
   - a route URL without `<int:task_id>`
   - `if params.get("page")` used to read `limit`
 
+## Lesson 46: Excel report with `xlsxwriter` (`59588a5`, 2026-12-25)
+
+- **The flow:** a button in the list's `<header>` runs a Python method, the method returns a URL action, and a controller at that URL builds the file and sends it back
+- **`property_xlsx_report`** returns `{"type": "ir.actions.act_url", "url": ..., "target": "new"}`. The ticked records come from `self.env.context.get("active_ids")` and are put in the URL.
+- **The controller** (`reports/xlsx_property_report.py`) uses `type="http"` and `auth="user"`, so only logged-in users can download it
+  - `<string:property_ids>` arrives as text like `"[1, 2]"`. `literal_eval` turns it into a real list for `browse(...)`.
+- **Building the file:**
+  - `io.BytesIO()` is a file in memory, so nothing is saved on disk
+  - `xlsxwriter.Workbook(output, {"in_memory": True})`, then `add_worksheet("Properties")`
+  - `add_format({...})` describes a style, and `worksheet.write(row, col, value, format)` fills one cell. Rows and columns start at 0.
+  - `workbook.close()` must run before `output.getvalue()`
+- **The answer:** `request.make_response(data, headers=[...])`. `Content-Disposition: attachment; filename=...` makes the browser download it, and `Content-Type` says it's an Excel file.
+- Mistakes I made:
+  - `xslsxwriter` instead of `xlsxwriter`: `ModuleNotFoundError`, and Odoo didn't start
+  - `"bg-color"` instead of `"bg_color"` in the format
+
+## Lesson 47: First OWL client action (`6a7d96f`, 2026-12-27)
+
+- **OWL** is Odoo's JavaScript framework for the web client. A component is a JS class plus an XML template.
+- **Files** in `static/src/components/listView/`: `listView.js`, `listView.xml` and `listView.css`, all listed in the manifest under `assets` → `web.assets_backend`
+- **The JS file** starts with `/* @odoo-module */`, which lets it use `import`
+  - `class ListViewAction extends Component` with `static template = "app_one.ListView"`
+  - `registry.category("actions").add("app_one.action_list_view", ListViewAction)` registers it under a tag
+- **The template:** `<t t-name="app_one.ListView">` inside `<templates>`. `t-name` must match `static template`.
+- **Opening it from a menu:** an `ir.actions.client` record whose `tag` matches the registry name, and a `menuitem` that points to that action
+
+## Lesson 48: Loading records into the OWL list (`df48810`, 2026-12-27)
+
+- **`setup()`** runs first in a component's life cycle. State and services are prepared there.
+- **`useState({records: []})`** makes the state reactive: when `this.state.records` changes, the template redraws itself
+- **`useService("orm")`** gives access to the models from JavaScript
+  - `await this.orm.searchRead("property", [], [])` takes the model, the domain and the fields. An empty domain means every record, and an empty field list means every field.
+  - It's asynchronous, so it needs `async` / `await`. The table is empty at first and fills when the answer arrives.
+- **In the template:**
+  - `<t t-foreach="state.records" t-as="record" t-key="record.id">` repeats a row per record. OWL needs a unique `t-key`.
+  - `<t t-esc="record.name" />` prints a value
+- **CSS:** every rule starts with `.property-list`, so it doesn't change the other tables in Odoo
+
 ---
 
 ## Dev workflow lessons (from working with Claude)

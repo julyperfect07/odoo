@@ -15,11 +15,22 @@ export class ListViewAction extends Component{
         })
         // use service to fetch data from an orm
         this.orm = useService("orm")
+        this.rpc = useService("rpc")
         this.loadRecords()
     }
-    async loadRecords(){
+    // async loadRecords(){
+    //     // model u want to fetch from , domain , fields
+    //     const result = await this.orm.searchRead("property", [] , [])
+    //     this.state.records = result
+    // }
+     async loadRecords(){
         // model u want to fetch from , domain , fields
-        const result = await this.orm.searchRead("property", [] , [])
+        const result = await this.rpc("/web/dataset/call_kw", {
+            model: "property",
+            method : "search_read",
+            args : [[]],
+            kwargs : {fields : ["id", "name" , "postcode" , "date_availability"]}
+        })
         this.state.records = result
     }
 }

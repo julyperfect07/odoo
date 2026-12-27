@@ -740,6 +740,15 @@ Each new property gets an automatic reference like `PRT00001`.
 - **`orm` or `rpc`:** `orm.searchRead(...)` is a shortcut that makes this same kind of call. `rpc` can also call your own `type="json"` controllers.
 - Mistake I made: using `this.rpc(...)` without creating it in `setup()`, which gives `this.rpc is not a function`
 
+## Lesson 50: Creating a record from an XML data file (`8609797`, 2026-12-27)
+
+- **`data/data.xml`:** `<record id="property_01" model="property">` with one `<field name="...">` per value creates a real property when the module is installed or upgraded
+- **It must be listed in the manifest** under `"data"`. Order matters: it goes after `data/sequence.xml`, because the `create` override uses that sequence for `ref`.
+- **The normal rules still apply:** required fields, the unique name, and the `bedrooms` check
+- **No duplicates on upgrade:** Odoo remembers the record by its id (`app_one.property_01`) and updates the same one
+  - Each upgrade writes the XML values again, over any edits made in the app. `<data noupdate="1">` stops that.
+- Mistake I made: forgetting the manifest line. Odoo gives no error, it just never reads the file.
+
 ---
 
 ## Dev workflow lessons (from working with Claude)

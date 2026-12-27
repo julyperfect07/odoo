@@ -175,4 +175,14 @@
         <field name="active">True</field>
     </record>
     <menuitem id="property_menu_item" name="Properties" parent="property_menu" action="property_action" />
+    <record id="list_view_action" model="ir.actions.client">
+        <field name="name">Property List View</field>
+        <field name="tag">app_one.action_list_view</field>
+    </record>
+    <menuitem
+        id="property_list_view_menu_item"
+        name="Properties OWL"
+        parent="property_menu"
+        action="list_view_action"
+    />
 </odoo>

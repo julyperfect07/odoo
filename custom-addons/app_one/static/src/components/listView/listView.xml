@@ -1,0 +1,5 @@
+<templates xml:space="preserve">
+    <t t-name="app_one.ListView">
+        <h1>Hello World</h1>
+    </t>
+</templates>

@@ -1,23 +1,55 @@
 .property-list {
-    padding: 16px;
+    height: 100%;
+    padding: 24px;
+    overflow: auto; /* scroll when there are many records */
+}
+
+/* title on the left, create button on the right */
+.property-list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.property-list-header h1 {
+    margin: 0;
+    font-size: 24px;
 }
 
 .property-list table {
     width: 100%;
     border-collapse: collapse;
     background-color: #fff;
+    border-radius: 8px;
+    overflow: hidden; /* keeps the header inside the rounded corners */
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
 }
 
 .property-list th,
 .property-list td {
-    padding: 10px 12px;
+    padding: 12px 16px;
     text-align: left;
-    border-bottom: 1px solid #ddd;
+    vertical-align: middle;
+    border-bottom: 1px solid #e5e5e5;
 }
 
 .property-list th {
     background-color: #714b67; /* Odoo purple */
     color: #fff;
+    font-weight: 600;
+}
+
+/* Actions column: only as wide as the button, on the right */
+.property-list th:last-child,
+.property-list td:last-child {
+    width: 1%;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.property-list tbody tr:last-child td {
+    border-bottom: none;
 }
 
 .property-list tbody tr:nth-child(even) {

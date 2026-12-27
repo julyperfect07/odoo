@@ -1,13 +1,15 @@
 <templates xml:space="preserve">
     <t t-name="app_one.ListView">
-        <h1>Hello World</h1>
-        <button class="btn btn-primary" t-on-click="createRecord">Create Property</button>
         <div class="property-list">
+            <div class="property-list-header">
+                <h1>Properties</h1>
+                <button class="btn btn-primary" t-on-click="createRecord">Create Property</button>
+            </div>
             <table>
                 <thead>
                     <tr>
-                        <th>name</th>
-                        <th>PostCode</th>
+                        <th>Name</th>
+                        <th>Postcode</th>
                         <th>Date Availability</th>
                         <th>Actions</th>
                     </tr>
@@ -22,10 +24,13 @@
                                 <t t-esc="record.postcode" />
                             </td>
                             <td>
-                                <t t-esc="record.date_availability" />
+                                <t t-esc="record.date_availability or '-'" />
                             </td>
                             <td>
-                                <button class="btn btn-danger" t-on-click="deleteRecord.bind(this,record.id)">
+                                <button
+                                    class="btn btn-sm btn-outline-danger"
+                                    t-on-click="deleteRecord.bind(this,record.id)"
+                                >
                                     Delete
                                 </button>
                             </td>

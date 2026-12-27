@@ -756,6 +756,16 @@ Each new property gets an automatic reference like `PRT00001`.
 - **`onWillUnmount(() => {clearInterval(this.intervalId)})`** stops the timer when the user leaves the page. Without it, the timer keeps calling the server, and each visit adds another one.
 - Mistake I made: replacing the first `this.loadRecords()` with the timer. `setInterval` waits 5 seconds before its first run, so the table started empty. Keep both.
 
+## Lesson 52: Creating and deleting from the OWL list (`ef55bc8`, 2026-12-27)
+
+- **`createRecord`** calls `create` through `/web/dataset/call_kw` with `args: [{name: ..., postcode: ...}]`, then reloads the list
+- **`deleteRecord(recordId)`** calls `unlink` with `args: [[recordId]]` (a list of ids), then reloads the list
+- **Buttons in the template:**
+  - `t-on-click="createRecord"` passes the method, so it runs only on a click
+  - `t-on-click="deleteRecord.bind(this,record.id)"` fills in the row's id. `() => this.deleteRecord(record.id)` does the same.
+- **`@api.model` on the Python `create` override** is needed for calls from JavaScript. Without it, Odoo treats the first argument as record ids: "create() missing 1 required positional argument: 'vals'".
+- `name` has `size=10`, so "New Property" is saved as "New Proper". It must also be unique, so a second create fails until the first one is deleted.
+
 ---
 
 ## Dev workflow lessons (from working with Claude)

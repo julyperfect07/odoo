@@ -1,22 +1,24 @@
 <templates xml:space="preserve">
     <t t-name="app_one.formView">
-        <div class="p-3">
-            <div class="mb-3">
-                <label>name</label>
-                <input t-model="state.name" placeholder="Name" />
+        <div class="property-form">
+            <div class="property-form-fields">
+                <div class="property-form-field">
+                    <label>Name</label>
+                    <input t-model="state.name" placeholder="Name" />
+                </div>
+                <div class="property-form-field">
+                    <label>Postcode</label>
+                    <input t-model="state.postcode" placeholder="Postcode" />
+                </div>
+                <div class="property-form-field">
+                    <label>Date Availability</label>
+                    <input t-model="state.date" type="date" />
+                </div>
             </div>
-            <div class="mb-3">
-                <label>Postcode</label>
-                <input t-model="state.postcode" placeholder="Postcode" />
-            </div>
-            <div class="mb-3">
-                <label>Date</label>
-                <input t-model="state.date" type="date" placeholder="Date" />
-            </div>
-            <div class="footer">
-                <button t-on-click="this.createRecord">Save</button>
-                <button t-on-click="this.cancel">Cancel</button>
+            <div class="property-form-footer">
+                <button class="btn btn-secondary" t-on-click="this.cancel">Cancel</button>
+                <button class="btn btn-primary" t-on-click="this.createRecord">Save</button>
             </div>
         </div>
-    </t>    
+    </t>
 </templates>

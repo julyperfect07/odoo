@@ -67,6 +67,11 @@ export class ListViewAction extends Component{
     toggleCreateForm(){{
         this.state.showCreateForm = !this.state.showCreateForm
     }}
+
+    onRecordCreated(){
+        this.state.showCreateForm = false
+        this.loadRecords()
+    }
 }
 
 registry.category("actions").add("app_one.action_list_view" , ListViewAction)

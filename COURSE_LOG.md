@@ -779,6 +779,19 @@ Each new property gets an automatic reference like `PRT00001`.
   - the manifest paths pointed to `listView/` instead of `formView/`
   - calling `this.loadRecords()`, which belongs to the list component, not the form
 
+## Lesson 54: Showing the form inside the list view (`9a9e62e`, 2026-12-28)
+
+- **Using one component inside another** takes three steps:
+  - import it: `import { FormView } from "@app_one/components/formView/formView"` (the path leaves out `static/src`)
+  - register it: `static components = {FormView}`
+  - place it in the template: `<FormView t-if="state.showCreateForm" />`
+- **`toggleCreateForm()`** flips `this.state.showCreateForm` with `!`, so one button opens and closes the form
+- **`t-if` / `t-else=""`** switch the button's text between "Close Form" and "Create Property". `t-else` takes no condition.
+- After a save, the new row appears when the 5-second timer reloads the list
+- Mistakes I made:
+  - importing the component without placing its tag, so only the button's text changed
+  - `<FormVIew>` instead of `<FormView>`: the tag must match the imported name exactly
+
 ---
 
 ## Dev workflow lessons (from working with Claude)

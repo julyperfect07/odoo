@@ -1,0 +1,47 @@
+/* white card, same look as the table below it */
+.property-form {
+    margin-bottom: 16px;
+    padding: 20px;
+    background-color: #fff;
+    border-top: 3px solid #714b67; /* Odoo purple */
+    border-radius: 8px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+}
+
+/* fields side by side, they wrap on small screens */
+.property-form-fields {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.property-form-field {
+    flex: 1 1 200px;
+}
+
+.property-form-field label {
+    display: block;
+    margin-bottom: 4px;
+    font-weight: 600;
+}
+
+.property-form-field input {
+    width: 100%;
+    height: 38px;
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.property-form-field input:focus {
+    border-color: #714b67;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(113, 75, 103, 0.2);
+}
+
+.property-form-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 20px;
+}

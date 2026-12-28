@@ -8,7 +8,11 @@
                     <t t-else="">Create Property</t>
                 </button>
             </div>
-            <FormView t-if="state.showCreateForm" />
+            <FormView
+                t-if="state.showCreateForm"
+                onRecordCreated.bind="onRecordCreated"
+                onCancel.bind="toggleCreateForm"
+            />
             <table>
                 <thead>
                     <tr>

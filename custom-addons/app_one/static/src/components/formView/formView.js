@@ -4,6 +4,7 @@ import {useService} from "@web/core/utils/hooks"
 
 export class FormView extends Component{
     static template= "app_one.formView"
+    static props = {onRecordCreated : Function, onCancel : Function}
     setup(){
         this.state = useState({
             name : "",
@@ -26,12 +27,13 @@ export class FormView extends Component{
             }],
             kwargs : {}
         })
-        this.cancel()
+        this.props.onRecordCreated()
     }
 
     cancel(){
         this.state.name = ""
         this.state.postcode = ""
         this.state.date = ""
+        this.props.onCancel()
     }
 }

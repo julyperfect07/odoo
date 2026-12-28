@@ -3,8 +3,12 @@
         <div class="property-list">
             <div class="property-list-header">
                 <h1>Properties</h1>
-                <button class="btn btn-primary" t-on-click="createRecord">Create Property</button>
+                <button class="btn btn-primary" t-on-click="toggleCreateForm">
+                    <t t-if="state.showCreateForm">Close Form</t>
+                    <t t-else="">Create Property</t>
+                </button>
             </div>
+            <FormView t-if="state.showCreateForm" />
             <table>
                 <thead>
                     <tr>

@@ -5,9 +5,11 @@ import { Component , useState, onWillUnmount } from "@odoo/owl";
 import {registry} from "@web/core/registry"
 // use service to fetch data from an orm
 import {useService} from "@web/core/utils/hooks"
+import { FormView } from "@app_one/components/formView/formView"
 
 export class ListViewAction extends Component{
     static template = "app_one.ListView"
+    static components = {FormView}
 // first stage of the compnent life cycle is setup , here where u can setup ur component
     setup(){
         this.state = useState({
@@ -61,6 +63,10 @@ export class ListViewAction extends Component{
         this.loadRecords()
         
     }
+
+    toggleCreateForm(){{
+        this.state.showCreateForm = !this.state.showCreateForm
+    }}
 }
 
 registry.category("actions").add("app_one.action_list_view" , ListViewAction)

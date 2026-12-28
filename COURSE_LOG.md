@@ -766,6 +766,19 @@ Each new property gets an automatic reference like `PRT00001`.
 - **`@api.model` on the Python `create` override** is needed for calls from JavaScript. Without it, Odoo treats the first argument as record ids: "create() missing 1 required positional argument: 'vals'".
 - `name` has `size=10`, so "New Property" is saved as "New Proper". It must also be unique, so a second create fails until the first one is deleted.
 
+## Lesson 53: An OWL form component (`177866b`, 2026-12-27)
+
+- **`FormView`** in `static/src/components/formView/` (js, xml, css), with its three files listed in the manifest assets
+- **`t-model="state.name"`** links an input to the state in both directions: typing updates the state, and changing the state updates the input
+- **Save** calls `create` with the values from `this.state`. **Cancel** sets the three fields back to `""`, which empties the inputs.
+- **An empty date must be sent as `false`:** `this.state.date || false`. An empty string gives "invalid input syntax for type date".
+- **Component class names start with a capital letter.** OWL reads `<formView/>` as a plain HTML tag and `<FormView/>` as a component.
+- The form isn't shown anywhere yet: the list view still has to import it and use it
+- Mistakes I made:
+  - `"@odoo.owl"` instead of `"@odoo/owl"`
+  - the manifest paths pointed to `listView/` instead of `formView/`
+  - calling `this.loadRecords()`, which belongs to the list component, not the form
+
 ---
 
 ## Dev workflow lessons (from working with Claude)

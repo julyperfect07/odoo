@@ -792,6 +792,17 @@ Each new property gets an automatic reference like `PRT00001`.
   - importing the component without placing its tag, so only the button's text changed
   - `<FormVIew>` instead of `<FormView>`: the tag must match the imported name exactly
 
+## Lesson 55: Callback props between the form and the list (`b4b59b0`, 2026-12-28)
+
+- **A child component talks to its parent through function props.** The list passes the functions, and the form calls them:
+  - in the list template: `<FormView onRecordCreated.bind="onRecordCreated" onCancel.bind="toggleCreateForm" />`
+  - in the form: `static props = {onRecordCreated : Function, onCancel : Function}`
+  - after saving: `this.props.onRecordCreated()`. In `cancel()`: `this.props.onCancel()`.
+- **`.bind`** keeps `this` pointing to the list component inside its own functions
+- **The state stays with its owner.** `showCreateForm` is in the list's state, so the form only reports what happened, and the list closes the form and reloads.
+- If the save fails, `onRecordCreated` never runs, so the form stays open with what was typed
+- Props are for a parent and its child. Services (`useService`) are Odoo's dependency injection, for things the whole app shares.
+
 ---
 
 ## Dev workflow lessons (from working with Claude)

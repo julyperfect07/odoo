@@ -20,6 +20,7 @@ class CarModel(models.Model):
     active = fields.Boolean(default=True)
     customer_phone = fields.Char(related="customer_id.phone")
     feature_ids = fields.Many2many("feature")
+    rental_ids = fields.One2many("rental", "car_id")
     state = fields.Selection(
         [
             ("available", "Available"),

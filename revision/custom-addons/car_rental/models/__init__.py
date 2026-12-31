@@ -1,1 +1,1 @@
-from . import car, customer, feature
+from . import car, customer, feature, rental

@@ -1,1 +1,57 @@
-<odoo />
+<odoo>
+    <!-- LIST VIEW: the table with all the cars, one row per car -->
+    <record id="car_view_list" model="ir.ui.view">
+        <field name="name">Car List View</field>
+        <field name="model">car</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name" />
+                <field name="plate_number" />
+                <field name="description" />
+                <field name="year" />
+                <field name="daily_price" />
+                <field name="purchase_date" />
+                <field name="has_gps" />
+            </tree>
+        </field>
+    </record>
+
+    <!-- FORM VIEW: the page of one car, where you read and edit it -->
+    <record id="car_view_form" model="ir.ui.view">
+        <field name="name">Car Form View</field>
+        <field name="model">car</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" />
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="plate_number" />
+                            <field name="year" />
+                            <field name="has_gps" />
+                        </group>
+                        <group>
+                            <field name="daily_price" />
+                            <field name="purchase_date" />
+                        </group>
+                    </group>
+                    <group>
+                        <field name="description" />
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ACTION: what happens on a click. It says which model to open and which views to show (list, then form) -->
+    <record id="car_action" model="ir.actions.act_window">
+        <field name="name">Cars Action</field>
+        <field name="res_model">car</field>
+    </record>
+    <!-- MENUS: what you click on. The root menu is the app itself, the "Cars" menu is inside it and runs the action -->
+    <menuitem id="cars_menu_item" name="Cars" parent="car_rental_menu_root" action="car_action" />
+</odoo>

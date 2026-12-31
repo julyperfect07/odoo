@@ -8,6 +8,8 @@
         "security/ir.model.access.csv",
         "views/base_menu.xml",
         "views/car_view.xml",
+        "views/customer_view.xml",
+        "views/feature_view.xml",
     ],
     "assets": {},
     "application": True,

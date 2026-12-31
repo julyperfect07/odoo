@@ -12,3 +12,5 @@ class CarModel(models.Model):
     daily_price = fields.Float()
     purchase_date = fields.Date()
     has_gps = fields.Boolean()
+    customer_id = fields.Many2one("customer")
+    feature_ids = fields.Many2many("feature")

@@ -33,10 +33,12 @@
                             <field name="plate_number" />
                             <field name="year" options="{'enable_formatting': false}" />
                             <field name="has_gps" />
+                            <field name="customer_id" />
                         </group>
                         <group>
                             <field name="daily_price" />
                             <field name="purchase_date" />
+                            <field name="feature_ids" widget="many2many_tags" />
                         </group>
                     </group>
                     <group>

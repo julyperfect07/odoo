@@ -1,0 +1,29 @@
+<odoo>
+    <record id="feature_view_list" model="ir.ui.view">
+        <field name="name">Feature View List</field>
+        <field name="model">feature</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name" />
+            </tree>
+        </field>
+    </record>
+    <record id="feature_view_form" model="ir.ui.view">
+        <field name="name">Feature View Form</field>
+        <field name="model">feature</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name" />
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="feature_action" model="ir.actions.act_window">
+        <field name="name">Feature Action</field>
+        <field name="res_model">feature</field>
+    </record>
+    <menuitem id="feature_menu_item" name="Features" parent="car_rental_menu_root" action="feature_action" />
+</odoo>

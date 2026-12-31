@@ -16,6 +16,8 @@ class CarModel(models.Model):
     purchase_date = fields.Date()
     has_gps = fields.Boolean()
     customer_id = fields.Many2one("customer")
+    active = fields.Boolean(default=True)
+    customer_phone = fields.Char(related="customer_id.phone")
     feature_ids = fields.Many2many("feature")
     state = fields.Selection(
         [

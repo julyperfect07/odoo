@@ -12,6 +12,7 @@
                 <field name="daily_price" />
                 <field name="purchase_date" />
                 <field name="has_gps" />
+                <field name="state" />
             </tree>
         </field>
     </record>
@@ -22,6 +23,37 @@
         <field name="model">car</field>
         <field name="arch" type="xml">
             <form>
+                <header>
+                    <button
+                        name="action_rented"
+                        type="object"
+                        string="Rented"
+                        class="btn-primary"
+                        invisible="state in('rented' , 'maintenance', 'retired')"
+                    />
+                    <button
+                        name="action_available"
+                        type="object"
+                        string="Available"
+                        class="btn-primary"
+                        invisible="state == 'available'"
+                    />
+                    <button
+                        name="action_maintenance"
+                        type="object"
+                        string="Maintenance"
+                        class="btn-primary"
+                        invisible="state in('maintenance', 'retired')"
+                    />
+                    <button
+                        name="action_retired"
+                        type="object"
+                        string="Retired"
+                        class="btn-primary"
+                        invisible="state =='retired'"
+                    />
+                    <field name="state" widget="statusbar" />
+                </header>
                 <sheet>
                     <div class="oe_title">
                         <h1>

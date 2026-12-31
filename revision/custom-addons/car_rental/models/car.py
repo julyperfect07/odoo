@@ -14,3 +14,28 @@ class CarModel(models.Model):
     has_gps = fields.Boolean()
     customer_id = fields.Many2one("customer")
     feature_ids = fields.Many2many("feature")
+    state = fields.Selection(
+        [
+            ("available", "Available"),
+            ("rented", "Rented"),
+            ("maintenance", "Maintenance"),
+            ("retired", "Retired"),
+        ],
+        default="available",
+    )
+
+    def action_rented(self):
+        for rec in self:
+            rec.state = "rented"
+
+    def action_maintenance(self):
+        for rec in self:
+            rec.state = "maintenance"
+
+    def action_retired(self):
+        for rec in self:
+            rec.state = "retired"
+
+    def action_available(self):
+        for rec in self:
+            rec.state = "available"

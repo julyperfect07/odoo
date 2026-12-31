@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Odoo 17 mind map</title>
+<style>
+:root {
+    --bg: #f6f7f8; --panel: #ffffff; --ink: #1d2429; --muted: #5d6870; --rule: #d5dade;
+    --code: #eceff1; --trap: #a8261b; --trap-bg: #fcebe9; --hit: #ffe58a; --hit-ink: #1d2429;
+    --d1: #0b6e63; --d2: #9a4a07; --d3: #2456a6;
+}
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #15191c; --panel: #1f2529; --ink: #e7ebee; --muted: #a2adb5; --rule: #39424a;
+        --code: #2c343a; --trap: #ff9c92; --trap-bg: #3a2220; --hit: #6b5710; --hit-ink: #ffffff;
+        --d1: #52c4b3; --d2: #eda35c; --d3: #86b1f5;
+    }
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { display: flex; flex-direction: column; background: var(--bg); color: var(--ink); font: 14px/1.45 "Segoe UI", system-ui, sans-serif; }
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 16px; background: var(--panel); border-bottom: 1px solid var(--rule); }
+header h1 { margin: 0 8px 0 0; font-size: 17px; font-weight: 600; }
+button, input { font: inherit; color: inherit; }
+.tool { padding: 5px 12px; background: transparent; border: 1px solid var(--rule); border-radius: 6px; cursor: pointer; }
+.tool:hover { border-color: var(--muted); }
+.tool[aria-pressed="true"] { background: var(--ink); color: var(--panel); border-color: var(--ink); }
+.days { display: flex; gap: 6px; }
+input[type="search"] { width: 210px; padding: 5px 10px; background: var(--bg); border: 1px solid var(--rule); border-radius: 6px; }
+#count { color: var(--muted); min-width: 90px; }
+:focus-visible { outline: 2px solid var(--d3); outline-offset: 2px; }
+#view { flex: 1; overflow: auto; position: relative; }
+#map { position: relative; display: flex; align-items: center; justify-content: center; gap: 64px; width: max-content; min-width: 100%; min-height: 100%; padding: 32px; }
+#lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#lines path { fill: none; stroke-width: 1.5; opacity: .55; }
+#root { position: relative; flex: none; padding: 16px 22px; border-radius: 12px; background: var(--ink); color: var(--panel); font-size: 19px; font-weight: 600; text-align: center; }
+#root small { display: block; font-size: 12px; font-weight: 400; opacity: .8; }
+.side { display: flex; flex-direction: column; gap: 18px; position: relative; }
+.row { display: flex; align-items: center; gap: 40px; }
+.left .row { flex-direction: row-reverse; }
+.kids { display: flex; flex-direction: column; gap: 6px; }
+.left .kids { align-items: flex-end; }
+.closed > .kids { display: none; }
+.kids > .row.open:not(:last-child) { margin-bottom: 10px; }
+.day1 { --c: var(--d1); } .day2 { --c: var(--d2); } .day3 { --c: var(--d3); }
+.branch { flex: none; width: 158px; padding: 9px 12px; background: var(--panel); border: 2px solid var(--c); border-radius: 9px; font-weight: 600; cursor: pointer; text-align: center; }
+.branch small { display: block; color: var(--c); font-weight: 600; font-size: 12px; }
+.topic { flex: none; width: 214px; padding: 5px 10px; background: var(--panel); border: 1px solid var(--c); border-radius: 7px; cursor: pointer; text-align: left; }
+.topic small { color: var(--muted); font-size: 12px; white-space: nowrap; }
+.topic:hover, .branch:hover { box-shadow: 0 0 0 2px color-mix(in srgb, var(--c) 30%, transparent); }
+.row.open > .topic { background: var(--c); color: var(--panel); }
+.row.open > .topic small { color: inherit; opacity: .85; }
+.leaf { width: 380px; padding: 5px 10px; background: var(--panel); border-radius: 6px; border: 1px solid var(--rule); overflow-wrap: anywhere; }
+.leaf.trap { background: var(--trap-bg); border-color: transparent; }
+.leaf.trap b { color: var(--trap); }
+code { padding: 0 4px; background: var(--code); border-radius: 3px; font: 12.5px/1.4 Consolas, "Cascadia Mono", monospace; }
+.trap code { background: transparent; padding: 0; }
+.hit { outline: 2px solid var(--trap); background: var(--hit) !important; color: var(--hit-ink) !important; }
+@media print { header { display: none; } #view { overflow: visible; } }
+</style>
+</head>
+<body>
+<header>
+    <h1>Odoo 17 mind map</h1>
+    <div class="days" role="group" aria-label="Show a study day">
+        <button class="tool" data-day="0" aria-pressed="true">All</button>
+        <button class="tool" data-day="1" aria-pressed="false">Day 1</button>
+        <button class="tool" data-day="2" aria-pressed="false">Day 2</button>
+        <button class="tool" data-day="3" aria-pressed="false">Day 3</button>
+    </div>
+    <button class="tool" id="open">Open all</button>
+    <button class="tool" id="close">Close all</button>
+    <input type="search" id="q" placeholder="Search, e.g. ir.rule" aria-label="Search the map">
+    <span id="count" role="status"></span>
+</header>
+<div id="view"><div id="map"></div></div>
+
+<script>
+// Branch: [title, day, topics]. Topic: [title, lesson numbers, points]. A point starting with "!" is a common mistake.
+const DATA = [
+["Module basics", 1, [
+    ["What a module needs", "1", [
+        "`__manifest__.py`: the module's description, one plain Python dict",
+        "`__init__.py`: imports the Python folders (`models`, `wizard`, `controller`...)",
+        "Each folder has its own `__init__.py` that imports its files",
+        "!A Python file that isn't imported is never loaded: \"Model not found\""]],
+    ["Manifest keys", "1, 4, 11", [
+        "`depends`: modules that must be installed first",
+        "`data`: XML and CSV files, loaded in the order listed. Security first, then data, then views",
+        "`assets`: CSS, JS and OWL templates, usually in `web.assets_backend`",
+        "`application: True`: shows it as an app in Apps",
+        "!An XML file missing from `data` is never loaded, and there's no error"]],
+    ["App icon and CSS", "8, 11", [
+        "`web_icon` on the root menu, file in `static/description/`",
+        "CSS goes in `static/src/css/` and is listed under `assets`",
+        "Give the view a class (`<tree class=\"...\">`) and target it from the CSS"]],
+    ["Restart or upgrade?", "4, 11, 12", [
+        "Changed a method in Python: restart",
+        "New field, model, XML file or manifest change: upgrade with `-u module`",
+        "New module: Update Apps List, then Activate",
+        "Changed JS, CSS or an OWL template: refresh with Ctrl+Shift+R"]],
+]],
+["Models", 1, [
+    ["The 3 types of model", "2", [
+        "`models.Model`: normal model, saved in a database table",
+        "`models.TransientModel`: temporary records, cleaned up automatically. Used for wizards",
+        "`models.AbstractModel`: no table. Shared code for other models (a mixin)"]],
+    ["Class attributes", "2, 14, 15, 19", [
+        "`_name`: technical name. `todo.task` becomes the table `todo_task`",
+        "`_description`: the readable name",
+        "`_inherit`: the model(s) to extend or copy from",
+        "`_rec_name`: which field is the display name. Default is `name`",
+        "`_sql_constraints`: rules checked by the database"]],
+    ["Record and recordset", "10, 21, 27", [
+        "Record: one row of a model",
+        "Recordset: zero, one or many records of the same model",
+        "`self` is a recordset, so loop: `for rec in self:`",
+        "!Reading `self.id` with several records: \"Expected singleton\""]],
+    ["Fields you get for free", "2, 19", [
+        "`id`, `create_uid`, `create_date`, `write_uid`, `write_date`",
+        "`name` (if you add it) is used as the display name",
+        "`active` (if you add it) turns on archiving. `False` hides the record"]],
+]],
+["Fields", 1, [
+    ["Basic types", "3, 9", [
+        "Text: `Char`, `Text`. Numbers: `Integer`, `Float`",
+        "`Boolean`, `Date`, `Datetime`",
+        "`Selection([(\"draft\", \"Draft\"), ...])`: a list of (value, label) tuples",
+        "!`fields.date` is Python's own class. The field is `fields.Date`"]],
+    ["Options", "3, 15, 38", [
+        "`required`, `readonly`, `default`, `size`",
+        "`tracking=True`: logs changes in the chatter",
+        "`translate=True`: each language keeps its own value",
+        "`groups=\"module.group\"`: hides the field from everyone else"]],
+    ["Computed", "10, 17, 28", [
+        "`compute=\"_compute_x\"` plus `@api.depends(...)` with the fields that trigger it",
+        "Dotted paths follow relations: `@api.depends(\"line_ids.time\")`",
+        "Not saved by default. `store=True` saves it, so you can search and group by it",
+        "Read-only by default",
+        "!Every record must get a value, even if it's `False`",
+        "!Stored without `@api.depends`: never recomputed"]],
+    ["Related", "13, 17", [
+        "`fields.Char(related=\"owner_id.phone\")`: shows a field of a linked record",
+        "Not saved and read-only by default",
+        "`readonly=False`: editing it changes the linked record too"]],
+    ["Default values", "28", [
+        "Fixed: `default=\"new\"`. Calculated: `default=lambda self: ...`",
+        "`default=fields.Datetime.now`: pass the function itself",
+        "!`now()` with brackets runs once at startup, so every record gets the same time"]],
+]],
+["Relations", 1, [
+    ["Many2one", "6", [
+        "Many properties, one owner: `owner_id = fields.Many2one(\"owner\")`",
+        "Saved as a column that holds the other record's id",
+        "It points to a model, not to a field"]],
+    ["One2many", "6, 16", [
+        "The reverse side: `fields.One2many(\"property.line\", \"property_id\")`",
+        "Second argument: the Many2one's name on the other model",
+        "Has no column in the database",
+        "Editable rows in a form: `<tree editable=\"bottom\">` inside the field"]],
+    ["Many2many", "7", [
+        "`tag_ids = fields.Many2many(\"tag\")`",
+        "Odoo makes a separate table with the pairs of ids",
+        "`widget=\"many2many_tags\"` shows them as chips"]],
+    ["Commands (magic tuples)", "28", [
+        "`(0, 0, {values})`: create a new linked record",
+        "`(4, id)`: link an existing record",
+        "`(6, 0, [ids])`: replace the whole list (not in the course, but common)"]],
+]],
+["Views and menus", 1, [
+    ["View types", "4, 5", [
+        "`<tree>` list, `<form>` one record, `<search>` filters. Also kanban, calendar, pivot, graph",
+        "Each one is an `ir.ui.view` record: `name`, `model`, `arch`",
+        "!Two views with the same `id`: the second overwrites the first"]],
+    ["Parts of a form", "4, 9, 10, 16", [
+        "`<header>`: buttons and `widget=\"statusbar\"`",
+        "`<sheet>`, `<group>`, `<notebook>` with `<page>` for tabs",
+        "`<button type=\"object\" name=\"method\">` calls a Python method"]],
+    ["Search view", "5, 19", [
+        "`<field>`: what the search box looks in",
+        "`<filter domain=\"...\">`: a ready-made filter",
+        "`<filter context=\"{'group_by': 'state'}\">`: a group-by",
+        "Same group = OR. `<separator/>` between groups = AND"]],
+    ["Conditions", "10, 26", [
+        "`invisible=\"state == 'draft'\"`, also `readonly` and `required`",
+        "Odoo 17 no longer uses `attrs`",
+        "`create=\"0\" edit=\"0\" delete=\"0\"` on the view tag makes it read-only",
+        "!`closed` without quotes is read as a field name. Write `'closed'`"]],
+    ["Colours and extras", "21, 31", [
+        "`decoration-danger=\"is_late\"`: red rows. The field must be in the list",
+        "`web_ribbon`: a corner badge with `title` and `bg_color`"]],
+    ["Menu to screen", "4", [
+        "`<menuitem>` opens an action, the action opens the views",
+        "The root menu has no `parent`",
+        "Write the action above the menuitem that uses it"]],
+]],
+["Python logic (ORM)", 1, [
+    ["Main ORM methods", "5, 24", [
+        "`create(vals)`, `write(vals)`, `unlink()`",
+        "`search(domain)`: finds records. `search_count(domain)`: counts them",
+        "`browse(ids)`: gets records when you know the ids"]],
+    ["Overriding them", "5, 25", [
+        "Do your part, call `super()`, and return its result",
+        "`create`: call `super()` first, then use the new record",
+        "`write`: check first, then call `super()`. `vals` is a dict of the changes only",
+        "!`vals.status` fails on a dict. Use `vals.get(\"status\")`"]],
+    ["Constraints", "10, 14", [
+        "`@api.constrains(\"field\")`: Python check, `raise ValidationError(...)`",
+        "`_sql_constraints`: database check, e.g. `unique(name)`",
+        "!A SQL constraint isn't added if old records already break it"]],
+    ["depends or onchange?", "10", [
+        "`depends`: for computed fields. Runs from the form, code and related records",
+        "`onchange`: runs only while someone edits the form, before saving. Can show a warning"]],
+    ["Domains", "5, 21", [
+        "A list of conditions: `[(\"field\", \"operator\", value)]`",
+        "Square brackets outside, round brackets inside",
+        "Several conditions mean AND. Put `\"|\"` in front for OR",
+        "`[]` means every record"]],
+    ["self.env", "24", [
+        "`self.env[\"model.name\"]`: reach any model",
+        "`self.env.user`, `self.env.company`, `self.env.context`",
+        "`self.env.ref(\"module.xml_id\")`: XML id to record",
+        "`self.env.cr`: the database cursor, for raw SQL"]],
+]],
+["Inheritance", 1, [
+    ["Extension", "12, 17, 33", [
+        "`_inherit = \"sale.order\"` with no `_name`",
+        "Adds fields and methods to the existing model, in the same table",
+        "The most common kind"]],
+    ["Classical (prototype)", "12", [
+        "`_name = \"client\"` plus `_inherit = \"owner\"`",
+        "A new model with its own table, copying the parent's fields and methods"]],
+    ["Delegation", "12", [
+        "`_inherits = {\"sale.order\": \"order_id\"}`",
+        "Links to a parent record and shows its fields as if they were its own"]],
+    ["Views", "12, 17, 33", [
+        "An `ir.ui.view` with `inherit_id` and the change you want",
+        "`position`: `after`, `before`, `inside`, `replace`, `attributes`",
+        "`<xpath expr=\"//header\" position=\"inside\">` finds any element"]],
+    ["Mixins and chatter", "15", [
+        "`_inherit = [\"mail.thread\", \"mail.activity.mixin\"]`, and `mail` in `depends`",
+        "`mail.thread`: messages, followers, tracking",
+        "`mail.activity.mixin`: planned activities"]],
+]],
+["Actions and automation", 2, [
+    ["Types of action", "4, 20, 22", [
+        "`ir.actions.act_window`: opens a model's views",
+        "`ir.actions.server`: runs Python code",
+        "`ir.actions.report`: prints a report",
+        "`ir.actions.act_url`: opens a URL",
+        "`ir.actions.client`: opens a JavaScript (OWL) page",
+        "!It's always `ir.actions`, with an s"]],
+    ["Server action", "20", [
+        "Set `state` to `code`, then write the Python: `action = records.action_closed()`",
+        "`binding_model_id` puts it in the ⚙ Actions menu"]],
+    ["Smart button", "32", [
+        "A button inside `<div class=\"oe_button_box\">`",
+        "Its method returns an action dictionary",
+        "Load one with `_for_xml_id(...)`, then set `res_id` and `views`"]],
+    ["Cron (scheduled action)", "21", [
+        "An `ir.cron` record: `model_id`, `code`, `interval_number`, `interval_type`",
+        "`numbercall` = `-1`: run forever",
+        "`self` is empty, so the method must `search` for its records"]],
+    ["Sequence", "25", [
+        "An `ir.sequence` record: `code`, `prefix`, `padding`",
+        "In `create`: `self.env[\"ir.sequence\"].next_by_code(\"code\")`",
+        "!API call without a user: no company, so no number. Set `company_id` to `False`"]],
+]],
+["Wizards", 2, [
+    ["What it is", "27", [
+        "A pop-up form based on a `TransientModel`",
+        "Needs a security row, a view and an action"]],
+    ["Opening it", "27", [
+        "An `act_window` with `target` = `new`",
+        "`binding_model_id` adds it to the ⚙ Actions menu"]],
+    ["Filling it in", "27, 45", [
+        "`default_property_id` in the context fills in `property_id`",
+        "Ticked records: `default=lambda self: self.env.context.get(\"active_ids\")`",
+        "Hold many records in a `Many2many`"]],
+    ["Buttons", "27", [
+        "Confirm: `type=\"object\"`, calls the wizard's method",
+        "Cancel: `special=\"cancel\"`"]],
+]],
+["Security", 2, [
+    ["The 2 main layers", "29, 30", [
+        "Access rights (CSV): which **models** a group can use",
+        "Record rules (`ir.rule`): which **records** they can see or change"]],
+    ["Groups", "29, 30", [
+        "A `res.groups` record in `security.xml`",
+        "`category_id` groups them under one heading on the user form",
+        "`security.xml` comes before the CSV in the manifest"]],
+    ["ir.model.access.csv", "4, 29", [
+        "One row: a model, a group, and read / write / create / delete",
+        "Empty group = everyone",
+        "Rights add up: one row that allows it is enough",
+        "!Two rows with the same id: the second overwrites the first"]],
+    ["Record rules", "30", [
+        "`domain_force`, e.g. `[(\"create_uid\", \"=\", user.id)]`",
+        "For one group: `groups` with `eval=\"[(4, ref('module.group'))]\"`",
+        "No group = global rule, for everyone",
+        "Global rules combine with AND, group rules with OR",
+        "!`user` is a `res.users`. To compare with a contact, use `user.partner_id.id`"]],
+    ["Hiding things", "29", [
+        "`groups=\"module.group\"` on a menu, a field in a view, or a field in Python",
+        "!The attribute is `groups`, not `group`"]],
+    ["sudo()", "36", [
+        "Skips access rights and record rules",
+        "Needed when there's no logged-in user, like `auth=\"none\"`",
+        "Use it only where you need it"]],
+]],
+["Reports and tests", 2, [
+    ["PDF report", "22", [
+        "An `ir.actions.report` record plus a QWeb `<template>`",
+        "`report_type`: `qweb-pdf` or `qweb-html`",
+        "`docs` holds the records: `t-foreach=\"docs\" t-as=\"o\"`",
+        "`web.external_layout` adds the company header and footer",
+        "One page per record: loop outside `external_layout`"]],
+    ["QWeb tags", "22", [
+        "`t-esc`: raw value. `t-field`: formatted value",
+        "`t-foreach`, `t-as`, `t-if`, `t-call`",
+        "`line_index` starts at 0, so print `line_index + 1`"]],
+    ["Excel report", "46", [
+        "A button returns `ir.actions.act_url` to a controller",
+        "`xlsxwriter` writes the file in memory (`io.BytesIO`)",
+        "`Content-Disposition: attachment` makes the browser download it"]],
+    ["Unit tests", "34", [
+        "`tests/` folder, `TransactionCase`, methods named `test_...`",
+        "`setUp` runs before every test. Everything is rolled back",
+        "`assertRecordValues` compares records with dicts",
+        "Run with `--test-tags /module`",
+        "!A test indented inside `setUp` never runs"]],
+]],
+["REST API", 3, [
+    ["Controller", "35", [
+        "A class based on `http.Controller`, methods with `@http.route(...)`",
+        "`type=\"http\"`: normal request. `type=\"json\"`: JSON-RPC",
+        "`auth`: `user` (logged in), `public` (visitors too), `none` (no user at all)",
+        "`csrf=False` for calls from outside the browser"]],
+    ["Reading the request", "36, 37, 40", [
+        "Body: `json.loads(request.httprequest.data.decode())`",
+        "In the URL: `<int:property_id>`, passed to the method by name",
+        "After the `?`: `parse_qs(...)`, where every value is a list"]],
+    ["Answering", "36, 37, 41", [
+        "`request.make_json_response(data, status=200)`",
+        "200 OK, 201 created, 400 bad input, 404 not found",
+        "Helper functions keep every answer in the same shape"]],
+    ["The 5 endpoints", "36, 37, 38, 39, 40", [
+        "`POST /v1/property`: create",
+        "`GET /v1/property`: list. `GET /v1/property/<id>`: one",
+        "`PUT /v1/property/<id>`: update",
+        "`DELETE /v1/property/<id>`: delete",
+        "!Two methods with the same name: the first route disappears (405)"]],
+    ["Pagination", "42", [
+        "`offset = (page - 1) * limit`",
+        "`search(domain, offset=, limit=, order=)`",
+        "Pages: `ceil(search_count(domain) / limit)`"]],
+    ["Calling another API", "43", [
+        "`requests.get(url, params={...})`",
+        "Wrap it in `try/except` and show a `ValidationError`"]],
+]],
+["Data and SQL", 3, [
+    ["Translations", "38", [
+        "`i18n/module.pot`: the template. `ar_001.po`: the Arabic texts",
+        "Python messages need `_(\"...\")`",
+        "`translate=True` is for data the user types, not labels"]],
+    ["Raw SQL", "44", [
+        "`cr.execute(query, params)`, then `cr.fetchone()` gives a tuple",
+        "Pass values with `%s`, never by joining text (SQL injection)",
+        "Skips the ORM: no defaults, no constraints, no access rights",
+        "After an error: `cr.rollback()`",
+        "!Translated fields are stored as JSON: `{\"en_US\": \"...\"}`"]],
+    ["Records from XML", "50", [
+        "`<record id=\"...\" model=\"property\">` with one `<field>` per value",
+        "The id prevents duplicates on upgrade",
+        "`<data noupdate=\"1\">`: upgrades leave the record alone"]],
+]],
+["OWL (JavaScript)", 3, [
+    ["Component", "47, 53", [
+        "A JS class (`extends Component`) plus an XML template",
+        "`static template` must match `t-name`",
+        "All files go under `assets` in the manifest",
+        "!Class names start with a capital, or OWL reads the tag as HTML"]],
+    ["Opening it from a menu", "47", [
+        "`registry.category(\"actions\").add(\"tag\", Component)`",
+        "An `ir.actions.client` record with the same `tag`"]],
+    ["State and life cycle", "48, 51", [
+        "`setup()` runs first",
+        "`useState({...})`: the page redraws when it changes",
+        "`onWillUnmount`: clean up when leaving, e.g. `clearInterval`"]],
+    ["Talking to the server", "48, 49, 52", [
+        "`useService(\"orm\")`: `searchRead`, `create`, `unlink`",
+        "`useService(\"rpc\")`: any route, e.g. `/web/dataset/call_kw`",
+        "Both need `await`",
+        "!A Python `create` called from JS needs `@api.model` or `@api.model_create_multi`"]],
+    ["Template tags", "48, 52, 53, 54", [
+        "`t-foreach` with `t-as` and `t-key`, `t-if` / `t-else`, `t-esc`",
+        "`t-on-click=\"method\"`: runs on a click",
+        "`t-model=\"state.name\"`: links an input to the state"]],
+    ["Parent and child", "54, 55", [
+        "Import the child, add it to `static components`, use its tag",
+        "The parent passes functions as props: `onCancel.bind=\"toggleCreateForm\"`",
+        "The child calls them: `this.props.onCancel()`",
+        "`static props` lists what the child expects"]],
+]],
+];
+
+const map = document.getElementById("map"), view = document.getElementById("view");
+const q = document.getElementById("q"), count = document.getElementById("count");
+const NS = "http://www.w3.org/2000/svg";
+let day = 0;
+
+function el(tag, cls, parent) {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (parent) parent.append(e);
+    return e;
+}
+// `code` and **bold** in the texts; everything else is plain text
+function fill(node, text) {
+    for (const part of text.split(/(`[^`]+`|\*\*[^*]+\*\*)/)) {
+        if (part.startsWith("`")) el("code", "", node).textContent = part.slice(1, -1);
+        else if (part.startsWith("**")) el("strong", "", node).textContent = part.slice(2, -2);
+        else node.append(part);
+    }
+}
+function setOpen(row, open) {
+    row.classList.toggle("closed", !open);
+    row.classList.toggle("open", open);
+    row.firstChild.setAttribute("aria-expanded", open);
+}
+function toggle(row) {
+    const before = row.firstChild.getBoundingClientRect();
+    setOpen(row, row.classList.contains("closed"));
+    // keep the clicked box where it was on the screen
+    const after = row.firstChild.getBoundingClientRect();
+    view.scrollBy(after.left - before.left, after.top - before.top);
+    draw();
+}
+function build() {
+    map.textContent = "";
+    const svg = document.createElementNS(NS, "svg");
+    svg.id = "lines";
+    map.append(svg);
+    const shown = DATA.filter(b => !day || b[1] === day);
+    const half = Math.ceil(shown.length / 2);
+    const left = el("div", "side left", map);
+    const root = el("div", "", map);
+    root.id = "root";
+    root.textContent = "Odoo 17";
+    el("small", "", root).textContent = day ? "Day " + day : "55 lessons";
+    const right = el("div", "side right", map);
+    shown.forEach(([title, d, topics], i) => {
+        const row = el("div", "row day" + d, i < half ? right : left);
+        const b = el("button", "branch", row);
+        b.append(title);
+        el("small", "", b).textContent = "Day " + d;
+        b.onclick = () => toggle(row);
+        const kids = el("div", "kids", row);
+        setOpen(row, true);
+        for (const [name, lessons, points] of topics) {
+            const tr = el("div", "row", kids);
+            const t = el("button", "topic", tr);
+            fill(t, name + " ");
+            el("small", "", t).textContent = "L" + lessons;
+            t.onclick = () => toggle(tr);
+            const leaves = el("div", "kids", tr);
+            for (const p of points) {
+                const trap = p.startsWith("!");
+                const leaf = el("div", trap ? "leaf trap" : "leaf", leaves);
+                if (trap) { el("b", "", leaf).textContent = "Mistake: "; }
+                fill(leaf, trap ? p.slice(1) : p);
+            }
+            setOpen(tr, false);
+        }
+    });
+    draw();
+    center();
+}
+function center() {
+    const r = document.getElementById("root");
+    view.scrollLeft = r.offsetLeft + r.offsetWidth / 2 - view.clientWidth / 2;
+    view.scrollTop = r.offsetTop + r.offsetHeight / 2 - view.clientHeight / 2;
+}
+function draw() {
+    const svg = document.getElementById("lines"), box = map.getBoundingClientRect();
+    svg.textContent = "";
+    const line = (from, to, isLeft, color) => {
+        const a = from.getBoundingClientRect(), b = to.getBoundingClientRect();
+        const x1 = (isLeft ? a.left : a.right) - box.left, y1 = a.top + a.height / 2 - box.top;
+        const x2 = (isLeft ? b.right : b.left) - box.left, y2 = b.top + b.height / 2 - box.top;
+        const m = (x1 + x2) / 2, p = document.createElementNS(NS, "path");
+        p.setAttribute("d", `M${x1} ${y1} C${m} ${y1} ${m} ${y2} ${x2} ${y2}`);
+        p.style.stroke = color;
+        svg.append(p);
+    };
+    const root = document.getElementById("root");
+    for (const side of map.querySelectorAll(".side")) {
+        const isLeft = side.classList.contains("left");
+        for (const row of side.children) {
+            const color = getComputedStyle(row).getPropertyValue("--c");
+            line(root, row.firstChild, isLeft, color);
+            if (row.classList.contains("closed")) continue;
+            for (const tr of row.lastChild.children) {
+                line(row.firstChild, tr.firstChild, isLeft, color);
+                if (tr.classList.contains("closed")) continue;
+                for (const leaf of tr.lastChild.children) line(tr.firstChild, leaf, isLeft, color);
+            }
+        }
+    }
+}
+function search() {
+    const text = q.value.trim().toLowerCase();
+    map.querySelectorAll(".hit").forEach(n => n.classList.remove("hit"));
+    if (!text) { count.textContent = ""; return; }
+    const hits = [...map.querySelectorAll(".leaf, .topic, .branch")].filter(n => n.textContent.toLowerCase().includes(text));
+    map.querySelectorAll(".kids > .row").forEach(r => setOpen(r, false));
+    for (const n of hits) {
+        n.classList.add("hit");
+        for (let r = n.parentElement.closest(".row"); r; r = r.parentElement.closest(".row"))
+            if (r.firstChild !== n || n.classList.contains("topic") === false) setOpen(r, true);
+    }
+    count.textContent = hits.length ? hits.length + " found" : "Nothing found";
+    draw();
+    if (hits.length) hits[0].scrollIntoView({ block: "center", inline: "center" });
+}
+document.querySelectorAll("[data-day]").forEach(b => b.onclick = () => {
+    day = +b.dataset.day;
+    document.querySelectorAll("[data-day]").forEach(o => o.setAttribute("aria-pressed", o === b));
+    build();
+    search();
+});
+document.getElementById("open").onclick = () => { map.querySelectorAll(".row").forEach(r => setOpen(r, true)); draw(); center(); };
+document.getElementById("close").onclick = () => { map.querySelectorAll(".kids > .row").forEach(r => setOpen(r, false)); draw(); center(); };
+q.oninput = search;
+addEventListener("resize", draw);
+build();
+</script>
+</body>
+</html>

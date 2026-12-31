@@ -1,0 +1,10 @@
+{  # noqa: B018 (Odoo reads this file as a bare dict, so it can't be assigned)
+    "name": "Car Rental",
+    "author": "Abood",
+    "category": "",
+    "version": "17.0.0.1.0",
+    "depends": ["base"],
+    "data": [],
+    "assets": {},
+    "application": True,
+}

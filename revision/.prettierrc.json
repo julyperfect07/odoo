@@ -1,0 +1,11 @@
+{
+  "plugins": ["../main/node_modules/@prettier/plugin-xml/src/plugin.js"],
+  "printWidth": 120,
+  "tabWidth": 4,
+  "xmlWhitespaceSensitivity": "ignore",
+  "xmlSelfClosingSpace": true,
+  "endOfLine": "auto",
+  "overrides": [
+    { "files": ["*.json", "*.md"], "options": { "tabWidth": 2 } }
+  ]
+}

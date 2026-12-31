@@ -69,6 +69,7 @@
                         </group>
                         <group>
                             <field name="daily_price" />
+                            <field name="weekly_price" />
                             <field name="purchase_date" />
                             <field name="feature_ids" widget="many2many_tags" />
                         </group>

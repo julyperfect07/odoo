@@ -1,10 +1,13 @@
-from odoo import models, fields
+from odoo import api, fields, models
+from odoo.exceptions import ValidationError
 
 
 class CarModel(models.Model):
     _name = "car"
     _description = "Car"
-
+    _sql_constraints = [  # noqa: RUF012
+        ("unique_plate", "unique(plate_number)", "Plate number Must be unique")
+    ]
     name = fields.Char(required=True)
     plate_number = fields.Char(required=True)
     description = fields.Text()
@@ -23,6 +26,18 @@ class CarModel(models.Model):
         ],
         default="available",
     )
+    weekly_price = fields.Float(compute="_check_weekly_price")
+
+    @api.constrains("daily_price")
+    def _check_daily_price(self):
+        for rec in self:
+            if rec.daily_price <= 0:
+                raise ValidationError("Price must be greater than 0")
+
+    @api.depends("daily_price")
+    def _check_weekly_price(self):
+        for rec in self:
+            rec.weekly_price = 7 * rec.daily_price
 
     def action_rented(self):
         for rec in self:

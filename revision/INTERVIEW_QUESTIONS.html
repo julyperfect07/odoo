@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Odoo interview questions</title>
+<meta name="claude:search" content="Flashcard-style study page of Odoo 17 interview questions with answers and code examples. Tap a question to open its answer, filter by day or by easy, medium, hard and extra, search, pick a random question, and mark the ones you know. White page with a red tab, serif headline and a grid of squares that fills in as you learn. Also: Odoo quiz, Odoo flashcards, Odoo cheat sheet.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:wght@600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#eef3f5);--soft:light-dark(#4b5a62,#a9bac3);--panel:light-dark(#e3ecf0,#1c2a32);--slate:light-dark(#2e6f8e,#7fc0de);--rule:light-dark(#b9c8cf,#36474f);--red:#e3120b;--serif:"Source Serif 4",Georgia,serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1080px;margin:auto;padding-inline:max(16px,4vw)}
+header .wrap{padding-bottom:28px}
+header .wrap::before{content:"";display:block;width:52px;height:20px;background:var(--red)}
+h1,h2{font-family:var(--serif);font-weight:600;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,6vw,52px);margin-top:22px}
+header p{max-width:62ch;margin:12px 0 24px;color:var(--soft)}
+#map{display:grid;gap:14px;background:var(--panel);padding:18px 16px}
+#map div{display:grid;grid-template-columns:1fr auto;gap:6px 12px;font-size:15px}
+#map b{font-weight:600}
+#map .sq{grid-column:1/-1;display:grid;grid-template-columns:repeat(21,1fr);gap:3px}
+.sq i{height:clamp(18px,3.4vw,34px);background:var(--bg)}
+.sq i.on{background:var(--red)}
+#tools{border-block:1px solid var(--rule);padding-block:14px}
+#tools .wrap{display:grid;gap:10px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+button,input{font:500 16px/1.2 Inter,system-ui,sans-serif;color:inherit;min-height:44px;border:1px solid var(--rule);background:var(--bg);border-radius:3px;padding:8px 14px}
+button{cursor:pointer;font-size:15px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+input{width:100%}
+:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+#count{margin:0;color:var(--soft);font-size:15px}
+section{padding-block:36px 8px}
+section h2{font-size:clamp(26px,4vw,34px)}
+section>p{margin:6px 0 16px;color:var(--soft)}
+details{border-top:1px solid var(--rule)}
+details:last-child{border-bottom:1px solid var(--rule)}
+summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:start;padding:14px 0;cursor:pointer;list-style:none;font-weight:600;font-size:17px;line-height:1.4}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";grid-area:1/2;font:400 26px/1 Inter,sans-serif;color:var(--red)}
+details[open] summary::after{content:"\2212"}
+summary small{grid-area:2/1/3/3;font-weight:500;font-size:14px;color:var(--slate)}
+.ans{padding-bottom:22px;max-width:74ch}
+.ans p,.ans ul{margin:0 0 12px}
+.ans ul{padding-left:20px}.ans li{margin-bottom:6px}
+code{font:.9em/1.5 ui-monospace,Consolas,Menlo,monospace;background:var(--panel);padding:1px 5px;border-radius:3px;overflow-wrap:anywhere}
+.code{background:var(--panel);margin:0 0 14px}
+.code div{display:flex;justify-content:space-between;align-items:center;padding-left:14px;font-size:14px;color:var(--soft)}
+.code button{border:0;background:none;color:var(--slate);font-size:14px}
+pre{margin:0;padding:0 14px 14px;overflow-x:auto}
+pre code{font-size:13.5px;background:none;padding:0;overflow-wrap:normal;white-space:pre}
+.know[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+footer{padding-block:32px 48px;color:var(--soft);font-size:15px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Odoo interview questions</h1>
+<p>Say your answer out loud first, then tap the question to check it. Mark the ones you know and the squares fill in red.</p>
+<div id="map"></div>
+</div></header>
+<div id="tools"><div class="wrap">
+<input id="find" type="search" placeholder="Search, for example: sudo" aria-label="Search the questions">
+<div class="row" id="days" role="group" aria-label="Day"></div>
+<div class="row" id="levels" role="group" aria-label="Level"></div>
+<div class="row">
+<button id="todo" aria-pressed="false">Hide known</button>
+<button id="rand">Random question</button>
+<button id="shut">Close all</button>
+</div>
+<p id="count" aria-live="polite"></p>
+</div></div>
+<main class="wrap" id="list"></main>
+<footer class="wrap">Written for Odoo 17. Your marks are saved only in this browser, so the phone and the laptop each keep their own.</footer>
+
+<script type="text/plain" id="src">
+=== d1e1 | 1 | Easy
+What is a model in Odoo?
+**A model is a Python class that describes one kind of business data, like a car or a customer.** Odoo reads the class and creates the database table for you. Each field becomes a column and each record becomes a row.
+
+`_name` is the technical name. The dots become underscores in the table name, so `car.rental` is stored in the table `car_rental`.
+```python
+from odoo import fields, models
+
+class Car(models.Model):
+    _name = "car"
+    _description = "Car"
+
+    name = fields.Char(required=True)
+    daily_price = fields.Float()
+```
+=== d1e2 | 1 | Easy
+What are the three types of models?
+- **Model** (`models.Model`): the normal one. It has a table and the data stays until someone deletes it.
+- **TransientModel** (`models.TransientModel`): temporary data, used for wizards. It does have a table, but Odoo cleans the old rows automatically.
+- **AbstractModel** (`models.AbstractModel`): no table at all. It holds shared fields and methods that other models inherit, like `mail.thread`.
+
+Common trap: people say a transient model has no table. It has one. Only the abstract model has none.
+=== d1e3 | 1 | Easy
+What is a record, and what is a recordset?
+**A record is one row of a model. A recordset is a collection of records of the same model, and it can hold zero, one or many.**
+
+In Odoo everything is a recordset, even a single record. That is why `self` in a method can be many records, and why we loop over it.
+```python
+def action_rent(self):
+    for car in self:          # self can be 1 car or 50
+        car.state = "rented"
+```
+If the method only makes sense for one record, call `self.ensure_one()` first. It raises an error when there is not exactly one.
+=== d1e4 | 1 | Easy
+What is a module, and what does the manifest do?
+**A module is a folder that adds or changes features in Odoo.** `__manifest__.py` is its identity card. It tells Odoo the name, which modules must be installed first, and which files to load.
+```python
+{
+    "name": "Car Rental",
+    "version": "17.0.1.0.0",
+    "depends": ["base", "mail"],
+    "data": [
+        "security/ir.model.access.csv",
+        "views/base_menu.xml",
+        "views/car_view.xml",
+    ],
+    "application": True,
+}
+```
+The order in `data` matters. A file must come after the files it refers to, for example a menu after its parent menu.
+
+The usual folders are `models`, `views`, `security`, `data`, `wizard`, `report`, `controllers`, `static` and `tests`.
+=== d1e5 | 1 | Easy
+What are the relational fields, and how is each one stored?
+- **Many2one**: many cars belong to one customer. Stored as a column with the id of the other record.
+- **One2many**: one customer has many cars. Nothing is stored. It reads the Many2one on the other side, so that Many2one must exist.
+- **Many2many**: a car has many features and a feature is on many cars. Stored in a separate table with two id columns.
+```python
+customer_id = fields.Many2one("customer")
+rental_ids = fields.One2many("rental", "car_id")
+feature_ids = fields.Many2many("feature")
+```
+In the One2many, the second argument is the **name of the Many2one field** on the other model: `"car_id"`, not `"rental.car_id"`.
+
+Odoo has no One2one field. You make one with a Many2one plus a unique constraint.
+=== d1m1 | 1 | Medium
+What is a computed field, and what changes when you add store=True?
+**A computed field gets its value from a method instead of from the user.** `@api.depends` lists the fields that make it recalculate.
+```python
+weekly_price = fields.Float(
+    compute="_compute_weekly_price", store=True)
+
+@api.depends("daily_price")
+def _compute_weekly_price(self):
+    for car in self:
+        car.weekly_price = car.daily_price * 7
+```
+- **Not stored** (the default): calculated each time it is read, no column. You cannot search or group by it unless you add a `search=` method.
+- **Stored**: saved in a column and recalculated only when a dependency changes. You can search, group and sort by it.
+
+A computed field is read-only by default. Add `inverse=` to let the user edit it. The method must give a value to every record in the loop, otherwise you get an error.
+=== d1m2 | 1 | Medium
+What is the difference between depends, onchange and constrains?
+- `@api.depends`: **calculates** a computed field. Works everywhere, in the form and from code.
+- `@api.onchange`: **helps the user** while typing in the form, before saving. It does not run when code calls `create()` or `write()`.
+- `@api.constrains`: **blocks bad data** when saving. It must raise `ValidationError`.
+```python
+@api.constrains("daily_price")
+def _check_daily_price(self):
+    for car in self:
+        if car.daily_price <= 0:
+            raise ValidationError("The price must be positive.")
+```
+So never protect data with `onchange`, because an import or an API call skips it. And use `raise`, not `return`: returning the error does nothing and the record is saved.
+=== d1m3 | 1 | Medium
+SQL constraint or Python constraint: when do you use each one?
+**Use SQL for simple rules on one table, like unique or a number check. Use Python when the rule needs logic or other models.**
+```python
+_sql_constraints = [
+    ("unique_plate", "unique(plate_number)",
+     "This plate number already exists."),
+]
+```
+- SQL is checked by PostgreSQL, so it is fast and nothing can skip it, not even raw SQL.
+- Two users saving the same plate at the same moment can both pass a Python check. The SQL one stops the second.
+- `@api.constrains` runs only when one of its listed fields is in the values being saved.
+
+If the table already has duplicates when you upgrade, PostgreSQL cannot add the constraint. Odoo logs the problem and the rule is not active, so clean the data first.
+=== d1m4 | 1 | Medium
+Which view types do you know, and how does Odoo choose which view to open?
+The main ones are **tree (list), form, search, kanban, calendar, pivot, graph** and **activity**. The view describes how the data looks. The action says which view types to open.
+```xml
+<record id="car_action" model="ir.actions.act_window">
+    <field name="name">Cars</field>
+    <field name="res_model">car</field>
+    <field name="view_mode">tree,form</field>
+</record>
+```
+`view_mode` opens the first type in the list. If a model has two form views and the action does not name one, the view with the **lowest priority number** wins (the default is 16). If the model has no view of that type, Odoo generates a basic one.
+
+In Odoo 17 the list view tag is `<tree>`. From Odoo 18 it is `<list>`.
+=== d1m5 | 1 | Medium
+How do you override create or write, and why do you call super()?
+**You define the method again in your model, add your logic, and call `super()` so the original code still runs.** Without `super()` the record is never saved, and the logic of other modules is lost.
+```python
+@api.model_create_multi
+def create(self, vals_list):
+    for vals in vals_list:
+        if vals.get("name"):
+            vals["name"] = vals["name"].strip()
+    return super().create(vals_list)
+
+def write(self, vals):
+    res = super().write(vals)
+    if "state" in vals:
+        self._notify_state_change()
+    return res
+```
+- `create` receives a **list** of dictionaries and returns the new records.
+- `write` receives **one** dictionary for all records in `self` and returns `True`.
+- Do not write on the same record inside `write` without a condition, or it can loop forever.
+=== d1h1 | 1 | Hard
+Explain the types of model inheritance in Odoo.
+- **Extension** (`_inherit` only): adds to the existing model in the same table. This is the one you use most.
+- **Classical** (`_inherit` plus a new `_name`): copies the fields and methods into a new model with its own table.
+- **Delegation** (`_inherits`): the new model has its own table and a link to a parent record. The parent's fields can be used as if they were yours, but they are stored in the parent. `res.users` does this with `res.partner`.
+```python
+# 1. Extension: res.partner gets a new column
+class ResPartner(models.Model):
+    _inherit = "res.partner"
+    driving_license = fields.Char()
+
+# 2. Classical: a new model built from "car"
+class Truck(models.Model):
+    _name = "truck"
+    _inherit = "car"
+    max_load = fields.Float()
+
+# 3. Delegation: each driver has a linked partner
+class Driver(models.Model):
+    _name = "driver"
+    _inherits = {"res.partner": "partner_id"}
+    partner_id = fields.Many2one(
+        "res.partner", required=True, ondelete="cascade")
+```
+Inheriting an abstract model, like `_inherit = ["mail.thread"]`, is called using a **mixin**. With a mixin you keep your own `_name`.
+=== d1h2 | 1 | Hard
+What are the special commands for writing to One2many and Many2many fields?
+**You cannot just assign ids. You send a list of commands, each one a tuple of three values.**
+- `(0, 0, vals)` creates a new record and links it.
+- `(1, id, vals)` updates a linked record.
+- `(2, id, 0)` removes it and deletes it from the database.
+- `(3, id, 0)` removes the link but keeps the record.
+- `(4, id, 0)` links an existing record.
+- `(5, 0, 0)` removes all links.
+- `(6, 0, ids)` replaces all links with this list.
+```python
+from odoo import Command
+
+car.write({
+    "feature_ids": [Command.link(gps.id)],         # (4, id, 0)
+    "rental_ids": [Command.create({                # (0, 0, vals)
+        "customer_id": customer.id,
+        "start_date": "2027-01-02",
+    })],
+})
+```
+The `Command` helpers do the same thing and are easier to read. In XML you still see the tuples a lot, for example `eval="[(4, ref('base.group_user'))]"`.
+=== d1h3 | 1 | Hard
+How do you change a view from another module? And why does an extended model need no new row in the access CSV?
+**You create a view that inherits the original one with `inherit_id`, then say where your change goes.** You never edit the other module's files, because an update would delete your work.
+```xml
+<record id="view_partner_form_license" model="ir.ui.view">
+    <field name="name">res.partner.form.license</field>
+    <field name="model">res.partner</field>
+    <field name="inherit_id" ref="base.view_partner_form"/>
+    <field name="arch" type="xml">
+        <xpath expr="//field[@name='vat']" position="after">
+            <field name="driving_license"/>
+        </xpath>
+    </field>
+</record>
+```
+`position` can be `after`, `before`, `inside` (the default), `replace` or `attributes`. For a simple field you can write `<field name="vat" position="after">` without xpath.
+
+**The CSV row:** access rights are given per model. `_inherit` alone creates no new model, so the rows that already exist for `res.partner` cover your new field. If you give a new `_name`, it is a new model and it needs its own row.
+=== d1h4 | 1 | Hard
+Explain search, browse, filtered and mapped. How do you write an OR in a domain?
+- `search(domain)`: **I do not know which records.** It asks the database.
+- `browse(ids)`: **I already have the ids.** It gives the recordset without searching.
+- `filtered(...)`: keeps some records of a recordset you already have.
+- `mapped("field")`: collects one field from all the records.
+```python
+cars = self.env["car"].search(
+    [("state", "=", "available")], order="daily_price", limit=10)
+cheap = cars.filtered(lambda c: c.daily_price < 100)
+names = cheap.mapped("name")
+
+# available OR cheaper than 50
+domain = ["|", ("state", "=", "available"),
+               ("daily_price", "<", 50)]
+```
+A domain is a list of conditions joined by AND. The `"|"` goes **before** the two conditions it joins. For three conditions with OR you need two of them: `["|", "|", A, B, C]`.
+=== d1h5 | 1 | Hard
+What is self.env, and what can you do with it?
+**`self.env` is the environment: the current user, company, database cursor, context, and access to every model.**
+```python
+self.env["customer"].search([])   # any other model
+self.env.user                     # the current user
+self.env.company                  # the current company
+self.env.context.get("lang")      # the context dictionary
+self.env.ref("car_rental.car_action")  # record by XML id
+self.env.cr                       # the cursor, for raw SQL
+```
+You can get the same records with a changed environment:
+- `with_context(active_test=False)` adds a context key. This one includes archived records.
+- `with_user(user)` runs as another user, with that user's rights.
+- `with_company(company)` changes the company.
+- `sudo()` skips the access checks.
+
+These do not change `self`. They **return a new recordset**, so you must use the result.
+=== d1x1 | 1 | Extra
+Find the bugs in this Python model. There are four.
+```python
+class Car(models.Model):
+    _name = "car"
+
+    has_gps = fields.Boolean(True)
+    total = fields.Float(compute="_get_total")
+
+    @api.depends("daily_price")
+    def _compute_total(self):
+        self.total = self.daily_price * 7
+
+    @api.constrains("daily_price")
+    def _check_price(self):
+        if self.daily_price <= 0:
+            return ValidationError("Wrong price")
+```
+1. **`fields.Boolean(True)`**: the first argument is the label, not the default. Write `default=True`.
+2. **`compute="_get_total"`**: the method is called `_compute_total`. The two names must match exactly.
+3. **No loop on `self`**: with two or more records, `self.daily_price` raises "Expected singleton". This is true in both methods.
+4. **`return ValidationError`**: nothing is blocked. It must be `raise`.
+
+Also, `daily_price` is used but never defined here, so it has to exist on the model.
+=== d1x2 | 1 | Extra
+Find the bugs in this XML. There are four.
+```xml
+<record name="car_action" model="ir.action.act_window">
+    <field string="name">Cars</field>
+    <field name="res_model">car</field>
+    <field name="view_mode">tree, form</field>
+</record>
+```
+1. **`<record name=...>`**: it must be `id=`. The id is how menus and other files find the record.
+2. **`ir.action.act_window`**: the model is `ir.actions.act_window`, with an s.
+3. **`<field string="name">`**: inside a record, the field is chosen with `name=`, so `<field name="name">`.
+4. **`tree, form`**: no space after the comma.
+
+If two records use the same id, there is no error about duplicates. The second one **overwrites** the first. That gives strange messages, like a view of the wrong type.
+=== d1x3 | 1 | Extra
+You added a model, but it does not work. What do you check?
+Go in the order Odoo loads things:
+1. **Is the file imported?** `from . import car` in `models/__init__.py`, and `from . import models` in the module's `__init__.py`. If it is missing there is often no error, and the model simply does not exist.
+2. **Is there an access row in the CSV?** Without one, users cannot open it and the log shows a warning.
+3. **Is the XML or CSV file in `data` in the manifest?**
+4. **Did you restart and upgrade?** Python changes need a restart. New fields, views and data need `-u module_name`.
+5. **Read the log from the bottom.** The last lines say the real error, with the file and the line.
+
+If the menu is missing, check that it has an action, and that the user can read the model. Odoo hides menus the user has no access to.
+=== d1x4 | 1 | Extra
+What does the field called active do? How is it different from deleting?
+**`active` is a special field name. When it is False the record is archived: it is hidden from searches but it stays in the database.**
+```python
+active = fields.Boolean(default=True)
+```
+Use it when other data still points to the record, like an old car that has rentals. Deleting with `unlink()` removes the row forever.
+
+To find archived records, search on the field or turn off the filter:
+```python
+self.env["car"].with_context(active_test=False).search([])
+```
+Do not forget `default=True`, or every new record starts out hidden.
+=== d1x5 | 1 | Extra
+How do you add the chatter to a model?
+**Add `mail` to `depends`, inherit the mixins, and add the chatter to the form view.**
+```python
+class Car(models.Model):
+    _name = "car"
+    _inherit = ["mail.thread", "mail.activity.mixin"]
+
+    daily_price = fields.Float(tracking=True)
+```
+```xml
+<div class="oe_chatter">
+    <field name="message_follower_ids"/>
+    <field name="activity_ids"/>
+    <field name="message_ids"/>
+</div>
+```
+`mail.thread` gives messages, followers and tracking. `mail.activity.mixin` gives planned activities. `tracking=True` writes a message when the value changes, and it only works with `mail.thread`.
+
+The block goes after `</sheet>`, inside the form.
+=== d1x6 | 1 | Extra
+What does ondelete do on a Many2one? What does Odoo show as the name of a record?
+`ondelete` says what happens to this record when the linked one is deleted:
+- `set null`: empty the field. This is the default.
+- `restrict`: refuse the deletion. This is the default when the field is required.
+- `cascade`: delete this record too.
+```python
+car_id = fields.Many2one("car", required=True, ondelete="cascade")
+```
+**The name shown** in a Many2one is `display_name`. By default it takes the `name` field. If the model has no `name`, set `_rec_name = "plate_number"`. For a mixed name, override the compute method:
+```python
+@api.depends("name", "plate_number")
+def _compute_display_name(self):
+    for car in self:
+        car.display_name = f"{car.name} ({car.plate_number})"
+```
+=== d2e1 | 2 | Easy
+What is an action, and what are the types?
+**An action tells Odoo what to do when the user clicks a menu or a button.**
+- `ir.actions.act_window`: opens the views of a model. The most common.
+- `ir.actions.server`: runs Python code on the server.
+- `ir.actions.report`: prints a report, like a PDF.
+- `ir.actions.act_url`: opens a link.
+- `ir.actions.client`: opens a screen written in JavaScript, like an OWL page.
+
+A scheduled action (`ir.cron`) is close to these. It is a server action that runs on a timer.
+=== d2e2 | 2 | Easy
+What is a wizard?
+**A wizard is a popup form that asks the user for some input and then does something with it.** It uses a `TransientModel`, because the answers are only needed for a moment.
+```python
+class ReturnCar(models.TransientModel):
+    _name = "return.car.wizard"
+    _description = "Return a car"
+
+    car_id = fields.Many2one("car", required=True)
+    reason = fields.Char()
+
+    def action_confirm(self):
+        self.ensure_one()
+        self.car_id.state = "available"
+```
+It opens as a popup because its action has `target` set to `new`. The Cancel button uses `special="cancel"`, which closes it without saving. A wizard also needs a row in the access CSV.
+=== d2e3 | 2 | Easy
+What is ir.model.access.csv?
+**It gives each group its rights on a model: read, write, create and delete.** If no row gives a user access to a model, that user cannot use it.
+```csv
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_car_user,car.user,model_car,base.group_user,1,0,0,0
+access_car_manager,car.manager,model_car,car_rental.group_manager,1,1,1,1
+```
+- `model_id:id` is `model_` plus the model name with underscores.
+- An empty group means everybody.
+- **Rights add up.** A user in both groups above gets all four rights. You cannot take a right away with a row of zeros.
+=== d2e4 | 2 | Easy
+What is a scheduled action (cron)?
+**It is a method that Odoo runs by itself every X minutes, hours or days.** For example, every night, find the rentals that are late.
+```xml
+<record id="cron_late_rentals" model="ir.cron">
+    <field name="name">Check late rentals</field>
+    <field name="model_id" ref="model_rental"/>
+    <field name="state">code</field>
+    <field name="code">model.check_late_rentals()</field>
+    <field name="interval_number">1</field>
+    <field name="interval_type">days</field>
+    <field name="numbercall">-1</field>
+</record>
+```
+`numbercall` set to `-1` means repeat forever. Odoo 18 removed this field.
+=== d2e5 | 2 | Easy
+What is a sequence, and how do you use it?
+**A sequence gives the next number, like RENT/00001, RENT/00002.** You define it in XML and ask for the next value when a record is created.
+```xml
+<record id="seq_rental" model="ir.sequence">
+    <field name="name">Rental</field>
+    <field name="code">rental</field>
+    <field name="prefix">RENT/</field>
+    <field name="padding">5</field>
+    <field name="company_id" eval="False"/>
+</record>
+```
+```python
+@api.model_create_multi
+def create(self, vals_list):
+    for vals in vals_list:
+        vals["ref"] = self.env["ir.sequence"].next_by_code("rental")
+    return super().create(vals_list)
+```
+`company_id` False means that all companies share it. If the code does not exist, `next_by_code` returns `False` and gives no error, so check the spelling.
+
+Why not `default=`? A default runs when the form opens, so numbers are wasted if the user cancels.
+=== d2m1 | 2 | Medium
+What is the difference between a button with type="object" and type="action"?
+- `type="object"`: `name` is a **Python method** of the model. Odoo calls it on the current record.
+- `type="action"`: `name` is the **XML id of an action**. Odoo opens that action.
+```xml
+<button name="action_rent" type="object"
+        string="Rent" invisible="state != 'available'"/>
+
+<button name="%(return_car_action)d" type="action"
+        string="Return the car"/>
+```
+Use `object` when there is logic or a check to do. Use `action` when you only need to open something.
+
+A method can also return an action, so an object button can do both. A **server action** is different: it appears in the Actions menu and can run on many selected records.
+=== d2m2 | 2 | Medium
+How do you make a smart button that opens the related records?
+**A smart button calls a method that returns an action dictionary.** A computed field shows the number.
+```python
+rental_count = fields.Integer(compute="_compute_rental_count")
+
+@api.depends("rental_ids")
+def _compute_rental_count(self):
+    for car in self:
+        car.rental_count = len(car.rental_ids)
+
+def action_open_rentals(self):
+    self.ensure_one()
+    return {
+        "type": "ir.actions.act_window",
+        "name": "Rentals",
+        "res_model": "rental",
+        "view_mode": "tree,form",
+        "domain": [("car_id", "=", self.id)],
+        "context": {"default_car_id": self.id},
+    }
+```
+```xml
+<div name="button_box" class="oe_button_box">
+    <button name="action_open_rentals" type="object"
+            class="oe_stat_button" icon="fa-calendar">
+        <field name="rental_count" widget="statinfo" string="Rentals"/>
+    </button>
+</div>
+```
+The dictionary has the same keys as an action in XML. `domain` shows only this car's rentals. `default_car_id` fills in the car when the user creates a new one.
+=== d2m3 | 2 | Medium
+What is the difference between access rights and record rules?
+**Access rights are about the whole model. Record rules are about which rows.**
+- Access rights (`ir.model.access`): can this group read, write, create or delete cars at all?
+- Record rules (`ir.rule`): which cars? A domain filters them.
+```xml
+<record id="rule_own_rentals" model="ir.rule">
+    <field name="name">Users see their own rentals</field>
+    <field name="model_id" ref="model_rental"/>
+    <field name="domain_force">[("create_uid", "=", user.id)]</field>
+    <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+</record>
+```
+Odoo checks access rights first and then the rules, and the user must pass both. No access row means **no access**. No record rule means **all rows**.
+=== d2m4 | 2 | Medium
+What do you need to make a PDF report?
+Two things: **a report action** and **a QWeb template**. Odoo makes HTML from the template, and wkhtmltopdf turns it into a PDF.
+```xml
+<record id="action_report_rental" model="ir.actions.report">
+    <field name="name">Rental contract</field>
+    <field name="model">rental</field>
+    <field name="report_type">qweb-pdf</field>
+    <field name="report_name">car_rental.report_rental</field>
+    <field name="binding_model_id" ref="model_rental"/>
+</record>
+
+<template id="report_rental">
+    <t t-call="web.html_container">
+        <t t-foreach="docs" t-as="doc">
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <h2 t-field="doc.car_id"/>
+                    <p>From <span t-field="doc.start_date"/></p>
+                </div>
+            </t>
+        </t>
+    </t>
+</template>
+```
+- `docs` holds the selected records.
+- `external_layout` adds the company header and footer.
+- `binding_model_id` puts it in the Print menu.
+- `t-field` works on record fields and formats them (dates, money). `t-esc` or `t-out` prints any expression.
+=== d2m5 | 2 | Medium
+How does a wizard know which record it was opened from?
+**Through the context.** There are two ways.
+- `default_<field>`: Odoo fills that field in the wizard automatically.
+- `active_id`, `active_ids` and `active_model`: Odoo adds these itself. They hold the record or records the user was on.
+```python
+def action_open_wizard(self):
+    self.ensure_one()
+    return {
+        "type": "ir.actions.act_window",
+        "res_model": "return.car.wizard",
+        "view_mode": "form",
+        "target": "new",
+        "context": {"default_car_id": self.id},
+    }
+```
+```python
+# inside the wizard, for many selected records
+def action_confirm(self):
+    ids = self.env.context.get("active_ids", [])
+    self.env["car"].browse(ids).write({"state": "available"})
+```
+Use `default_` when the wizard has a field for it. Use `active_ids` when the user picked many rows in a list.
+=== d2h1 | 2 | Hard
+A user has several record rules. How does Odoo combine them?
+**Global rules are joined with AND. Group rules are joined with OR. Then the two results are joined with AND.**
+
+- A **global** rule has no group. It applies to everybody, and nobody can escape it.
+- A **group** rule applies to the users of that group. Being in more groups lets you see more.
+
+Example: a global rule says "only your company". The user rule says "only your own rentals". The manager rule says "all rentals", written as `[(1, '=', 1)]`. A manager who is also a user sees:
+
+`your company AND (your own OR all)`, which means all the rentals of the company.
+
+That is why the manager group needs its own open rule. If the manager group implies the user group, the user's rule still applies, and without the open rule the manager would see only their own rentals.
+=== d2h2 | 2 | Hard
+What does sudo() do, and when is it dangerous?
+**`sudo()` returns the same records without access checks: no access rights and no record rules.** The user does not change, so `self.env.user` is still the real user.
+```python
+# a portal user may not read cars, but needs this one number
+count = self.env["car"].sudo().search_count(
+    [("state", "=", "available")])
+```
+It is dangerous when:
+- the ids or the domain come from the user, for example in a controller. The user could then read or change anything.
+- you return the sudo recordset and other code keeps using it.
+
+**Good habit:** check that the user is allowed first, use `sudo()` for the smallest step you can, and only return the values you need.
+
+Do not mix it up with hiding. `invisible` in a view is only for the screen. Real security is access rights, record rules, and `groups=` on the field in Python.
+=== d2h3 | 2 | Hard
+What must you be careful about when you write a cron method?
+- **`self` is empty.** No record is selected, so the method must search for its own records.
+- **It runs as a specific user** (`user_id` on the cron), so the rights and the language are that user's.
+- **It is one transaction.** If record 900 fails, the work on the first 899 is undone too.
+- **It can run again** after a failure. Running it twice must not do the work twice.
+```python
+@api.model
+def check_late_rentals(self):
+    late = self.search([
+        ("end_date", "<", fields.Date.today()),
+        ("state", "=", "ongoing"),
+    ], limit=500)
+    late.write({"state": "late"})
+```
+Notice that the domain ignores the rentals that are already late, so a second run is safe.
+
+For a lot of data, work in small batches so that one run does not take too long. To test it, open Settings, Technical, Scheduled Actions and click Run Manually.
+=== d2h4 | 2 | Hard
+How do you make an Excel report?
+**Odoo has no Excel report type, so you build the file with `xlsxwriter` and send it from a controller.** A button returns an `act_url` action that opens the controller's address.
+```python
+import io
+import xlsxwriter
+from odoo import http
+from odoo.http import request
+
+class CarReport(http.Controller):
+    @http.route("/car/excel", type="http", auth="user")
+    def car_excel(self):
+        output = io.BytesIO()
+        book = xlsxwriter.Workbook(output, {"in_memory": True})
+        sheet = book.add_worksheet("Cars")
+        sheet.write_row(0, 0, ["Name", "Price"])
+        cars = request.env["car"].search([])
+        for row, car in enumerate(cars, start=1):
+            sheet.write_row(row, 0, [car.name, car.daily_price])
+        book.close()
+        return request.make_response(output.getvalue(), headers=[
+            ("Content-Type", "application/vnd.openxmlformats-"
+                             "officedocument.spreadsheetml.sheet"),
+            ("Content-Disposition",
+             'attachment; filename="cars.xlsx"'),
+        ])
+```
+- `BytesIO` is a file in memory, so nothing is saved on the disk.
+- Close the book **before** you read the value, or the file is broken.
+- `Content-Disposition` makes the browser download it.
+- There is no `sudo()`, so the user only gets the cars they are allowed to see.
+=== d2h5 | 2 | Hard
+How do you write and run tests in Odoo?
+**You write a class that extends `TransactionCase`.** Every test method is undone at the end, so the database stays clean.
+```python
+from odoo.exceptions import ValidationError
+from odoo.tests import TransactionCase, tagged
+
+@tagged("post_install", "-at_install")
+class TestCar(TransactionCase):
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.car = cls.env["car"].create({
+            "name": "Kia", "plate_number": "T-1", "daily_price": 50})
+
+    def test_weekly_price(self):
+        self.assertEqual(self.car.weekly_price, 350)
+
+    def test_price_must_be_positive(self):
+        with self.assertRaises(ValidationError):
+            self.car.daily_price = -1
+```
+```bash
+python odoo-bin -c odoo.conf -d test_db -u car_rental --test-tags /car_rental --stop-after-init
+```
+- The files go in `tests/`, start with `test_`, and are imported in `tests/__init__.py`.
+- Method names start with `test_`.
+- Test the rules too, not only the good case: `assertRaises` checks that bad data is refused.
+=== d2x1 | 2 | Extra
+A user says "I cannot see the records". How do you find the reason?
+Check in this order, from big to small:
+1. **Menu:** is the menu limited to a group the user is not in?
+2. **Access rights:** does one of their groups have read on this model? If not, they get an access error.
+3. **Record rules:** if the list opens but it is empty, a rule is probably filtering it. Look for rules on this model.
+4. **Filters:** is there a default filter in the search bar, or a `domain` on the action?
+5. **Archived:** are the records `active = False`?
+6. **Company:** do the records belong to a company that is not selected at the top?
+
+A quick test: if the admin sees the records and the user does not, it is security. To see exactly what they see, log in with a test user that has the same groups. Do not test as admin, who usually has more rights.
+=== d2x2 | 2 | Extra
+What is the difference between UserError, ValidationError and AccessError?
+All of them stop the action, show a message, and undo what the transaction did.
+- `UserError`: the user did something that makes no sense now, like renting a car that is in maintenance. Use it in buttons and methods.
+- `ValidationError`: the data is wrong. Use it in `@api.constrains`.
+- `AccessError`: the user has no right. Odoo raises it by itself.
+```python
+from odoo.exceptions import UserError
+
+def action_rent(self):
+    for car in self:
+        if car.state != "available":
+            raise UserError("This car is not available.")
+        car.state = "rented"
+```
+=== d2x3 | 2 | Extra
+What is an XML id (external id)?
+**It is a readable, fixed name for a record: `module.name`.** The number in the database is different on every server, but the XML id is always the same.
+```python
+self.env.ref("base.group_user")
+```
+```xml
+<field name="group_id" ref="base.group_user"/>
+```
+Inside your own module you can leave out the module name. For a record from another module you must write it, and that module must be in `depends`.
+
+They are stored in the model `ir.model.data`. That is how an upgrade knows which record to update instead of creating it again.
+=== d2x4 | 2 | Extra
+What does noupdate="1" do in a data file?
+**It means: create this record at install, and do not touch it on upgrades.**
+```xml
+<odoo>
+    <data noupdate="1">
+        <record id="seq_rental" model="ir.sequence">
+            <field name="name">Rental</field>
+            <field name="code">rental</field>
+        </record>
+    </data>
+</odoo>
+```
+Use it for things the customer may change, like sequences, crons, email templates and record rules. Without it, every upgrade puts your original values back.
+
+The trap: if you later edit that record in the file, nothing changes on databases where it already exists.
+=== d2x5 | 2 | Extra
+How do you create your own user groups?
+**A group is a record of `res.groups`.** Put the groups of one app in a category, and let the higher group imply the lower one.
+```xml
+<record id="module_category_rental" model="ir.module.category">
+    <field name="name">Car Rental</field>
+</record>
+
+<record id="group_user" model="res.groups">
+    <field name="name">User</field>
+    <field name="category_id" ref="module_category_rental"/>
+</record>
+
+<record id="group_manager" model="res.groups">
+    <field name="name">Manager</field>
+    <field name="category_id" ref="module_category_rental"/>
+    <field name="implied_ids" eval="[(4, ref('group_user'))]"/>
+</record>
+```
+`implied_ids` means that every manager is also a user, so you only write the **extra** rights for the manager. In the manifest, load this file **before** the access CSV, because the CSV uses these groups.
+=== d2x6 | 2 | Extra
+How do you find and fix slow code in Odoo?
+The most common reason is **a query inside a loop**. 1,000 records make 1,000 queries.
+```python
+# slow: one query for each car
+for car in cars:
+    car.total = self.env["rental"].search_count(
+        [("car_id", "=", car.id)])
+
+# fast: one query for all the cars
+groups = self.env["rental"]._read_group(
+    [("car_id", "in", cars.ids)], ["car_id"], ["__count"])
+totals = {car.id: count for car, count in groups}
+for car in cars:
+    car.total = totals.get(car.id, 0)
+```
+- Create and write in batches: `create([vals1, vals2])`, `records.write(vals)`.
+- Add `index=True` to fields you search on often.
+- Use `search_count()` instead of `len(search())`.
+- Store a computed field if it is read often and changes rarely.
+- To see the real queries, use the profiler in developer mode, or start Odoo with `--log-sql`.
+=== d3e1 | 3 | Easy
+What is a controller?
+**A controller is a Python class that answers web addresses.** Models hold data and logic. Controllers let the browser, a website or another app talk to them.
+```python
+from odoo import http
+from odoo.http import request
+
+class CarApi(http.Controller):
+    @http.route("/api/cars", type="http", auth="user",
+                methods=["GET"])
+    def list_cars(self):
+        cars = request.env["car"].search([])
+        return request.make_json_response(
+            [{"id": c.id, "name": c.name} for c in cars])
+```
+There is no `self.env` in a controller. You use `request.env`. The folder must be imported too: `from . import controllers`.
+=== d3e2 | 3 | Easy
+What is the difference between type="http" and type="json" in a route?
+- `type="http"`: a normal web request. You choose what to return (HTML, a file, JSON) and the status code. Use it for REST APIs.
+- `type="json"`: JSON-RPC, the format Odoo's own screens use. The body has `jsonrpc` and `params`, and Odoo wraps your answer in `result`.
+
+With `type="json"` the status is normally **200 even when there is an error**, because the error is written inside the body. That is why a public REST API usually uses `http` with `make_json_response`.
+
+In Odoo 19 this type is called `jsonrpc`.
+=== d3e3 | 3 | Easy
+What are the auth options of a route?
+- `auth="user"`: the user must be logged in. `request.env.user` is that user.
+- `auth="public"`: anybody can open it. A visitor who is not logged in runs as the special Public user, who has very few rights.
+- `auth="none"`: no user and maybe no database. Used for very low-level things, like a health check.
+
+If you do not write it, the default is `user`.
+=== d3e4 | 3 | Easy
+How do you translate a module?
+1. **Mark the text.** Labels in Python fields and XML views are found automatically. Messages in Python code need `_()`.
+2. **Export** a `.pot` file (the empty template) and a `.po` file for each language, like `ar_001.po` for Arabic.
+3. Put them in the `i18n` folder, fill in the translations, and upgrade the module.
+```python
+from odoo import _, fields, models
+
+name = fields.Char(translate=True)   # the user's data
+
+raise UserError(_("Car %s is not available.", car.name))
+```
+`_()` translates text written **in the code**. `translate=True` lets users save the **data** in many languages.
+
+Pass the values as arguments, as above. Do not use an f-string inside `_()`, because the final text would never match the translation.
+=== d3e5 | 3 | Easy
+What is OWL, and what are the parts of a component?
+**OWL is Odoo's JavaScript framework for the screen, similar to React and Vue.** You build the page from small components.
+
+A component has:
+- a **class**, with the state and the methods
+- a **template** in XML, with the HTML
+- a **`setup()`** method, where you prepare the state and the services
+```js
+/** @odoo-module **/
+import { Component, useState } from "@odoo/owl";
+
+export class Counter extends Component {
+    static template = "car_rental.Counter";
+    static props = {};
+
+    setup() {
+        this.state = useState({ value: 0 });
+    }
+    add() {
+        this.state.value++;
+    }
+}
+```
+```xml
+<templates xml:space="preserve">
+    <t t-name="car_rental.Counter">
+        <button t-on-click="add">
+            Clicked <t t-esc="state.value"/> times
+        </button>
+    </t>
+</templates>
+```
+The `static template` and the `t-name` must be the same text.
+=== d3m1 | 3 | Medium
+How do you read the data sent to a controller?
+There are three places:
+- **In the address:** `/api/cars/5`. Declare it in the route.
+- **In the query:** `/api/cars?state=available`. It arrives as a keyword argument.
+- **In the body** as JSON: read it with `request.get_json_data()`.
+```python
+@http.route("/api/cars/<int:car_id>", type="http", auth="user",
+            methods=["PUT"], csrf=False)
+def update_car(self, car_id, **query):
+    data = request.get_json_data()
+    car = request.env["car"].browse(car_id).exists()
+    if not car:
+        return request.make_json_response(
+            {"error": "Car not found"}, status=404)
+    car.write({"daily_price": data["daily_price"]})
+    return request.make_json_response({"id": car.id})
+```
+Query values are always **text**, so write `int(query.get("limit", 20))`.
+
+`browse()` does not check that the record exists. Add `.exists()`. And never pass the whole body to `write()`: choose the fields you allow.
+=== d3m2 | 3 | Medium
+Which status codes should a REST API return?
+- **200** OK: a read or an update worked.
+- **201** Created: a new record was made.
+- **400** Bad request: the data is missing or wrong.
+- **401** Not logged in: we do not know who you are.
+- **403** Forbidden: we know you, but you are not allowed.
+- **404** Not found: the record does not exist.
+- **500** Server error: a bug on our side.
+```python
+try:
+    car = request.env["car"].create(vals)
+except ValidationError as error:
+    request.env.cr.rollback()
+    return request.make_json_response(
+        {"error": str(error)}, status=400)
+return request.make_json_response({"id": car.id}, status=201)
+```
+Match them with the methods: GET reads, POST creates, PUT or PATCH updates, DELETE deletes.
+
+Because we catch the error, Odoo thinks everything went well and saves. The `rollback()` makes sure nothing half-done stays.
+=== d3m3 | 3 | Medium
+How do you add pagination to an API?
+**Use `limit` and `offset` in the search, and `search_count` for the total.**
+```python
+@http.route("/api/cars", type="http", auth="user",
+            methods=["GET"])
+def list_cars(self, page=1, limit=20, **query):
+    page = max(int(page), 1)
+    limit = min(max(int(limit), 1), 100)
+    Car = request.env["car"]
+    domain = []
+    if query.get("state"):
+        domain.append(("state", "=", query["state"]))
+    total = Car.search_count(domain)
+    cars = Car.search(domain, limit=limit,
+                      offset=(page - 1) * limit, order="id")
+    return request.make_json_response({
+        "data": cars.read(["name", "daily_price"]),
+        "page": page,
+        "pages": -(-total // limit),
+        "total": total,
+    })
+```
+- `offset` is how many records to skip: page 3 with 20 per page skips 40.
+- `-(-total // limit)` rounds **up**, so 41 records make 3 pages.
+- Set a maximum limit, so nobody asks for a million rows.
+- Keep a fixed `order`, or a record can appear on two pages.
+=== d3m4 | 3 | Medium
+When do you use raw SQL in Odoo, and how do you write it safely?
+**Use the ORM first.** Use SQL only for heavy reports or big updates where the ORM is too slow.
+```python
+self.env.cr.execute(
+    "SELECT state, COUNT(*) FROM car WHERE daily_price > %s GROUP BY state",
+    (100,),
+)
+rows = self.env.cr.fetchall()   # list of tuples
+# fetchone() gives one row, dictfetchall() gives dictionaries
+```
+**Never put a value in the text with an f-string or `+`.** That opens the door to SQL injection. Give the values as the second argument and let the driver handle them. `(100,)` needs the comma, because it is a tuple with one item.
+
+With SQL you lose the access rights, the record rules, the Python constraints, the computed fields and the chatter tracking.
+=== d3m5 | 3 | Medium
+What does useState do? Which lifecycle hooks do you know?
+**`useState` makes an object reactive. When you change it, the component draws itself again.** If you use a normal variable, the value changes but the screen does not.
+
+The hooks you call inside `setup()`:
+- `onWillStart`: before the first draw. It can wait for data, so it is the best place to load records.
+- `onMounted`: after the component is on the page.
+- `onWillUpdateProps`: when the parent sends new props.
+- `onWillUnmount`: just before it is removed. Clean up here.
+```js
+setup() {
+    this.orm = useService("orm");
+    this.state = useState({ cars: [] });
+
+    onWillStart(async () => {
+        await this.load();
+    });
+    onMounted(() => {
+        this.timer = setInterval(() => this.load(), 30000);
+    });
+    onWillUnmount(() => clearInterval(this.timer));
+}
+```
+If you forget to clear the timer, it keeps running after the user leaves the page.
+=== d3h1 | 3 | Hard
+How does an OWL component read and write records in the database?
+**With the `orm` service.** It calls the model's methods on the server, with the rights of the logged-in user.
+```js
+import { useService } from "@web/core/utils/hooks";
+
+setup() {
+    this.orm = useService("orm");
+}
+async load() {
+    this.state.cars = await this.orm.searchRead(
+        "car", [["state", "=", "available"]], ["name", "daily_price"]);
+}
+async rent(id) {
+    await this.orm.call("car", "action_rent", [[id]]);
+    await this.load();
+}
+```
+Behind it is a request to `/web/dataset/call_kw`, which runs the method you named.
+
+- For a normal method, the first argument is the **list of ids**. They become `self`.
+- For a method with `@api.model`, there are no ids. If you override `create` with no decorator, the call from JavaScript sends its values in the wrong place. Use `@api.model_create_multi`.
+- Methods that start with `_` are private and cannot be called from outside.
+=== d3h2 | 3 | Hard
+How do you show an OWL component when the user clicks a menu?
+Four steps:
+1. Write the component and **register it** with a tag.
+2. Create a **client action** with the same tag.
+3. Create a **menu** for that action.
+4. Load the files in the **assets** of the manifest.
+```js
+/** @odoo-module **/
+import { registry } from "@web/core/registry";
+
+registry.category("actions").add("car_rental.dashboard", Dashboard);
+```
+```xml
+<record id="action_dashboard" model="ir.actions.client">
+    <field name="name">Dashboard</field>
+    <field name="tag">car_rental.dashboard</field>
+</record>
+<menuitem id="menu_dashboard" name="Dashboard"
+          parent="car_rental_menu_root" action="action_dashboard"/>
+```
+```python
+"assets": {
+    "web.assets_backend": [
+        "car_rental/static/src/**/*",
+    ],
+},
+```
+The tag is the link between the two sides. If they are not the same, Odoo says that it cannot find the key in the actions registry.
+
+If your change does not appear, start the server with `--dev=all` or turn on developer mode with assets.
+=== d3h3 | 3 | Hard
+How do you secure an API made with controllers?
+- **Choose the right `auth`.** Use `user` unless the page is really public.
+- **CSRF:** Odoo protects POST requests of `type="http"` with a token from its own pages. Another app does not have this token, so an API needs `csrf=False`. Then you must check who is calling in another way, such as an API key in a header.
+- **Do not use `sudo()` on data that comes from outside** without checking it first.
+- **Choose the fields** you accept and the fields you return.
+- **Do not show internal errors.** Write them in the log and send a simple message.
+```python
+@http.route("/api/cars", type="http", auth="none",
+            methods=["GET"], csrf=False)
+def cars(self):
+    key = request.httprequest.headers.get("X-API-Key", "")
+    uid = request.env["res.users.apikeys"]._check_credentials(
+        scope="rpc", key=key) if key else None
+    if not uid:
+        return request.make_json_response(
+            {"error": "Invalid key"}, status=401)
+    cars = request.env["car"].with_user(uid).search([])
+    return request.make_json_response(cars.read(["name"]))
+```
+After the key is checked, `with_user(uid)` makes the normal rights and record rules apply again.
+=== d3h4 | 3 | Hard
+How do a parent and a child component talk to each other?
+**The parent sends data down with props. The child sends news up by calling a function it got as a prop.** The child must never change its props.
+```js
+class CarForm extends Component {
+    static template = "car_rental.CarForm";
+    static props = {
+        car: { type: Object, optional: true },
+        onSaved: Function,
+    };
+}
+
+class CarPage extends Component {
+    static template = "car_rental.CarPage";
+    static components = { CarForm };
+
+    setup() {
+        this.state = useState({ showForm: false });
+    }
+    async onSaved() {
+        this.state.showForm = false;
+        await this.load();
+    }
+}
+```
+```xml
+<CarForm t-if="state.showForm" onSaved.bind="onSaved"/>
+```
+- `static components` is needed, or the tag `<CarForm>` is not known.
+- `static props` checks what the child receives, in debug mode.
+- `.bind` keeps `this` as the parent. Without it, `this.state` inside `onSaved` fails.
+
+If two components are far from each other, use a service with shared state instead of passing props through many levels.
+=== d3h5 | 3 | Hard
+You change data with raw SQL and the ORM still shows the old value. Why?
+**Because the ORM keeps a cache.** It read the record before, and it does not know that you changed the table.
+
+The other direction is a problem too. The ORM delays its writes, so your SQL may read the table before the change is there.
+```python
+# 1. send the waiting ORM changes to the database
+self.env["car"].flush_model(["daily_price"])
+
+self.env.cr.execute(
+    "UPDATE car SET daily_price = daily_price * %s WHERE state = %s",
+    (1.1, "available"))
+
+# 2. forget the cached values
+self.env["car"].invalidate_model(["daily_price"])
+```
+**Flush before, invalidate after.**
+
+Stored computed fields that depend on this column are not recalculated either, because SQL does not trigger `@api.depends`. Also, a field with `translate=True` is saved as JSON (`jsonb`) in the table, so you read it with `name->>'en_US'`.
+=== d3x1 | 3 | Extra
+How do you call another company's API from Odoo?
+**With the Python library `requests`, always with a timeout and error handling.**
+```python
+import requests
+from odoo.exceptions import UserError
+
+def action_get_rate(self):
+    url = "https://api.example.com/rates"
+    try:
+        response = requests.get(
+            url, params={"base": "USD"}, timeout=10)
+        response.raise_for_status()
+    except requests.RequestException as error:
+        raise UserError(_("The service did not answer.")) from error
+    self.rate = response.json()["rate"]
+```
+- Without `timeout`, one slow server can block an Odoo worker.
+- `raise_for_status()` turns a 404 or 500 into an error.
+- Keep the API key in the settings (`ir.config_parameter`), not in the code.
+- If the calls are many or slow, do them in a cron and not while the user waits.
+=== d3x2 | 3 | Extra
+How can an outside program use Odoo without writing a controller?
+**With Odoo's external API, over XML-RPC or JSON-RPC.** It is ready to use and it can call the public methods of any model.
+```python
+import xmlrpc.client
+
+url, db = "https://my-odoo.example.com", "my_db"
+login, key = "api-user", "the-api-key"
+
+common = xmlrpc.client.ServerProxy(url + "/xmlrpc/2/common")
+uid = common.authenticate(db, login, key, {})
+
+models = xmlrpc.client.ServerProxy(url + "/xmlrpc/2/object")
+cars = models.execute_kw(db, uid, key, "car", "search_read",
+    [[["state", "=", "available"]]],
+    {"fields": ["name"], "limit": 5})
+```
+Use an API key in place of the password. The access rights of that user apply.
+
+Write your own controller when you want simple addresses, a special format, or to hide how the models are built.
+=== d3x3 | 3 | Extra
+Find the bugs in this OWL code. There are three.
+```js
+class CarList extends Component {
+    static template = "car_rental.CarList";
+
+    setup() {
+        this.orm = useService("orm");
+        this.state = { cars: [] };
+        this.orm.searchRead("car", [], ["name"])
+            .then((cars) => { this.state.cars = cars; });
+    }
+}
+```
+```xml
+<t t-name="car_rental.Carlist">
+    <li t-foreach="state.cars" t-as="car">
+        <t t-esc="car.name"/>
+    </li>
+</t>
+```
+1. **No `useState`**: the cars arrive but the screen stays empty. Write `this.state = useState({ cars: [] })`.
+2. **The template names are different**: `CarList` and `Carlist`. Capital letters count.
+3. **No `t-key`**: every `t-foreach` needs one, for example `t-key="car.id"`. OWL uses it to know which row is which.
+
+It is also better to load the data in `onWillStart` with `await`, so the first draw already has it.
+=== d3x4 | 3 | Extra
+What changed between Odoo 17 and the versions around it?
+**In Odoo 17**
+- `attrs` and `states` were removed from views. You write the condition directly: `invisible="state != 'rented'"`.
+- `name_get()` was replaced by `_compute_display_name`.
+
+**In Odoo 18**
+- `<tree>` became `<list>`.
+- The chatter block became one tag: `<chatter/>`.
+- `numbercall` was removed from crons.
+
+**In Odoo 19**
+- `_sql_constraints` was replaced by `models.Constraint`.
+- The route type `json` is called `jsonrpc`.
+
+In an interview, say which version you worked with. If they use another one, say that you would check the release notes for these changes.
+=== d3x5 | 3 | Extra
+Explain the architecture of Odoo in one minute.
+**Odoo has three layers:**
+- **Database:** PostgreSQL stores all the data.
+- **Server:** Python. It has the ORM, the business logic, the security and the controllers.
+- **Client:** the browser. The screens are built with OWL from the XML views.
+
+**What happens when a user opens the car list:** the menu runs an action. The browser asks the server for the view and the records. The ORM checks the access rights and the rules, and reads from PostgreSQL. The server sends the data as JSON, and the browser draws the list.
+
+Everything is a module, so you change Odoo by adding modules that inherit, and you never edit the core code.
+
+**Community and Enterprise:** Community is free and open source. Enterprise is paid and adds more apps and features, such as Studio and full accounting, plus official support.
+=== d3x6 | 3 | Extra
+"Tell me about something you built in Odoo." How do you answer?
+Use four short parts. This is an example to change into your own words:
+- **What:** "I built a car rental module in Odoo 17, from an empty folder."
+- **How it is built:** "It has cars, customers, features and rentals. A car has many rentals, and features are many-to-many."
+- **One hard thing:** "The plate number must be unique. I used an SQL constraint, because a Python check can fail if two users save at the same time. For the price I used a Python constraint."
+- **What I would do next:** "Next I would stop two rentals of the same car on the same dates."
+
+Talk about a **choice** and why you made it. This shows more than a list of features.
+
+If you do not know an answer, say so and explain how you would find it: read the error, look in the Odoo source for a similar example, and test it. That is a good answer.
+</script>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const inline=s=>esc(s).split(/(`[^`]+`)/).map(p=>p[0]==='`'&&p.length>2?'<code>'+p.slice(1,-1)+'</code>':p).join('').replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');
+const names={python:'Python',xml:'XML',js:'JavaScript',csv:'CSV',bash:'Terminal'};
+const list=(ls,tag,re)=>'<'+tag+'>'+ls.map(l=>'<li>'+inline(l.replace(re,''))+'</li>').join('')+'</'+tag+'>';
+const text=s=>{let out='',buf=[],kind='';
+  const flush=()=>{if(buf.length)out+=kind==='ul'?list(buf,'ul',/^- /):kind==='ol'?list(buf,'ol',/^\d+\. /):'<p>'+inline(buf.join(' '))+'</p>';buf=[]};
+  for(const l of s.split('\n')){const k=!l.trim()?'':/^- /.test(l)?'ul':/^\d+\. /.test(l)?'ol':'p';if(k!==kind){flush();kind=k}if(k)buf.push(l)}
+  flush();return out};
+const md=s=>s.split(/^```/m).map((p,i)=>{if(i%2===0)return text(p);const n=p.indexOf('\n');
+  return '<div class="code"><div><span>'+(names[p.slice(0,n).trim()]||'Code')+'</span><button class="copy">Copy</button></div><pre tabindex="0"><code>'+esc(p.slice(n+1).replace(/\n$/,''))+'</code></pre></div>'}).join('');
+const Q=$('src').textContent.split(/^=== /m).slice(1).map(b=>{const L=b.split('\n'),[id,d,l]=L[0].split('|').map(x=>x.trim());return{id,d:+d,l,q:L[1],a:L.slice(2).join('\n').trim(),all:b.toLowerCase()}});
+const D={1:['Models and views','Models, fields, relations, views, constraints and inheritance'],2:['Actions, security and reports','Actions, wizards, access rules, crons, reports and tests'],3:['APIs and the screen','Controllers, SQL, translations and OWL']};
+const load=(s,k,f)=>{try{return JSON.parse(s().getItem(k))||f}catch(e){return f}};
+const save=(s,k,v)=>{try{s().setItem(k,JSON.stringify(v))}catch(e){}};
+const L=()=>localStorage,S=()=>sessionStorage;
+const known=new Set(load(L,'oiq-known',[]));
+const st=Object.assign({day:0,level:'All',todo:false,q:''},load(S,'oiq-view',{}));
+
+$('list').innerHTML=[1,2,3].map(d=>'<section id="day-'+d+'"><h2>Day '+d+': '+D[d][0]+'</h2><p>'+D[d][1]+'</p><div>'+Q.filter(q=>q.d===d).map(q=>'<details id="'+q.id+'"><summary>'+inline(q.q)+'<small>'+q.l+'<span class="mk"></span></small></summary><div class="ans">'+md(q.a)+'<button class="know" data-id="'+q.id+'"></button></div></details>').join('')+'</div></section>').join('');
+const chips=(box,items,key)=>{$(box).innerHTML=items.map(([v,t])=>'<button id="'+box+'-'+v+'" data-v="'+v+'">'+t+'</button>').join('');$(box).onclick=e=>{const b=e.target.closest('button');if(b){st[key]=key==='day'?+b.dataset.v:b.dataset.v;view()}}};
+
+const marks=()=>{
+  $('map').innerHTML=[1,2,3].map(d=>{const qs=Q.filter(q=>q.d===d),n=qs.filter(q=>known.has(q.id)).length;return '<div><b>Day '+d+': '+D[d][0]+'</b><span>'+n+' of '+qs.length+' known</span><span class="sq" aria-hidden="true">'+qs.map(q=>'<i'+(known.has(q.id)?' class="on"':'')+'></i>').join('')+'</span></div>'}).join('');
+  for(const b of document.querySelectorAll('.know')){const on=known.has(b.dataset.id);b.setAttribute('aria-pressed',on);b.textContent=on?'I know this':'Mark as known';$(b.dataset.id).querySelector('.mk').textContent=on?', known':''}
+};
+const shown=()=>Q.filter(q=>(!st.day||q.d===st.day)&&(st.level==='All'||q.l===st.level)&&(!st.todo||!known.has(q.id))&&(!st.q||q.all.includes(st.q.toLowerCase().trim())));
+const view=()=>{
+  const vis=new Set(shown().map(q=>q.id));
+  for(const q of Q)$(q.id).hidden=!vis.has(q.id);
+  for(const d of [1,2,3])$('day-'+d).hidden=!Q.some(q=>q.d===d&&vis.has(q.id));
+  for(const b of $('days').children)b.setAttribute('aria-pressed',+b.dataset.v===st.day);
+  for(const b of $('levels').children)b.setAttribute('aria-pressed',b.dataset.v===st.level);
+  $('todo').setAttribute('aria-pressed',st.todo);
+  $('count').textContent=vis.size?'Showing '+vis.size+' of '+Q.length+' questions':'No question matches. Try another word or choose All.';
+  $('rand').disabled=!vis.size;
+  save(S,'oiq-view',st);
+};
+chips('days',[[0,'All days'],[1,'Day 1'],[2,'Day 2'],[3,'Day 3']],'day');
+chips('levels',['All','Easy','Medium','Hard','Extra'].map(l=>[l,l==='All'?'All levels':l]),'level');
+$('find').value=st.q;
+$('find').oninput=e=>{st.q=e.target.value;view()};
+$('todo').onclick=()=>{st.todo=!st.todo;view()};
+$('shut').onclick=()=>{for(const d of document.querySelectorAll('details[open]'))d.open=false};
+let last='';
+$('rand').onclick=()=>{let p=shown();if(p.length>1)p=p.filter(q=>q.id!==last);const q=p[Math.floor(Math.random()*p.length)];if(!q)return;last=q.id;for(const d of document.querySelectorAll('details[open]'))d.open=false;const el=$(q.id);el.scrollIntoView({block:'start'});el.querySelector('summary').focus({preventScroll:true})};
+$('list').onclick=e=>{
+  const k=e.target.closest('.know'),c=e.target.closest('.copy');
+  if(k){const id=k.dataset.id;known.has(id)?known.delete(id):known.add(id);save(L,'oiq-known',[...known]);marks()}
+  if(c)navigator.clipboard.writeText(c.closest('.code').querySelector('code').textContent).then(()=>c.textContent='Copied',()=>c.textContent='Could not copy').then(()=>setTimeout(()=>c.textContent='Copy',1500));
+};
+marks();view();
+$('d1e1').open=true;
+}
+</script>
+</body>
+</html>

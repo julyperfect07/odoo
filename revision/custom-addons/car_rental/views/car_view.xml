@@ -8,7 +8,7 @@
                 <field name="name" />
                 <field name="plate_number" />
                 <field name="description" />
-                <field name="year" />
+                <field name="year" options="{'enable_formatting': false}" />
                 <field name="daily_price" />
                 <field name="purchase_date" />
                 <field name="has_gps" />
@@ -25,13 +25,13 @@
                 <sheet>
                     <div class="oe_title">
                         <h1>
-                            <field name="name" />
+                            <field name="name" placeholder="Car Name" />
                         </h1>
                     </div>
                     <group>
                         <group>
                             <field name="plate_number" />
-                            <field name="year" />
+                            <field name="year" options="{'enable_formatting': false}" />
                             <field name="has_gps" />
                         </group>
                         <group>
@@ -46,7 +46,20 @@
             </form>
         </field>
     </record>
-
+    <record id="car_search" model="ir.ui.view">
+        <field name="name">Car Search</field>
+        <field name="model">car</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" />
+                <field name="plate_number" />
+                <separator />
+                <filter name="has_gps" string="Has Gps" domain="[('has_gps', '=', True)]" />
+                <separator />
+                <filter name="group_year" string="Group By Year" context="{'group_by': 'year'}" />
+            </search>
+        </field>
+    </record>
     <!-- ACTION: what happens on a click. It says which model to open and which views to show (list, then form) -->
     <record id="car_action" model="ir.actions.act_window">
         <field name="name">Cars Action</field>

@@ -13,16 +13,16 @@
 
 Start Odoo (also starts the database):
 
-    C:\Users\User\odoo\start-odoo.ps1
+    C:\Users\User\odoo\main\start-odoo.ps1
 
 Then open http://localhost:8069 and sign in with `admin` / `admin`.
 Stop Odoo with Ctrl+C. To stop the database too:
 
-    C:\Users\User\odoo\stop-db.ps1
+    C:\Users\User\odoo\main\stop-db.ps1
 
 ## VS Code
 
-Open `C:\Users\User\odoo` in VS Code. Press **F5** (or Run and Debug → "Odoo 17") to start the
+Open `C:\Users\User\odoo\main` in VS Code. Press **F5** (or Run and Debug → "Odoo 17") to start the
 database and Odoo with the debugger attached — click left of a line number in your module
 to set a breakpoint. Use "Odoo 17 (upgrade app_one module)" after changing your module's
 Python files or adding fields. Don't run `start-odoo.ps1` at the same time (both use port 8069).
@@ -31,11 +31,11 @@ Python files or adding fields. Don't run `start-odoo.ps1` at the same time (both
 
 After you change Python files in your module, restart Odoo and upgrade the module:
 
-    C:\Users\User\odoo\start-odoo.ps1 -u app_one
+    C:\Users\User\odoo\main\start-odoo.ps1 -u app_one
 
 Restart and upgrade `app_one` every time you save a file in `custom-addons` (then refresh the browser with F5):
 
-    C:\Users\User\odoo\dev-odoo.ps1
+    C:\Users\User\odoo\main\dev-odoo.ps1
 
 Or in VS Code: Terminal → Run Task → "Odoo: restart on save". Press Ctrl+C to stop it.
 

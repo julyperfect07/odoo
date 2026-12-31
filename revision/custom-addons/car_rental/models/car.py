@@ -5,6 +5,7 @@ from odoo.exceptions import ValidationError
 class CarModel(models.Model):
     _name = "car"
     _description = "Car"
+    _inherit = ["mail.thread", "mail.activity.mixin"]  # noqa: RUF012
     _sql_constraints = [  # noqa: RUF012
         ("unique_plate", "unique(plate_number)", "Plate number Must be unique")
     ]
@@ -12,7 +13,7 @@ class CarModel(models.Model):
     plate_number = fields.Char(required=True)
     description = fields.Text()
     year = fields.Integer()
-    daily_price = fields.Float()
+    daily_price = fields.Float(tracking=True)
     purchase_date = fields.Date()
     has_gps = fields.Boolean()
     customer_id = fields.Many2one("customer")
@@ -27,6 +28,7 @@ class CarModel(models.Model):
             ("retired", "Retired"),
         ],
         default="available",
+        tracking=True,
     )
     weekly_price = fields.Float(compute="_check_weekly_price")
 

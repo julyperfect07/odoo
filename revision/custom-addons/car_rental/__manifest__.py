@@ -13,6 +13,7 @@
         "views/res_partner_view.xml",
         "views/rental_view.xml",
         "data/sequence.xml",
+        "data/cron.xml",
     ],
     "assets": {},
     "application": True,

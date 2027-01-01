@@ -10,6 +10,7 @@ class RentalModel(models.Model):
     customer_id = fields.Many2one("customer", required=True)
     start_date = fields.Date(required=True)
     end_date = fields.Date()
+    is_late = fields.Boolean()
 
     @api.model_create_multi
     def create(self, vals):
@@ -17,3 +18,8 @@ class RentalModel(models.Model):
             val["ref"] = self.env["ir.sequence"].next_by_code("rental_seq")
 
         return super().create(vals)
+
+    def check_late_rentals(self):
+        late_rentals = self.search([("end_date", "<", fields.Date.today())])
+        for rec in late_rentals:
+            rec.is_late = True

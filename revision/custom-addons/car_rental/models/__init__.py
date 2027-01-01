@@ -1,1 +1,1 @@
-from . import car, customer, feature, rental
+from . import car, customer, feature, rental, res_partner

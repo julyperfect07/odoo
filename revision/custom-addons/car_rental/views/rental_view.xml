@@ -1,0 +1,39 @@
+<odoo>
+    <record id="rental_view_list" model="ir.ui.view">
+        <field name="name">Rental List</field>
+        <field name="model">rental</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="ref" />
+                <field name="car_id" />
+                <field name="customer_id" />
+                <field name="start_date" />
+                <field name="end_date" />
+            </tree>
+        </field>
+    </record>
+    <record id="rental_view_form" model="ir.ui.view">
+        <field name="name">Rental Form</field>
+        <field name="model">rental</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="ref" />
+                        <field name="car_id" />
+                        <field name="customer_id" />
+                        <field name="start_date" />
+                        <field name="end_date" />
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="rental_action" model="ir.actions.act_window">
+        <field name="name">Rental Action</field>
+        <field name="res_model">rental</field>
+
+        <field name="view_mode">tree,form</field>
+    </record>
+    <menuitem id="rental_menu_item" name="Rentals" parent="car_rental_menu_root" action="rental_action" />
+</odoo>

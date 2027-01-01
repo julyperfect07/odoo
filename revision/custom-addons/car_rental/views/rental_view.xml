@@ -19,6 +19,15 @@
         <field name="model">rental</field>
         <field name="arch" type="xml">
             <form>
+                <header>
+                    <button
+                        name="action_open_return_wizard"
+                        type="object"
+                        string="Return Car"
+                        class="btn-primary"
+                        invisible="is_returned"
+                    />
+                </header>
                 <sheet>
                     <group>
                         <field name="ref" />
@@ -26,6 +35,8 @@
                         <field name="customer_id" />
                         <field name="start_date" />
                         <field name="end_date" />
+                        <field name="is_returned" readonly="1" />
+                        <field name="return_note" readonly="1" />
                     </group>
                 </sheet>
             </form>

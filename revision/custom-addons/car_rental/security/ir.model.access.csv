@@ -3,3 +3,4 @@ access_car,access_car,model_car,,1,1,1,1
 access_customer,access_customer,model_customer,,1,1,1,1
 access_feature,access_feature,model_feature,,1,1,1,1
 access_rental,access_rental,model_rental,,1,1,1,1
+access_return_car_wizard,access_return_car_wizard,model_return_car_wizard,,1,1,1,1

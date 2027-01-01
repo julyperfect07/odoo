@@ -14,6 +14,7 @@
         "views/rental_view.xml",
         "data/sequence.xml",
         "data/cron.xml",
+        "wizard/return_car_wizard_view.xml",
     ],
     "assets": {},
     "application": True,

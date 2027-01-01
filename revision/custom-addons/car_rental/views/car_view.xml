@@ -123,4 +123,11 @@
     </record>
     <!-- MENUS: what you click on. The root menu is the app itself, the "Cars" menu is inside it and runs the action -->
     <menuitem id="cars_menu_item" name="Cars" parent="car_rental_menu_root" action="car_action" />
+    <record id="car_maintenance_server_action" model="ir.actions.server">
+        <field name="name">Send To Maintenance</field>
+        <field name="model_id" ref="model_car" />
+        <field name="binding_model_id" ref="model_car" />
+        <field name="state">code</field>
+        <field name="code">action = records.action_maintenance()</field>
+    </record>
 </odoo>

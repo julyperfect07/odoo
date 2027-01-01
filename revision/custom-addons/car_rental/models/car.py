@@ -18,6 +18,7 @@ class CarModel(models.Model):
     has_gps = fields.Boolean()
     customer_id = fields.Many2one("customer")
     active = fields.Boolean(default=True)
+    rental_count = fields.Integer(compute="_compute_rental_count")
     customer_phone = fields.Char(related="customer_id.phone")
     feature_ids = fields.Many2many("feature")
     rental_ids = fields.One2many("rental", "car_id")
@@ -32,6 +33,22 @@ class CarModel(models.Model):
         tracking=True,
     )
     weekly_price = fields.Float(compute="_check_weekly_price")
+
+    @api.depends("rental_ids")
+    def _compute_rental_count(self):
+        for rec in self:
+            rec.rental_count = len(rec.rental_ids)
+
+    def action_open_rentals(self):
+        self.ensure_one()
+        return {
+            "type": "ir.actions.act_window",
+            "name": "Rentals",
+            "res_model": "rental",
+            "view_mode": "tree,form",
+            "domain": [("car_id", "=", self.id)],
+            "context": {"default_car_id": self.id},
+        }
 
     @api.constrains("daily_price")
     def _check_daily_price(self):

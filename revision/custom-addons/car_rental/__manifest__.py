@@ -11,6 +11,7 @@
         "views/customer_view.xml",
         "views/feature_view.xml",
         "views/res_partner_view.xml",
+        "data/sequence.xml",
     ],
     "assets": {},
     "application": True,

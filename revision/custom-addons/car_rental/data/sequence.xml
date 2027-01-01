@@ -1,0 +1,8 @@
+<odoo>
+    <record id="rental_seq" model="ir.sequence">
+        <field name="name">Rental seq.</field>
+        <field name="code">rental_seq</field>
+        <field name="prefix">RENT/</field>
+        <field name="padding">5</field>
+    </record>
+</odoo>
